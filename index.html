@@ -628,7 +628,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 @keyframes fdin{from{opacity:0}}
 .shd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
 .shd h2{margin:2px 0 0;font-size:26px}
-.ket{font:500 13px var(--numf);color:var(--acct)}
+.sheet .ket:not(.kx){font:500 13px var(--numf);color:var(--acct)}
 .sbody{display:flex;flex-direction:column;gap:40px;padding:26px 24px 44px}
 .sxh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--rule)}
 .sxh .no{font:500 13px var(--numf);color:var(--acct)}
@@ -811,6 +811,27 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .so2.ln:hover .li{background:#0a66c2;border-color:#0a66c2;color:#fff}
 .bxb b{font:700 17px/1.2 var(--hf)}
 .bxb span{font:500 13px var(--bf);margin-top:2px}
+/* bigger, clearer kets */
+.chip.m{min-height:48px;min-width:56px;padding:0 14px;font-size:17px}
+.chip.m .ket.kx .katex{font-size:1.45em}
+.klab>span{font-size:17px}
+.klab .ket.kx .katex{font-size:1.32em}
+.ket.kx .katex .mord:not(.mathnormal){font-weight:500}
+/* info buttons and their notes */
+.info{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:help;vertical-align:-5px;transition:color .2s,background-color .2s,transform .25s}
+.info svg{width:17px;height:17px}
+.info:hover,.info.on{color:var(--acct);background:color-mix(in srgb,var(--acc) 14%,transparent);transform:scale(1.08)}
+.lbl>span:first-child{display:inline-flex;align-items:center}
+.info.corner{position:absolute;top:12px;right:12px;z-index:3;width:30px;height:30px;margin:0;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--rule)}
+.info.corner svg{width:18px;height:18px}
+.ctl>.meas,.labx .codecell{position:relative}
+.info.dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#aab1bd;top:auto;bottom:12px}
+.tip{position:fixed;inset:auto;margin:0;width:min(340px,calc(100vw - 20px));padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 18px 50px -12px rgba(0,0,0,.35);font-size:14.5px;line-height:1.55;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),display .25s allow-discrete,overlay .25s allow-discrete}
+.tip:popover-open{opacity:1;transform:none}
+@starting-style{.tip:popover-open{opacity:0;transform:translateY(-4px) scale(.98)}}
+.tip b{display:block;margin-bottom:4px;font:700 16px var(--hf)}
+.tip p{margin:6px 0 0;color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
+.tip::backdrop{background:transparent}
 </style>
 </head>
 <body>
@@ -1645,6 +1666,36 @@ const links=[...document.querySelectorAll('.nav nav a')],secs=links.map(a=>docum
 let cur=null;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target.id});links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>io.observe(x));
+}
+
+/* ---------- info buttons: plain-language help for first-time visitors ---------- */
+{
+const INFO={
+ 'sphere':['The Bloch sphere','Every state of one qubit is a point on this sphere. The north pole is |0⟩ and the south pole is |1⟩, the two values a normal bit can hold. Points on the equator, like |+⟩, are equal mixes of both.','θ (theta) is how far the arrow tips down from |0⟩: it sets the odds of reading 0 or 1. φ (phi) is how far it has turned around the equator: the phase, which you can’t see in one measurement but which decides how states interfere.'],
+ 'Apply a gate':['Gates','Gates are the operations of a quantum computer, like AND and NOT for ordinary bits. On one qubit, every gate turns the arrow on the sphere.','H puts |0⟩ into an equal mix. X flips 0 and 1. Y and Z are half-turns about those axes. S and T are smaller turns about Z that change only the phase. Click one and watch the arrow move.'],
+ 'Prepare a state':['Starting states','Shortcuts that jump the qubit straight to a well-known state, so you don’t have to build it with gates.','|0⟩ and |1⟩ are the ordinary bit values. |+⟩ and |−⟩ are 50/50 mixes that differ only in phase. |i⟩ sits on the equator a quarter-turn further round. Random picks any point on the sphere.'],
+ 'State vector':['The state vector','The qubit written as numbers: α|0⟩ + β|1⟩. α and β are called amplitudes. They can be complex numbers, which is where the i comes from.','“Global phase removed” means both amplitudes are turned by the same angle so the first one is a plain positive number. That changes nothing you could ever measure; it just keeps the numbers tidy.'],
+ 'Measurement probabilities':['Measurement odds','Reading a qubit always gives a plain 0 or 1. The chance of each is the squared size of its amplitude: P(0) = |α|² and P(1) = |β|².','The two always add up to 1. This is the Born rule, the link between the maths and what a real device reports.'],
+ 'measure':['Measuring','Measure once reads the qubit. You get 0 or 1 at random with the odds shown, and the arrow jumps to that pole: measuring changes the state.','Run 1024 shots prepares the same state 1024 times and reads each copy, the way real quantum computers report results as counts. Undo steps back one gate.'],
+ 'Your circuit':['Your circuit','The gates you applied, in order from left to right, on one wire called q₀. The box marked M at the end is the measurement.','Click a gate to remove it, or drag it to a new place. The sphere and the code below update to match.'],
+ 'code':['The same circuit in code','This is your circuit written in Qiskit, IBM’s free Python library and the most common way to program real quantum hardware.','Copy it into a Jupyter notebook with Qiskit installed, or into IBM Quantum’s online tools, to run it on a simulator or a real device.'],
+ 'State before measuring':['Two-qubit state','Two qubits have four possible readings: 00, 01, 10 and 11. This line shows how much of each is in the state.','Entangled, the state is half |00⟩ and half |11⟩: each qubit alone is a coin flip, yet the two always agree. Independent, all four readings are equally likely.'],
+ 'Outcomes':['Outcomes','A tally of every pair you have measured so far.','With the entangled circuit, only 00 and 11 ever appear. Switch to independent qubits and 01 and 10 show up about half the time.']};
+const ICO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/></svg>';
+let n=0;
+const make=(key,host,cls='')=>{const d=INFO[key];if(!d||!host)return;const id='inf'+(n++);
+  const b=document.createElement('button');b.className='info '+cls;b.type='button';b.setAttribute('aria-label','What is this? '+d[0]);b.setAttribute('popovertarget',id);b.innerHTML=ICO;host.append(b);
+  const t=document.createElement('div');t.className='tip';t.id=id;t.setAttribute('popover','');t.setAttribute('role','note');
+  t.innerHTML=`<b>${d[0]}</b><p>${d[1]}</p>${d[2]?`<p>${d[2]}</p>`:''}`;document.body.append(t);
+  t.addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;b.classList.add('on');
+    requestAnimationFrame(()=>{const z=parseFloat(document.documentElement.style.zoom)||1,r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,vw=innerWidth/z,vh=innerHeight/z;
+      let x=r.left/z+r.width/z/2-w/2,y=r.bottom/z+8;x=Math.max(10,Math.min(x,vw-w-10));if(y+h>vh-10)y=Math.max(10,r.top/z-h-8);t.style.left=x+'px';t.style.top=y+'px'})});
+  t.addEventListener('toggle',e=>{if(e.newState==='closed')b.classList.remove('on')});
+};
+document.querySelectorAll('.lbl>span:first-child').forEach(sp=>make(sp.textContent.trim(),sp,'in'));
+make('sphere',$('sph'),'corner');
+make('measure',document.querySelector('.ctl>.meas'),'corner');
+make('code',document.querySelector('.labx .codecell'),'corner dark');
 }
 
 /* ---------- logo strip ---------- */
