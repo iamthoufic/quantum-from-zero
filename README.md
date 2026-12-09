@@ -1,4 +1,4 @@
-# Quantum, from zero
+# Quantum from Zero
 
 A free, self-paced route into quantum computing on one page: a working qubit lab, a Bell-pair demo, a six-stage route, videos, books, SDK tutorials and communities.
 
