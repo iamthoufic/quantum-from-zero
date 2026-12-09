@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum, From Zero</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315122a'/><circle cx='32' cy='33' r='21' fill='none' stroke='%23ebe7f5' stroke-width='3'/><ellipse cx='32' cy='33' rx='21' ry='7' fill='none' stroke='%23ebe7f5' stroke-opacity='.55' stroke-width='2.2'/><path d='M32 33 44 16' stroke='%23ee5a2f' stroke-width='4.5' stroke-linecap='round'/><circle cx='32' cy='33' r='3.4' fill='%23ee5a2f'/></svg>">
+<meta name="description" content="A free, self-paced route into quantum computing: the maths, the code, the courses and the jobs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,k="orange",z;try{k=localStorage.getItem("qfz-skin")||k;z=localStorage.getItem("qfz-zoom")}catch(e){}if(["lab","royal","orange","gold"].indexOf(k)<0)k="orange";d.setAttribute("data-skin",k);if(z&&z!=="1"){d.style.zoom=z;d.style.setProperty("--z",z)}})()</script>
+<style>
+/* VOICE  everyday learning guide with the confidence of a lab: plain, exact, no hype
+   IDEA   a quantum circuit diagram: wires, gate boxes, a meter at the end. The route is a wire, stages are gates
+   PICTURE a working single-qubit lab: Bloch sphere you drive with real gates, plus the Qiskit code it writes
+   COLOUR white or near-black ground with a faint lab grid (after QuantumX), ink, one vermilion for state and measurement
+   TYPE   Space Grotesk for display only; IBM Plex Sans for text and every number (tabular, lining); JetBrains Mono for code.
+          Scale 13 / 15 / 16 / 17 / 20 / 22 + display. Kets drawn with CSS so | and ⟩ always match the digits
+   LAYOUT title across the top, the lab full width beneath; sphere left of controls on laptop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b0b,#ececec);--mute:light-dark(#5a5a5a,#9d9d9d);--rule:light-dark(#e3e3e3,#262626);--panel:light-dark(#f6f6f5,#121212);--grid:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.035));--acc:#ee5a2f;--acct:light-dark(#c0421a,#ff7a52);--inv:light-dark(#fff,#0a0a0a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root{--numf:"IBM Plex Sans",system-ui,sans-serif;--codef:"JetBrains Mono",ui-monospace,Consolas,monospace;--onacc:#fff}
+:root[data-skin=royal]{color-scheme:dark;--bg:#15122a;--ink:#ebe7f5;--mute:#a49dbf;--rule:#2b2549;--panel:#1c1836;--grid:rgba(255,255,255,.03);--acc:#d6b25e;--acct:#e2c27a;--inv:#15122a;--onacc:#15122a}
+:root[data-skin=orange]{color-scheme:light;--bg:#faf6f1;--ink:#231b16;--mute:#6e6258;--rule:#e9dfd4;--panel:#f3ece3;--grid:rgba(60,30,10,.045);--acc:#dd5a2b;--acct:#b4461d;--inv:#faf6f1;--onacc:#fff}
+:root[data-skin=gold]{color-scheme:light;--bg:#f8f5ea;--ink:#1d1b38;--mute:#5f5b75;--rule:#e6dfc8;--panel:#f1ecdb;--grid:rgba(29,27,56,.045);--acc:#c39a3a;--acct:#8a6a1c;--inv:#f8f5ea;--onacc:#1d1b38}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acct)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em}
+.mono{font-family:var(--numf)}
+code,pre{font-family:var(--codef)}
+.state,.prow,.ang,.out,.agree,.grow,.hrs output,.prog,.tbtn b,.st .box,.tally,.pi .n{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.lede{max-width:62ch;color:var(--mute);font-size:17px}
+.small{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;gap:24px;height:60px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{flex:none;display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--inv);font:500 15px var(--numf)}
+.nav nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav nav a{flex:none;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;padding:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--inv);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+/* hero */
+.hero{padding-bottom:28px}
+.hero h1{font-size:clamp(44px,8.2vw,104px);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.95}
+.herorow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.herorow .lede{margin:0 0 16px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid var(--ink);background:var(--panel)}
+.sph{position:relative;min-height:420px;border-right:1px solid var(--rule)}
+.sph svg{position:absolute;inset:0;width:100%;height:100%}
+.sph svg text{font:500 15px var(--numf);fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ang{position:absolute;left:16px;bottom:14px;display:flex;gap:22px;color:var(--ink)}
+.ang span{display:flex;align-items:baseline;gap:7px}
+.ang i{font:italic 400 17px var(--numf);color:var(--mute)}
+.ang b{font:600 22px var(--numf);min-width:2.6em}
+.ctl{padding:20px clamp(16px,2.5vw,28px);display:flex;flex-direction:column;gap:18px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.gates{display:grid;grid-template-columns:repeat(6,minmax(0,56px));gap:8px}
+.gate{width:100%;aspect-ratio:1;min-height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:500 20px var(--numf);cursor:pointer;border-radius:0}
+.gate:hover{background:var(--ink);color:var(--inv)}
+.gate:active{transform:translateY(1px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer;border-radius:0}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.chip.m{font-family:var(--numf)}
+.state{font:500 clamp(17px,2vw,21px) var(--numf);overflow-wrap:anywhere}
+.note{font-size:15px;color:var(--mute);min-height:2.6em;margin:6px 0 0}
+.prow{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font:500 15px var(--numf)}
+.prow+.prow{margin-top:6px}
+.bar{height:14px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .35s}
+.prow:first-child .bar i{background:var(--acc)}
+.prow span:last-child{text-align:right;white-space:nowrap}
+.meas{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.out{font:500 15px var(--numf);color:var(--acct)}
+.wire{display:flex;align-items:center;gap:0;overflow-x:auto;padding:6px 0;font:500 15px var(--numf)}
+.wire .q{padding-right:8px;color:var(--mute)}
+.wire .seg{width:14px;height:1.5px;background:var(--ink);flex:none}
+.wire .g{flex:none;display:grid;place-items:center;min-width:32px;height:32px;border:1.5px solid var(--ink);background:var(--bg)}
+.wire .g.ms{border-color:var(--acc);color:var(--acct)}
+.wire .tail{flex:1 0 20px;height:1.5px;background:var(--ink)}
+.code{position:relative;padding-top:48px;border:1px solid #262a33;background:#0f1117;color:#d7dae0}
+.code::before{content:attr(data-lang);position:absolute;left:16px;top:15px;font:500 13px var(--codef);color:#7f848e}
+.code pre{margin:0;padding:14px 16px;font-size:14px;line-height:1.65;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #262a33}
+.code button{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #2f3440;background:#181b23;color:#d7dae0;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
+.code button:hover{border-color:#5c6370;background:#1f232d}
+.code button svg{width:16px;height:16px;flex:none}
+.code button.ok{color:#98c379;border-color:#98c379}
+.tk-kw{color:#c678dd}.tk-fn{color:#61afef}.tk-num{color:#d19a66}.tk-str{color:#98c379}.tk-com{color:#7f848e;font-style:italic}.tk-cls{color:#e5c07b}
+.labfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+/* section head */
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:32px}
+.shead .lede{margin:0}
+.ink{background:var(--ink);color:var(--inv)}
+.ink th{border-color:var(--inv);color:color-mix(in srgb,var(--inv) 70%,var(--ink))}
+.ink td{border-color:color-mix(in srgb,var(--inv) 22%,var(--ink))}
+.ink .yes{color:var(--acc)}
+.ink a:hover{color:var(--acc)}
+.ink .lede,.ink .small{color:color-mix(in srgb,var(--inv) 70%,var(--ink))}
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px)}
+.qs{display:flex;flex-direction:column;gap:22px}
+.q legend{font-weight:600;margin-bottom:8px;padding:0}
+.q{border:0;margin:0;padding:0}
+.ink .chip{background:transparent;color:var(--inv);border-color:color-mix(in srgb,var(--inv) 35%,var(--ink))}
+.ink .chip:hover{border-color:var(--inv)}
+.ink .chip[aria-pressed=true]{background:var(--inv);color:var(--ink);border-color:var(--inv)}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.hrs{display:flex;align-items:center;gap:16px}
+.hrs output{font:500 22px var(--numf);white-space:nowrap}
+.res{border:1px solid color-mix(in srgb,var(--inv) 35%,var(--ink));padding:clamp(18px,2.5vw,28px)}
+.res h3{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.gantt{margin:20px 0}
+.grow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.gtrack{position:relative;height:16px}
+.gtrack i{position:absolute;top:0;height:100%;background:var(--inv)}
+.grow.now i{background:var(--acc)}
+.grow.skip{opacity:.45}
+.grow span:last-child{font-family:var(--numf);text-align:right;white-space:nowrap}
+.first3{margin:0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
+.first3 li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
+.first3 a{font-weight:600}
+/* route */
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:18px 0 8px}
+.route::before{content:"";position:absolute;left:0;right:0;top:50px;height:2px;background:var(--ink)}
+.route .fill{position:absolute;left:0;top:50px;height:2px;background:var(--acc);transition:width .4s}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;padding:0}
+.st .box{display:grid;place-items:center;width:64px;height:64px;border:2px solid var(--ink);background:var(--bg);font:500 20px var(--numf);transition:background .2s}
+.st:hover .box{background:var(--panel)}
+.st[aria-selected=true] .box{background:var(--ink);color:var(--inv)}
+.st.done .box{border-color:var(--acc)}
+.st b{font:700 16px "Space Grotesk",sans-serif;text-align:center}
+.st small{font-size:13px;color:var(--mute)}
+.meter{width:64px;height:64px}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--ink);margin-top:22px;padding-top:28px}
+.stage ul{margin:0 0 18px;padding-left:1.1em}
+.stage li{margin-bottom:6px}
+.stage h3{margin-bottom:10px}
+.done-when{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:0 0 18px}
+.links{list-style:none;padding:0!important}
+.links li{padding:10px 0;border-bottom:1px solid var(--rule);margin:0!important}
+.links a{font-weight:600}
+.links span{display:block;font-size:15px;color:var(--mute)}
+.check{list-style:none;padding:0!important}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:6px 0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.meta{font:400 15px "IBM Plex Sans",system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+.prog{font:500 15px var(--numf);color:var(--mute)}
+/* resources */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.filters input,.filters select{min-height:44px;font:16px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0}
+.filters input{flex:1 1 240px}
+.rl{border-top:2px solid var(--ink)}
+.r{display:grid;grid-template-columns:minmax(0,1.3fr) 7em 5.5em minmax(0,1.7fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.r a{font-weight:600}
+.r .by{display:block;font-size:13px;color:var(--mute)}
+.r .t,.r .l{font-size:13px;color:var(--mute);white-space:nowrap}
+.r .l.deep{color:var(--acct)}
+.r p{margin:0;font-size:15px}
+.empty{padding:24px 0;color:var(--mute)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:10px 12px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600}
+.yes{color:var(--acct);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:44px}
+.two ul{padding-left:1.1em;margin:0}
+.two li{margin-bottom:6px}
+.callout{border:1px solid var(--ink);padding:18px 20px;margin-top:18px;background:var(--panel)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin:0}
+dl div{border-top:1px solid var(--rule);padding:14px 0}
+dt{font:700 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+dd{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--ink)}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{padding:4px 0}
+/* typography system */
+body{font-variant-numeric:lining-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.bt b,.vid b,.ptitle,.uphead b,dt,.st b{font-kerning:normal}
+.small,.lbl,.tg,.by,.meta,.prog,.pi .c,.c,.chan span,.ang,.tbtn,.out,.note{letter-spacing:.01em}
+.small,.note,.by,.meta{line-height:1.45}
+.lede{line-height:1.6}
+.state,.prow,.agree,.tally,.grow,.hrs output,.ang b,.coin,.flash,.pi .n,.prog,.out,.tbtn b,.wire,.gate{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
+.state{font-weight:500;letter-spacing:.015em;word-spacing:.08em}
+.mi{font-style:italic;padding-right:.06em}
+sub{font-size:.68em;line-height:0;vertical-align:-.22em;margin-left:.03em}
+.prow{column-gap:14px}
+.prow>span:first-child{white-space:nowrap}
+/* kets: bar and angle drawn as masks so they match the digit weight in every font and colour */
+.ket{position:relative;display:inline-block;padding:0 .46em 0 .32em;margin:0 .05em;line-height:1;white-space:nowrap;vertical-align:baseline}
+.ket::before,.ket::after{content:"";position:absolute;top:50%;height:1.1em;transform:translateY(-54%);background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.ket::before{left:0;width:.2em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 55'%3E%3Cpath d='M5 2.5V52.5' stroke='%23000' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ket::after{right:0;width:.34em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 55'%3E%3Cpath d='M3 2.5L14 27.5L3 52.5' fill='none' stroke='%23000' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.klab{position:absolute;inset:0;pointer-events:none}
+.klab span{position:absolute;transform:translate(-50%,-50%);font:500 15px var(--numf);color:var(--mute);white-space:nowrap;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel)}
+.tally .prow{grid-template-columns:3.6em minmax(0,1fr) 3.2em 3.4em}
+.tally .prow span:nth-last-child(-n+2){text-align:right}
+.tally .prow span:last-child{opacity:.7}
+/* logo strip */
+.logos .wrap{padding-inline:max(5vw,16px)}
+.logos{padding:8px 0 36px}
+.marq{overflow:hidden;border-block:1px solid var(--rule);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:marq 70s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.lgi{display:flex;align-items:center;gap:12px;margin:10px 26px;padding:8px 16px;border:1px solid transparent;border-radius:14px;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),background .25s,border-color .25s,box-shadow .25s}
+.lgi:hover,.lgi:focus-visible{transform:translateY(-4px) scale(1.07);background:var(--panel);border-color:var(--rule);box-shadow:0 12px 24px -14px color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink)}
+.lgi img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* lab extras */
+.flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:600 clamp(90px,14vw,170px) var(--numf);color:var(--acc);opacity:0}
+.flash.go{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0;transform:scale(.6)}15%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.gate.hit{animation:hit .4s ease-out}
+@keyframes hit{0%{background:var(--acc);border-color:var(--acc);color:var(--onacc)}}
+kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;background:var(--bg)}
+/* bell */
+.bell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);border:1px solid var(--ink);background:var(--panel);padding:clamp(16px,2.5vw,28px)}
+.bcirc{display:block;width:100%;height:auto;max-width:560px}
+.bcirc text{font:500 17px var(--numf);fill:var(--ink)}
+.coins{display:flex;gap:14px;align-items:center;margin:18px 0 8px;perspective:400px}
+.coin{width:68px;height:68px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 28px var(--numf);background:var(--bg);color:var(--ink)}
+.coin.one{background:var(--ink);color:var(--inv)}
+.coin.flip{animation:flip .5s ease-out}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.tally .prow .bar i{background:var(--ink)}
+.tally .prow.hot .bar i{background:var(--acc)}
+.agree{font:500 clamp(22px,2.6vw,30px) var(--numf);margin:14px 0 4px}
+/* video shelf */
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,300px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.vid{scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#222}
+.th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.vid:hover .th img,.vid:focus-visible .th img{transform:scale(1.06)}
+.play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;background:var(--acc);display:grid;place-items:center;transition:transform .25s}
+.play::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid:hover .play{transform:scale(1.12)}
+.tag{position:absolute;top:10px;left:10px;background:#0a0a0a;color:#fff;font:500 13px var(--numf);padding:2px 8px}
+.vid b{font:700 17px/1.2 "Space Grotesk",sans-serif}
+.vid .c{font-size:15px;opacity:.75}
+.vid .w{font-size:15px}
+.shnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}
+.ink .btn.ghost{color:var(--inv);border-color:var(--inv)}
+.ink .btn.ghost:hover{background:var(--inv);color:var(--ink)}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px;margin-top:40px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
+.chan{display:flex;gap:14px;align-items:center;padding:12px;margin:0 -12px;border-radius:16px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),background .25s,box-shadow .25s}
+.chan:hover,.chan:focus-visible{transform:translateY(-4px) scale(1.03);background:color-mix(in srgb,var(--inv) 9%,var(--ink));box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.chan:hover b,.chan:focus-visible b{color:var(--acc)}
+.chan b{transition:color .25s}
+.chan img{width:56px;height:56px;border-radius:50%;flex:none;transition:transform .35s}
+.chan:hover img{transform:rotate(-8deg) scale(1.08)}
+.chan b{display:block;font:700 16px "Space Grotesk",sans-serif}
+.chan span{font-size:15px;opacity:.75}
+/* books */
+.books{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.shelfb{display:flex;flex-wrap:wrap;gap:26px 18px;align-items:flex-end;padding:22px 10px 0}
+.book{position:relative;background:none;border:0;padding:0 0 12px;cursor:pointer;color:inherit;font:inherit}
+.book::after{content:"";position:absolute;left:-10px;right:-10px;bottom:0;height:9px;background:var(--ink)}
+.cov{position:relative;display:block;width:118px;height:176px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.6,1);box-shadow:5px 0 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.book:hover .cov{transform:translateY(-8px) rotate(-2.5deg)}
+.book[aria-pressed=true] .cov{transform:translateY(-16px);outline:3px solid var(--acc);outline-offset:3px}
+.cov img{display:block;width:100%;height:100%;object-fit:cover}
+.gen{overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;text-align:left}
+.gen b{font:700 15px/1.1 "Space Grotesk",sans-serif}
+.gen i{font-style:normal;font-size:13px;opacity:.85}
+.gen svg{width:100%;height:34px}
+.badge{position:absolute;top:6px;right:6px;background:var(--acc);color:var(--onacc);font:600 13px "IBM Plex Sans",sans-serif;padding:0 6px;line-height:1.6}
+.bd{border:1px solid var(--ink);padding:22px;background:var(--panel)}
+.bd h3{margin:6px 0 6px}
+.bd .meta{display:block;margin-bottom:12px}
+/* hardware */
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.fridge{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -40px rgba(0,0,0,.7)}
+.fridge text{font:600 15px var(--numf);fill:#b9c3d8;letter-spacing:.01em}
+.plate{cursor:pointer;outline:none;transition:filter .25s}
+.plate:hover,.plate:focus-visible{filter:brightness(1.12)}
+.plate .ld{stroke:#5f6b85;stroke-width:1;stroke-dasharray:2 3}
+.plate .ldot{fill:#5f6b85}
+.plate:hover .tl,.plate:focus-visible .tl{fill:#fff}
+.plate.on .tl{fill:#ffc766}
+.plate.on .ld{stroke:#ffc766;stroke-dasharray:none}
+.plate.on .ldot{fill:#ffc766}
+.plate.on .top{stroke:#ffe6a0;stroke-width:2}
+.pulse{fill:none;stroke:#ffb547;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 36;animation:down 1.7s linear infinite}
+.pulse.up{stroke:#6fe3ff;stroke-dasharray:2 26;animation:up 1.15s linear infinite}
+@keyframes down{to{stroke-dashoffset:-38}}
+@keyframes up{to{stroke-dashoffset:28}}
+.coldglow{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.5}}
+.qb{animation:qb 2.4s ease-in-out infinite}
+@keyframes qb{50%{opacity:.35}}
+.fz{fill:#bfe9ff;opacity:0;animation:fz 6s linear infinite}
+@keyframes fz{0%{transform:translateY(0);opacity:0}20%{opacity:.6}100%{transform:translateY(-240px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.coldglow,.qb,.fz{animation:none}}
+.tlist{display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
+.tbtn{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;text-align:left;padding:10px 0;min-height:44px;border:0;border-bottom:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink));background:none;color:inherit;font:inherit;cursor:pointer}
+.tbtn b{font:500 15px var(--numf);white-space:nowrap}
+.tbtn[aria-pressed=true]{color:var(--acc)}
+.hdet{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:0 0 22px;min-height:7.5em}
+.hdet h3{margin-bottom:6px}
+/* resource logos */
+.rn{display:flex;gap:12px;align-items:flex-start}
+.lg{flex:none;width:28px;height:28px;object-fit:contain;background:#fff;border:1px solid var(--rule);margin-top:2px}
+.mg{flex:none;display:grid;place-items:center;width:28px;height:28px;background:var(--ink);color:var(--inv);font:600 13px var(--numf);margin-top:2px}
+@media(max-width:900px){.bell,.books,.hw{grid-template-columns:minmax(0,1fr)}.chans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cov{width:96px;height:144px}.gen{padding:10px 8px}.gen b{font-size:13px}.gen i{display:none}.gen svg{height:26px}.chans{grid-template-columns:minmax(0,1fr)}.shelf{grid-auto-columns:82%}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}.pulse{animation:none}.flash.go,.coin.flip,.gate.hit{animation:none}}
+@media(max-width:1180px){header .logo span{display:none}}
+/* theme swatches */
+.skins{display:flex;gap:2px;flex:none;margin-left:6px}
+.sk{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer}
+.sk span{display:block;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink)}
+.sk[aria-pressed=true] span{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+/* video player */
+.yt{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,390px);gap:24px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:12px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .3s}
+.poster:hover img{transform:scale(1.03);filter:brightness(.82)}
+.bigplay{position:absolute;left:50%;top:50%;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:14px;background:var(--acc);display:grid;place-items:center;transition:transform .2s}
+.bigplay::before{content:"";margin-left:5px;border-left:20px solid var(--onacc);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.poster:hover .bigplay{transform:scale(1.1)}
+.ptitle{font-size:clamp(20px,2.2vw,26px);margin:16px 0 12px}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.pmeta img,.pmeta .av{width:40px;height:40px;border-radius:50%;flex:none}
+.pmeta .ch b{display:block;font-weight:600;line-height:1.2}
+.pmeta .ch span{font-size:13px;opacity:.75}
+.pmeta .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--inv) 30%,var(--ink));background:color-mix(in srgb,var(--inv) 10%,var(--ink));color:var(--inv);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill:hover{background:color-mix(in srgb,var(--inv) 20%,var(--ink));color:var(--inv)}
+.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.pdesc{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--inv) 8%,var(--ink));font-size:15px}
+.upnext{border:1px solid color-mix(in srgb,var(--inv) 22%,var(--ink));border-radius:12px;overflow:hidden}
+.uphead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:baseline;padding:14px 16px;background:color-mix(in srgb,var(--inv) 8%,var(--ink));font-size:15px}
+.uphead b{font:700 16px "Space Grotesk",sans-serif}
+.wbar{grid-column:1/-1;height:4px;background:color-mix(in srgb,var(--inv) 18%,var(--ink))}
+.wbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.plist{list-style:none;margin:0;padding:6px;max-height:600px;overflow-y:auto}
+.pi{display:grid;grid-template-columns:22px 148px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:8px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pi:hover{background:color-mix(in srgb,var(--inv) 8%,var(--ink))}
+.pi[aria-current=true]{background:color-mix(in srgb,var(--inv) 14%,var(--ink))}
+.pi .n{font:500 13px var(--numf);opacity:.75;padding-top:3px;text-align:center}
+.pt{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#222}
+.pt img{display:block;width:100%;height:100%;object-fit:cover}
+.pt .wd{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc)}
+.pi b{font:600 15px/1.3 "IBM Plex Sans",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pi .c{display:block;font-size:13px;opacity:.72;margin-top:2px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:3px;height:6px;background:var(--acc);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.35s}
+.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+@media(max-width:900px){.yt{grid-template-columns:minmax(0,1fr)}.plist{max-height:none}}
+@media(max-width:600px){.pi{grid-template-columns:18px 116px minmax(0,1fr)}.skins{margin-left:0}.sk{width:30px}.sk span{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:10px}}
+/* resources bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(180px,auto);grid-auto-flow:dense;gap:14px}
+.bt{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--rule);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.bt:hover,.bt:focus-visible{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink)}
+.bt.w{grid-column:span 2}
+.bt.xl{grid-column:span 2;grid-row:span 2}
+.bt.tall{grid-row:span 2}
+.bt.inv{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.bt.inv:hover,.bt.inv:focus-visible{color:var(--inv)}
+.bt.acc{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.bt.acc:hover,.bt.acc:focus-visible{color:var(--onacc);border-color:var(--ink)}
+.bh{display:flex;align-items:center;gap:10px}
+.bh .lg,.bh .mg{width:38px;height:38px;border-radius:10px;margin:0}
+.bt.xl .bh .lg{width:48px;height:48px;border-radius:12px}
+.tags{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.tg{font:500 13px "IBM Plex Sans",sans-serif;padding:2px 10px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);white-space:nowrap}
+.tg.deep{background:currentColor}
+.tg.deep span{color:var(--bg);mix-blend-mode:normal}
+.bt.inv .tg.deep span{color:var(--ink)}
+.bt.acc .tg.deep span{color:var(--acc)}
+.bt b{font:700 20px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.bt.xl b{font-size:clamp(24px,2.4vw,32px)}
+.bt .by{font-size:13px;opacity:.72;margin-top:-6px}
+.bt p{margin:0;font-size:15px;opacity:.9}
+.bt.xl p{font-size:17px}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;font-size:13px;opacity:.7}
+.go .ar{display:inline-block;font-size:17px;transition:transform .25s}
+.bt:hover .go .ar{transform:translate(3px,-3px)}
+.bimg{display:block;margin:-18px -18px 4px;aspect-ratio:16/9;overflow:hidden;background:#111}
+.bimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.bt:hover .bimg img{transform:scale(1.04)}
+.bt.xl .bimg{aspect-ratio:auto;flex:1 1 220px;min-height:200px}
+.bcov{align-self:center;width:112px;height:166px;object-fit:cover;margin:4px 0 6px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent);transform:rotate(-3deg);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.bt:hover .bcov{transform:rotate(0) translateY(-4px)}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.bt.w,.bt.xl{grid-column:auto}.bt.xl,.bt.tall{grid-row:auto}.bt.xl .bimg{flex:none;aspect-ratio:16/9;min-height:0}}
+@media(prefers-reduced-motion:reduce){.bt,.bt:hover{transform:none}}
+@media(max-width:900px){.herorow,.shead,.quiz,.stage,.two{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot>div:first-child{grid-column:1/-1}.r{grid-template-columns:minmax(0,1fr) 6.5em 5em}.r p{grid-column:1/-1}}
+@media(max-width:960px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.route::before,.route .fill{display:none}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}.sph{min-height:340px;border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.nav nav{gap:14px}.nav nav a{font-size:15px}.logo span{display:none}dl{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr) auto}.r .t{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* lab: circuit and code joined to the panel */
+.labx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid var(--rule)}
+.circ{display:flex;flex-direction:column;gap:10px;padding:18px clamp(16px,2.5vw,28px);border-right:1px solid var(--rule)}
+.circ .lbl{align-items:center;margin:0}
+.chip.sm{min-height:32px;padding:0 10px;font-size:13px}
+.chip:disabled{opacity:.45;cursor:default}
+.codecell .code{height:100%;border:0}
+.codecell .code pre{max-height:280px}
+.wire{padding:12px 4px 8px;flex-wrap:nowrap}
+.wire button.g{position:relative;font:inherit;color:inherit;cursor:grab;padding:0 6px;transition:border-color .2s,transform .2s,background .2s}
+.wire button.g:hover,.wire button.g:focus-visible{border-color:var(--acc);color:var(--acct);transform:translateY(-2px)}
+.wire .x{position:absolute;top:-9px;right:-9px;display:none;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acc);color:var(--onacc);font:600 13px/1 var(--numf)}
+.wire button.g:hover .x,.wire button.g:focus-visible .x{display:grid}
+.wire .g.dragging{opacity:.35}
+.wire .g.over{outline:2px dashed var(--acc);outline-offset:3px}
+.wire .g.end{opacity:.7}
+@media(max-width:760px){.labx{grid-template-columns:minmax(0,1fr)}.circ{border-right:0;border-bottom:1px solid var(--rule)}}
+/* route icons */
+.st .box svg{width:32px;height:32px}
+/* bookshelf */
+.bbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:24px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:500;cursor:pointer}
+.tog input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+@media(min-width:901px){.books{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}}
+.shelfb{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:34px;padding:0}
+.srow{display:flex;flex-direction:column;gap:2px}
+.slab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.slab .sn{font:500 13px var(--numf);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.slab b{font:700 22px/1.1 "Space Grotesk",sans-serif;margin-right:4px}
+.slab span:not(.sn){font-size:13px;color:var(--mute);line-height:1.45}
+.slab em{font-style:normal;font-size:13px;line-height:1.45;color:var(--acct)}
+.pw{position:relative}
+.pw::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:12px;border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--ink) 88%,var(--bg)),var(--ink));box-shadow:0 14px 22px -12px color-mix(in srgb,var(--ink) 55%,transparent)}
+.plank{display:flex;gap:16px;align-items:flex-end;overflow-x:auto;padding:24px 10px 12px;scrollbar-width:thin}
+.book{flex:none;padding:0;perspective:800px}
+.book::after{content:none}
+.cov{width:100px;height:150px;border-radius:2px 4px 4px 2px;overflow:hidden;transform-origin:30% 100%;transition:transform .45s cubic-bezier(.2,.9,.3,1.25),box-shadow .45s;box-shadow:0 1px 1px rgba(0,0,0,.25),10px 10px 18px -10px rgba(0,0,0,.55)}
+.cov::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(255,255,255,.2) 2.5%,rgba(0,0,0,.1) 5.5%,transparent 10%,transparent 93%,rgba(255,255,255,.1))}
+.cov .badge{z-index:2}
+.book:hover .cov,.book:focus-visible .cov{transform:translateY(-10px) rotateY(-18deg);box-shadow:0 1px 1px rgba(0,0,0,.25),18px 18px 26px -12px rgba(0,0,0,.5)}
+.book[aria-pressed=true] .cov{transform:translateY(-14px);outline:2px solid var(--acc);outline-offset:4px}
+.bd{position:sticky;top:84px;border-radius:16px}
+.bdtop{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.cov.big{position:relative;display:block;width:92px;height:138px;flex:none;transform:rotate(-2deg)}
+.cov.big b{font-size:13px}.cov.big i{display:none}
+.lvp{display:inline-block;margin:0 6px 8px 0;padding:1px 10px;border:1px solid var(--rule);border-radius:999px;font:500 13px "IBM Plex Sans",sans-serif;background:var(--bg)}
+.lvp.free{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+@media(max-width:900px){.bd{position:static}}
+@media(max-width:600px){.cov{width:88px;height:132px}.plank{gap:12px}}
+/* languages */
+.langs{display:grid;grid-template-columns:240px minmax(0,1fr);border:1px solid var(--ink);background:var(--panel)}
+.ltabs{display:flex;flex-direction:column;gap:2px;padding:10px;border-right:1px solid var(--rule)}
+.lt{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
+.lt:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);transform:translateX(2px)}
+.lt[aria-selected=true]{background:var(--ink);color:var(--inv)}
+.lt img,.lt .mg,.lhead img,.lhead .mg{width:32px;height:32px;border-radius:8px;background:#fff;object-fit:contain;flex:none;margin:0;padding:2px}
+.lt .mg,.lhead .mg{background:var(--acc);color:var(--onacc);padding:0}
+.lt b{display:block;font-weight:600;line-height:1.25}
+.lt small{display:block;font-size:13px;opacity:.7;line-height:1.3}
+.lpanel{display:flex;flex-direction:column;gap:22px;padding:clamp(18px,2.5vw,28px)}
+.lhead{display:flex;gap:14px;align-items:center}
+.lhead img,.lhead .mg{width:48px;height:48px;border-radius:12px}
+.lhead h3{font-size:clamp(24px,2.6vw,30px)}
+.lgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.facts{display:flex;flex-direction:column;gap:14px;font-size:15px}
+.facts .k{display:block;margin-bottom:3px;font-size:13px;font-weight:600;color:var(--mute)}
+.pip{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:1px solid #262a33;border-radius:8px;background:#0f1117;color:#d7dae0}
+.pip code{flex:1;overflow-x:auto;white-space:nowrap;font:500 14px var(--codef)}
+.pip button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #2f3440;border-radius:6px;background:#181b23;color:#d7dae0;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.pip button svg{width:15px;height:15px}
+.pip button.ok{color:#98c379;border-color:#98c379}
+.ldocs{margin:0;padding-left:1.1em}
+.ldocs li{margin-bottom:4px}
+.lgrid .code{border-radius:10px;overflow:hidden}
+.lgrid .code pre{max-height:none}
+.tuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tut{display:flex;flex-direction:column;gap:6px;padding:8px;margin:-8px;border-radius:12px;text-decoration:none;transition:background .25s,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.tut:hover,.tut:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);transform:translateY(-3px);color:inherit}
+.tut .th{border-radius:8px}
+.tut:hover .th img{transform:scale(1.05)}
+.tut .play{width:36px;height:36px;left:8px;right:auto;bottom:8px;border-radius:8px}
+.tut .play::before{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
+.tut .len{position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.82);color:#fff;font:500 13px var(--numf)}
+.tut b{font:600 15px/1.3 "IBM Plex Sans",sans-serif}
+.tut .c{font-size:13px;color:var(--mute)}
+.lmore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lm{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);transition:transform .3s cubic-bezier(.2,.9,.3,1.3),border-color .25s,box-shadow .25s}
+.lm:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 12px 24px -16px color-mix(in srgb,var(--ink) 40%,transparent)}
+.lm .k{font-size:13px;color:var(--mute)}
+.lm>a{text-decoration:none}
+.lm b{font:700 20px "Space Grotesk",sans-serif}
+.lm p{margin:0;font-size:15px}
+.lm .vl{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;text-decoration:none}
+.lm .vl img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none}
+.lm .vl small{display:block;font-weight:400;color:var(--mute)}
+@media(max-width:900px){.langs{grid-template-columns:minmax(0,1fr)}.ltabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--rule)}.lt{flex:none}.lgrid{grid-template-columns:minmax(0,1fr)}.lmore{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tuts,.lmore{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lgi:hover,.chan:hover,.tut:hover,.lm:hover,.book:hover .cov{transform:none}}
+/* header aligned to the content column */
+.nav{max-width:calc(1240px + 2 * max(5vw,16px));gap:20px}
+.logo b{width:auto;min-width:36px;padding:0 6px;font-size:15px}
+.iconbtn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn:hover{border-color:var(--ink)}
+.gear svg{transition:transform .5s ease}
+.gear:hover svg{transform:rotate(60deg)}
+/* selection in the theme's own colours */
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit}
+.code ::selection,.pip ::selection{background:rgba(255,255,255,.2)}
+.ink ::selection{background:color-mix(in srgb,var(--acc) 45%,transparent)}
+/* accents that stay readable on inverted bands */
+:root{--ainv:light-dark(#ff8a5c,#b8401a)}
+:root[data-skin=royal]{--ainv:#6e520f}
+:root[data-skin=orange]{--ainv:#f2885a}
+:root[data-skin=gold]{--ainv:#e0b860}
+.ink a:hover,.ink .yes,.ink .tbtn[aria-pressed=true],.ink .chan:hover b,.ink .chan:focus-visible b{color:var(--ainv)}
+.chan:hover,.chan:focus-visible{color:inherit}
+/* arrows */
+.arw{width:14px;height:14px;flex:none;vertical-align:-2px}
+.go>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go .ar{display:inline-grid;place-items:center;flex:none}
+.go .ar .arw{width:16px;height:16px}
+.bt:hover .go .ar{transform:translate(2px,-2px)}
+.bt.tip{background:transparent;border-style:dashed}
+.bt.tip:hover{transform:none;box-shadow:none;border-color:var(--rule)}
+/* route stage bento */
+.stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;border-top:0;margin-top:22px;padding-top:0}
+.rb{border:1px solid var(--rule);border-radius:18px;background:var(--panel);padding:clamp(18px,2vw,26px)}
+.rb-learn{grid-column:span 4}
+.rb-done{grid-column:span 2;display:flex;flex-direction:column;gap:6px;background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.rb-done .ico svg{width:40px;height:40px;color:var(--acc)}
+.rb-done .lbl{color:inherit;opacity:.7;margin:14px 0 0}
+.rb-done p{margin:0;font:600 20px/1.35 "Space Grotesk",sans-serif}
+.rb-check,.rb-links{grid-column:span 3}
+.rk{font:500 13px var(--numf);color:var(--mute)}
+.rb h3{font-size:clamp(26px,3vw,34px);margin:6px 0 16px}
+.lrn{columns:2;column-gap:28px;margin:0!important;padding-left:1.1em}
+.lrn li{break-inside:avoid;margin-bottom:8px}
+.ckh{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.ring{width:52px;height:52px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--rule);stroke-width:5}
+.ring .rv{stroke:var(--acc);stroke-linecap:round;transition:stroke-dasharray .4s}
+.ckh b{display:block;font:600 20px var(--numf)}
+.rlinks{display:grid;gap:8px}
+.rl2{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);text-decoration:none;transition:transform .25s,border-color .25s}
+.rl2:hover{transform:translateX(3px);border-color:var(--ink);color:inherit}
+.rl2>span{flex:1;min-width:0}
+.rl2 b{display:block;font-weight:600}
+.rl2 small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.rl2 .lg,.rl2 .mg{width:36px;height:36px;border-radius:9px;margin:0}
+.rl2 .arw{color:var(--mute)}
+@media(max-width:900px){.rb-learn,.rb-done,.rb-check,.rb-links{grid-column:1/-1}.lrn{columns:1}}
+/* 3D books */
+.plank{gap:18px;padding:44px 22px 12px 14px;align-items:flex-end}
+.book{position:relative;flex:none;padding:0;border:0;background:none;perspective:900px;cursor:pointer}
+.b3{position:relative;display:block;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(24deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.book:hover .b3,.book:focus-visible .b3{transform:translateY(-10px) rotateY(-30deg)}
+.book[aria-pressed=true] .b3{transform:translateY(-12px) rotateY(-14deg)}
+.book[aria-pressed=true]::after{content:"";position:absolute;left:15%;right:15%;bottom:-9px;height:3px;border-radius:2px;background:var(--acc)}
+.f{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr{inset:0;transform:translateZ(calc(var(--t) / 2));border-radius:1px 3px 3px 1px;overflow:hidden;background:var(--sp,#444)}
+.fr img{display:block;width:100%;height:100%}
+.fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.16) 3%,rgba(0,0,0,.06) 6%,transparent 10%,transparent 88%,rgba(255,255,255,.08))}
+.fr .gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 9px}
+.fr .gen b{font:700 14px/1.15 "Space Grotesk",sans-serif;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fr .gen i{font-style:normal;font-size:13px;line-height:1.25;opacity:.85}
+.fr .gen svg{width:100%;height:26px}
+.sp{top:0;left:calc(var(--t) / -2);width:var(--t);height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:rotateY(-90deg);color:var(--spf,#fff);background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.14) 30%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.32)),var(--sp,#3a3a3a)}
+.sp em{max-height:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;writing-mode:vertical-rl;font:600 13px/1 "IBM Plex Sans",sans-serif;font-style:normal}
+.pg{top:3px;left:calc(var(--w) - var(--t) / 2);width:var(--t);height:calc(100% - 6px);transform:rotateY(90deg) translateZ(-2px);background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 25%,transparent 75%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,#f7f2e6 0 1px,#dcd4c1 1px 2px)}
+.tp{left:3px;top:calc(var(--t) / -2);width:calc(100% - 6px);height:var(--t);transform:rotateX(90deg) translateZ(-2px);background:repeating-linear-gradient(0deg,#f7f2e6 0 1px,#dcd4c1 1px 2px)}
+.bk{inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14% 11%;overflow:hidden;transform:rotateY(180deg) translateZ(calc(var(--t) / 2));color:var(--spf,#fff);background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),var(--sp,#333);font-size:13px;line-height:1.45;border-radius:3px 1px 1px 3px}
+.bk span{display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
+.bk i{font-style:normal;font-weight:600;opacity:.8}
+.bsh{position:absolute;left:4%;right:-14%;bottom:-5px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(1.5px);pointer-events:none}
+.fb{position:absolute;z-index:2;top:-30px;left:50%;transform:translateX(-50%);padding:0 8px;border-radius:999px;background:var(--acc);color:var(--onacc);font:600 13px/20px "IBM Plex Sans",sans-serif}
+.bd3{display:grid;place-items:center;height:290px;margin:-6px 0 8px;perspective:1300px}
+.bob{display:block;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bd3 .b3{transform:rotateY(28deg)}
+.bd3:hover .b3{transform:rotateY(-32deg)}
+.bd3.flip .b3{transform:rotateY(-158deg)}
+.bd .lvp{margin-top:4px}
+.bd h3{margin:4px 0 6px}
+@media(max-width:600px){.plank{gap:20px;padding:40px 14px 12px}.bd3{height:240px}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}.b3{transition:none}}
+/* settings sheet: follows the chosen theme */
+html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+.sheet{margin:0 0 0 auto;width:min(520px,calc(100vw / var(--z,1)));height:calc(100dvh / var(--z,1));max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--rule);background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;scrollbar-width:thin}
+.sheet::backdrop{background:color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.35));backdrop-filter:blur(3px)}
+.sheet[open]{animation:slin .42s cubic-bezier(.2,.8,.2,1)}
+.sheet[open]::backdrop{animation:fdin .42s ease}
+.sheet.out{animation:slout .26s cubic-bezier(.4,0,1,1) forwards}
+.sheet.out::backdrop{animation:fdin .26s ease reverse forwards}
+@keyframes slin{from{transform:translateX(100%)}}
+@keyframes slout{to{transform:translateX(100%)}}
+@keyframes fdin{from{opacity:0}}
+.shd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.shd h2{margin:2px 0 0;font-size:26px}
+.ket{font:500 13px var(--numf);color:var(--acct)}
+.sbody{display:flex;flex-direction:column;gap:40px;padding:26px 24px 44px}
+.sxh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--rule)}
+.sxh .no{font:500 13px var(--numf);color:var(--acct)}
+.sxh h3{margin:0;font:600 18px "Space Grotesk",sans-serif}
+/* theme cards show the real palette */
+.themes{display:grid;gap:12px}
+.thm{position:relative;display:block;width:100%;padding:8px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.thm:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
+.thm[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 30px -18px var(--acc)}
+.pal{display:flex;height:78px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}
+.pal>span{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:8px 10px;flex:1;transition:flex .45s cubic-bezier(.2,.8,.2,1)}
+.pal>span:first-child{flex:2.2}
+.thm:hover .pal>span:first-child{flex:1.6}
+.pal em{font:600 12px "IBM Plex Sans",sans-serif;font-style:normal;opacity:.75}
+.pal code{font:500 12px var(--numf);letter-spacing:.02em}
+.tn{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 6px 4px}
+.tn b{font-weight:600}
+.tn small{font-size:13px;color:var(--mute)}
+.tick{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.tick svg{width:15px;height:15px}
+.thm[aria-checked=true] .tick{transform:scale(1)}
+/* segmented control with a sliding thumb */
+.seg{position:relative;display:flex;gap:0;padding:4px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:10px;background:var(--ink);transition:transform .42s cubic-bezier(.3,1.2,.4,1),width .42s cubic-bezier(.3,1.2,.4,1)}
+.seg.still .thumb{transition:none}
+.seg button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:40px;padding:8px 6px;border:0;border-radius:10px;background:none;color:var(--mute);font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer;transition:color .3s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{color:var(--inv)}
+.seg .aa{height:26px;display:flex;align-items:flex-end;font-family:"Space Grotesk",sans-serif;font-weight:600;line-height:1}
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pst{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.sv{display:block;font:600 30px/1 var(--numf)}
+.sv small{font-size:15px;color:var(--mute)}
+.pst .sl{display:block;margin:6px 0 10px;font-size:13px;color:var(--mute)}
+.sb{display:block;height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
+.sb i{display:block;height:100%;border-radius:2px;background:var(--acc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:13px}
+.btn.danger:hover{background:#b3261e;border-color:#b3261e;color:#fff}
+/* about */
+.about{position:relative;padding:22px;border-radius:18px;background:var(--ink);color:var(--inv);overflow:hidden}
+.about::after{content:"|ψ⟩";position:absolute;right:-8px;top:-26px;font:500 120px var(--numf);color:var(--acc);opacity:.16;pointer-events:none}
+.abig{position:relative;font:700 34px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.ver{display:inline-block;margin-left:10px;vertical-align:middle;padding:2px 8px;border:1px solid color-mix(in srgb,var(--inv) 30%,transparent);border-radius:999px;font:500 12px var(--numf);letter-spacing:0;opacity:.8}
+.about p{margin:14px 0 0;opacity:.88}
+.princ{margin:16px 0 0;padding:0;list-style:none;counter-reset:p}
+.princ li{position:relative;padding:10px 0 10px 34px;border-top:1px solid color-mix(in srgb,var(--inv) 16%,transparent);counter-increment:p}
+.princ li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:11px;font:500 13px var(--numf);color:var(--ainv)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--inv) 12%,transparent);font-size:13px;font-weight:500}
+.maker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
+.bx{position:relative;min-width:0;padding:14px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.me{grid-column:1/-1;flex-direction:row!important;align-items:center!important;gap:16px!important;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;overflow:hidden}
+.dev{width:60px;height:60px;flex:none;margin-bottom:10px;border-radius:50%;object-fit:cover;background:var(--rule);box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--acc)}
+.mname{font:700 22px/1.1 "Space Grotesk",sans-serif}
+.me .small{margin-top:4px}
+.so2{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px}
+.so2.gh,.so2.xx,.so2.ln{grid-column:span 2}
+.so2:hover{transform:translateY(-3px);border-color:var(--ink);color:inherit}
+.bxt{display:flex;justify-content:space-between;align-items:flex-start}
+.bxt .li{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--bg);border:1px solid var(--rule)}
+.bxt svg:not(.arw){width:18px;height:18px}
+.bxt .arw{color:var(--mute);transition:transform .3s,color .3s}
+.so2:hover .arw{transform:translate(2px,-2px);color:var(--acct)}
+.bxb{display:flex;flex-direction:column;min-width:0}
+.bxb b{font-weight:600}
+.bxb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px var(--numf);color:var(--mute)}
+.cc{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.cc strong{color:var(--ink)}
+.ctile{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,#d97757 14%,transparent);border:1px solid color-mix(in srgb,#d97757 32%,transparent)}
+@media(max-width:420px){.so2{min-height:96px;padding:12px}}
+/* theme changes: a circle reveal when supported, otherwise a short colour fade */
+.vt::view-transition-old(root),.vt::view-transition-new(root){animation-duration:.35s;mix-blend-mode:normal}
+.vtc::view-transition-old(root),.vtc::view-transition-new(root){animation:none}
+.tx,.tx *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s!important}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}.abig{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.sheet[open],.sheet.out,.sheet[open]::backdrop{animation:none}.seg .thumb,.tick,.pal>span{transition:none}}
+/* qubit lab as bento tiles */
+.lab{gap:12px;border:0;background:none}
+.lab>.sph{border:1px solid var(--rule);border-radius:20px;background:var(--panel);overflow:hidden}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;align-content:start}
+.ctl>div{grid-column:1/-1;min-width:0;padding:16px 18px;border:1px solid var(--rule);border-radius:18px;background:var(--panel)}
+.ctl>div:nth-child(4),.ctl>.meas{grid-column:span 1}
+.ctl>.meas{align-content:flex-start}
+.ctl>div:nth-child(4) .lbl{flex-direction:column;align-items:flex-start;gap:2px}
+.ctl>.meas .out{flex-basis:100%}
+.ctl>p{grid-column:1/-1;padding:0 4px}
+.ctl .note{margin-bottom:0}
+.labx{gap:12px;border-top:0}
+.labx>.circ{border:1px solid var(--rule);border-radius:18px;background:var(--panel)}
+.labx>.codecell{border-radius:18px;overflow:hidden}
+.pi .c{display:flex;align-items:center;gap:6px}
+.cav{width:18px;height:18px;flex:none;border-radius:50%}
+@media(max-width:760px){.lab>.sph{border-bottom:1px solid var(--rule)}.labx>.circ{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}}
+@media(max-width:560px){.ctl>div:nth-child(4),.ctl>.meas{grid-column:1/-1}}
+/* glossary icons */
+#gl>div{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
+#gl .gli{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--acc) 25%,var(--rule));color:var(--acct);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+#gl .gli svg{width:24px;height:24px}
+#gl>div:hover .gli{transform:rotate(-6deg) scale(1.08)}
+.ink #gl .gli{color:var(--acc)}
+/* video poster when opened from a file */
+.ytn{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:500 13px "IBM Plex Sans",sans-serif;white-space:nowrap}
+/* developer bento */
+.me .mtx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.me .dev{margin:0}
+/* bookcase: walnut back panel, side walls and a solid shelf board */
+.pw{--wb:#2a1c13;--wm:#7b4f2e;--wl:#a8743f;--we:#5c3a20;padding:0 14px;border-radius:4px 4px 0 0;background:
+  linear-gradient(rgba(0,0,0,.5),transparent 38px),
+  linear-gradient(90deg,rgba(0,0,0,.35),transparent 26px,transparent calc(100% - 26px),rgba(0,0,0,.35)),
+  repeating-linear-gradient(90deg,rgba(255,220,180,.025) 0 2px,transparent 2px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),
+  var(--wb);
+  border-inline:12px solid var(--wm);border-top:12px solid var(--wm);
+  border-image:linear-gradient(90deg,var(--we),var(--wl) 40%,var(--wm)) 1;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.pw::after{left:-12px;right:-12px;bottom:-2px;height:22px;border-radius:0 0 3px 3px;z-index:0;
+  background:linear-gradient(var(--wl),#c48c55 3px,var(--wl) 7px,var(--wm) 8px,var(--we) 100%);
+  box-shadow:0 16px 24px -14px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.25)}
+.plank{position:relative;z-index:1;gap:13px;padding:46px 8px 18px;align-items:flex-end;overflow-x:auto;overflow-y:visible}
+.book{perspective:1000px;perspective-origin:50% 100%}
+.b3{transform-origin:50% 100%;transform:rotateY(20deg)}
+.book:hover .b3,.book:focus-visible .b3{transform:translateY(-8px) rotateY(-26deg)}
+.book[aria-pressed=true] .b3{transform:translateY(-10px) rotateY(-10deg)}
+.book[aria-pressed=true]::after{bottom:-12px}
+.bsh{bottom:-3px;left:-2%;right:-6%;height:10px;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.fb{top:-32px}
+.bkend{flex:none;align-self:flex-end;width:10px;height:70px;margin-left:4px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#3a3f47,#9aa3ad 45%,#4a5059);box-shadow:-14px 0 0 -6px transparent,4px 4px 8px rgba(0,0,0,.35)}
+.slab{margin-bottom:10px}
+@media(max-width:600px){.pw{padding:0 6px;border-inline-width:8px;border-top-width:8px}.pw::after{left:-8px;right:-8px}.plank{gap:14px;padding:42px 6px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#top"><b>|ψ⟩</b><span>Quantum, from zero</span></a>
+  <nav aria-label="Sections"><a href="#qubit">Qubit lab</a><a href="#bell">Entanglement</a><a href="#start">Start here</a><a href="#route">Route</a><a href="#watch">Watch</a><a href="#books">Books</a><a href="#resources">Resources</a><a href="#hardware">Hardware</a><a href="#sdks">Languages</a><a href="#community">Community</a><a href="#careers">Careers</a></nav>
+  <button class="iconbtn gear" id="gear" aria-label="Settings, themes and about" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="band hero" id="qubit"><div class="wrap">
+  <div class="herorow">
+    <h1>Quantum,<br>from zero.</h1>
+    <div>
+      <p class="lede">A free route into quantum computing, built around what actually gets people there: linear algebra, Python, one SDK, and projects you can show. Start by flipping a real qubit below.</p>
+      <div class="acts"><a class="btn" href="#start">Find your starting point</a><a class="btn ghost" href="#route">See the full route</a></div>
+    </div>
+  </div>
+
+  <div class="lab" style="margin-top:32px">
+    <div class="sph" id="sph"><svg id="bloch" role="img" aria-label="Bloch sphere showing the qubit’s current state"></svg><div class="klab" id="klab" aria-hidden="true"></div><div class="ang" id="ang"></div><div class="flash" id="flash" aria-hidden="true"></div></div>
+    <div class="ctl">
+      <div>
+        <div class="lbl"><span>Apply a gate</span><span id="gcount"></span></div>
+        <div class="gates" id="gates"></div>
+        <p class="note" id="gnote">A qubit starts in |0⟩, the north pole. Each gate is a rotation of this arrow, and a 2×2 matrix acting on two amplitudes.</p>
+      </div>
+      <div>
+        <div class="lbl"><span>Prepare a state</span></div>
+        <div class="chips" id="preps"></div>
+      </div>
+      <div>
+        <div class="lbl"><span>State vector</span><span>global phase removed</span></div>
+        <div class="state" id="sv"></div>
+      </div>
+      <div>
+        <div class="lbl"><span>Measurement probabilities</span><span>Born rule: |α|² + |β|² = 1</span></div>
+        <div id="probs"></div>
+      </div>
+      <div class="meas">
+        <button class="btn" id="m1">Measure once</button>
+        <button class="btn ghost" id="shots">Run 1024 shots</button>
+        <button class="chip" id="undo">Undo</button>
+        <span class="out" id="out" aria-live="polite"></span>
+      </div>
+      <p class="small" style="margin:0">Keyboard: <kbd>H</kbd> <kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd> <kbd>S</kbd> <kbd>T</kbd> apply gates, <kbd>M</kbd> measures, <kbd>U</kbd> undoes.</p>
+    </div>
+    <div class="labx">
+      <div class="circ">
+        <div class="lbl"><span>Your circuit</span><button class="chip sm" id="wclr">Clear circuit</button></div>
+        <div class="wire" id="wire" aria-label="Circuit. Click a gate to remove it."></div>
+        <p class="small" style="margin:0">Click a gate to remove it, or drag it to a new place. The sphere and the code follow.</p>
+      </div>
+      <div class="codecell"><div class="code" data-lang="The same circuit in Qiskit · Python"><pre id="qk"></pre><button id="copy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="logos" aria-label="Where the material comes from">
+  <div class="wrap"><p class="small" style="margin:0 0 12px;text-align:center">Everything linked here is free to start, from these and other publishers</p></div>
+  <div class="marq"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band" id="bell" style="padding-top:12px"><div class="wrap">
+  <div class="shead">
+    <h2>Entanglement in two clicks</h2>
+    <p class="lede">Two qubits, a Hadamard and a CNOT. Each bit alone is a fair coin, yet the pair always agrees. Switch to independent qubits and the agreement drops to chance.</p>
+  </div>
+  <div class="bell">
+    <div>
+      <div class="chips" id="bmode" role="group" aria-label="Circuit">
+        <button class="chip" data-m="ent" aria-pressed="true">Entangled: H then CNOT</button>
+        <button class="chip" data-m="ind" aria-pressed="false">Independent: H on each</button>
+      </div>
+      <svg class="bcirc" id="bcirc" viewBox="0 0 560 160" role="img" aria-label="Two-qubit circuit"></svg>
+      <div class="coins" aria-live="polite"><div class="coin" id="c0">?</div><div class="coin" id="c1">?</div><span class="small" id="blast">q<sub>0</sub> and q<sub>1</sub>, read left to right</span></div>
+      <div class="meas" style="margin-top:14px">
+        <button class="btn" id="b1">Measure the pair</button>
+        <button class="btn ghost" id="b100">Measure 100 times</button>
+        <button class="chip" id="bclr">Clear</button>
+      </div>
+    </div>
+    <div>
+      <div class="lbl"><span>State before measuring</span></div>
+      <div class="state" id="bstate"></div>
+      <div class="lbl" style="margin-top:18px"><span>Outcomes</span><span id="btot"></span></div>
+      <div class="tally" id="btally"></div>
+      <div class="agree" id="bagree"></div>
+      <p class="small" id="bnote"></p>
+      <div class="code" style="margin-top:12px"><pre id="bqk"></pre><button id="bcopy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ink" id="start"><div class="wrap">
+  <div class="shead">
+    <h2>Where should you start?</h2>
+    <p class="lede">Four answers set your starting stage, a week-by-week plan at your pace, and the first three things to open. Nothing leaves your browser.</p>
+  </div>
+  <div class="quiz">
+    <div class="qs" id="qs"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="route"><div class="wrap">
+  <div class="shead">
+    <h2>The route, as a circuit</h2>
+    <p class="lede">Six stages on one wire. Open a stage for what to learn, where to learn it and the test that tells you you’re done. Tick items as you go; progress stays in this browser.</p>
+  </div>
+  <div class="scroll"><div class="route" id="stations" role="tablist" aria-label="Stages"></div></div>
+  <div class="stage" id="stage" role="tabpanel"></div>
+</div></section>
+
+<section class="band ink" id="watch"><div class="wrap">
+  <div class="shead">
+    <h2>Watch these, in this order</h2>
+    <p class="lede">Nine videos, from the maths to Grover’s algorithm, playable right here. Your watched list stays in this browser.</p>
+  </div>
+  <div class="yt">
+    <div>
+      <div class="player" id="player"></div>
+      <h3 class="ptitle" id="ptitle"></h3>
+      <div class="pmeta" id="pmeta"></div>
+      <p class="pdesc" id="pdesc"></p>
+    </div>
+    <aside class="upnext" aria-label="Playlist">
+      <div class="uphead"><b>Quantum, from zero</b><span id="wprog"></span><div class="wbar"><i id="wbar"></i></div></div>
+      <ol class="plist" id="plist"></ol>
+    </aside>
+  </div>
+  <div class="chans" id="chans"></div>
+</div></section>
+
+<section class="band" id="books"><div class="wrap">
+  <div class="shead">
+    <h2>Books worth the shelf space</h2>
+    <p class="lede">Twenty books on four shelves: one for anyone curious, then three that take you from no maths to graduate level. Start with a free one; buy a printed book when a course leaves you wanting more. Pick a book to take it off the shelf.</p>
+  </div>
+  <div class="bbar"><div class="chips" id="bfil" role="group" aria-label="Level"><button class="chip" data-f="all">All shelves</button><button class="chip" data-f="Gen">For everyone</button><button class="chip" data-f="Start">Beginner</button><button class="chip" data-f="Middle">Intermediate</button><button class="chip" data-f="Deep">Advanced</button></div><label class="tog"><input type="checkbox" id="bfree"> Free only</label><span class="small" id="bcount"></span></div>
+  <div class="books">
+    <div class="shelfb" id="shelfb"></div>
+    <div class="bd" id="bd" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="resources" style="background:var(--panel)"><div class="wrap">
+  <div class="shead">
+    <h2>Free resources, sorted</h2>
+    <p class="lede">Every link below was checked on 7 December 2026. “Start” means no prior quantum knowledge needed; “Deep” means graduate level.</p>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search, e.g. Grover, PennyLane, India" aria-label="Search resources">
+    <select id="lv" aria-label="Level"><option value="">Any level</option><option value="Start">Start</option><option value="Middle">Middle</option><option value="Deep">Deep</option></select>
+  </div>
+  <div class="chips" id="types" style="margin-bottom:18px"></div>
+  <div class="small" id="rcount" style="margin-bottom:8px"></div>
+  <div class="bento" id="rl"></div>
+</div></section>
+
+<section class="band ink" id="hardware"><div class="wrap">
+  <div class="shead">
+    <h2>What you’re actually running on</h2>
+    <p class="lede">When your Qiskit job runs on IBM hardware, it lands on a chip at the bottom of a dilution refrigerator like this one, colder than outer space. Pick a stage to see what it does.</p>
+  </div>
+  <div class="hw">
+    <div><svg class="fridge" id="fridge" viewBox="0 0 480 700" role="img" aria-label="Illustration of a dilution refrigerator with temperature stages"></svg><p class="small" style="text-align:center">Illustration, not to scale. Amber pulses: control signals going down. Cyan: readout coming back up.</p></div>
+    <div>
+      <div class="hdet" id="hdet" aria-live="polite"></div>
+      <div class="tlist" id="tlist"></div>
+    </div>
+  </div>
+  <h3 style="margin:48px 0 14px">Other ways to build a qubit</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Type</th><th>The qubit is</th><th>Strength</th><th>Challenge</th><th>Who builds it</th></tr></thead>
+    <tbody id="mods"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="sdks"><div class="wrap">
+  <div class="shead">
+    <h2>Quantum languages, one Bell pair each</h2>
+    <p class="lede">The same two-qubit circuit in seven languages, each with a short video course. All free. Learn one well: Qiskit if you want IBM’s courses and free hardware, PennyLane if machine learning is the goal.</p>
+  </div>
+  <div class="langs">
+    <div class="ltabs" id="ltabs" role="tablist" aria-label="Languages"></div>
+    <div class="lpanel" id="lpanel" role="tabpanel"></div>
+  </div>
+  <h3 style="margin:44px 0 14px">Also worth knowing</h3>
+  <div class="lmore" id="lmore"></div>
+</div></section>
+
+<section class="band" id="community" style="background:var(--panel)"><div class="wrap">
+  <div class="shead">
+    <h2>Learn with other people</h2>
+    <p class="lede">Communities where beginners ask questions and people already in the field answer them. Join one, read for a week, then ask.</p>
+  </div>
+  <div class="bento" id="comm"></div>
+</div></section>
+
+<section class="band ink" id="careers"><div class="wrap">
+  <div class="shead">
+    <h2>What free courses can lead to</h2>
+    <p class="lede">Courses plus public projects get you into internships, research-assistant roles and quantum software work. Hardware and theory research usually want a Master’s or PhD. Projects and GitHub count for more than certificates.</p>
+  </div>
+  <div class="scroll"><table class="stack" style="color:inherit">
+    <thead><tr><th>Role</th><th>What you do</th><th>What gets you in</th><th>Open early?</th></tr></thead>
+    <tbody id="roles"></tbody>
+  </table></div>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:12px">Who hires, worldwide</h3>
+      <ul>
+        <li>Platform companies: IBM Quantum, Google Quantum AI, Microsoft, AWS (Braket), NVIDIA (CUDA-Q)</li>
+        <li>Hardware and startups: <a href="https://ionq.com/careers">IonQ</a>, <a href="https://www.quantinuum.com/careers">Quantinuum</a>, Rigetti, PsiQuantum, Xanadu, Alice &amp; Bob, Quandela, Quantum Machines</li>
+        <li>Consulting and industry: Deloitte, Booz Allen, Applied Materials, banks and trading firms exploring quantum</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">In India</h3>
+      <ul>
+        <li>The <a href="https://dst.gov.in/national-quantum-mission-nqm">National Quantum Mission</a> funds hubs, startups and fellowships; watch DST announcements</li>
+        <li>Startups: <a href="https://www.qnulabs.com">QNu Labs</a> (quantum security), <a href="https://www.qpiai.tech">QpiAI</a>, and others in photonics, sensing and simulation</li>
+        <li>Corporates: IBM India, Fujitsu Research India, TCS, Infosys, L&amp;T, Deloitte</li>
+        <li>Research internships: IISc, IITs, TIFR, IISERs and hub partners such as SETS Chennai</li>
+        <li>Hubs: Bengaluru, Hyderabad, Chennai, Pune, Delhi NCR</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:28px;max-width:80ch">Pay is reported, not verified: junior engineering and research roles in India are often quoted around ₹8–15 LPA, and hub research internships around ₹15,000 a month. Both vary widely; check each listing.</p>
+  <div class="two" style="margin-top:28px">
+    <div>
+      <h3 style="margin-bottom:12px">What makes an application stand out</h3>
+      <ul>
+        <li>One or two finished projects with a README someone else can run</li>
+        <li>A merged pull request to Qiskit, PennyLane or another open-source project</li>
+        <li>Being able to explain the linear algebra behind your own circuits</li>
+        <li>A short write-up of a result, including what went wrong on real hardware</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Where openings appear</h3>
+      <ul>
+        <li>Company career pages and LinkedIn, filtered for "quantum"</li>
+        <li><a href="https://qosf.org">QOSF</a> mentorship cohorts and <a href="https://unitary.foundation">Unitary Foundation</a> microgrants</li>
+        <li><a href="https://www.ibm.com/quantum/events">IBM Quantum events</a>, Qiskit Fall Fest and hackathons, including those run by <a href="https://quantumx.foundation">QuantumX</a></li>
+        <li><a href="https://quantumcomputingreport.com">Quantum Computing Report</a> for industry news and who is growing</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+  <div class="shead">
+    <h2>Words you’ll meet in week one</h2>
+    <p class="lede">Short, working definitions. Each one is something you can see in the qubit lab at the top of the page.</p>
+  </div>
+  <dl id="gl"></dl>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap foot">
+  <div>
+    <div class="logo" style="margin-bottom:12px"><b>|ψ⟩</b>Quantum, from zero</div>
+    <p class="small" style="max-width:46ch">A free study guide for anyone starting quantum computing. Not affiliated with any company listed. Visual direction after the <a href="https://quantumx.foundation">QuantumX Foundation</a>. Links checked 7 December 2026.</p>
+  </div>
+  <div><h3 style="font-size:17px;margin-bottom:8px">Begin today</h3><ul>
+    <li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information">IBM: Basics of Quantum Information</a></li>
+    <li><a href="https://pennylane.ai/codebook">PennyLane Codebook</a></li>
+    <li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab">Essence of Linear Algebra</a></li></ul></div>
+  <div><h3 style="font-size:17px;margin-bottom:8px">Find people</h3><ul>
+    <li><a href="https://quantumx.community">QuantumX community</a></li>
+    <li><a href="https://quantumcomputing.stackexchange.com">Quantum Computing Stack Exchange</a></li>
+    <li><a href="https://qosf.org">Quantum Open Source Foundation</a></li></ul></div>
+</div></footer>
+
+<dialog class="sheet" id="settings" aria-labelledby="sttl">
+  <div class="shd"><div><span class="ket">|settings⟩</span><h2 id="sttl">Make it yours</h2></div><button class="iconbtn" id="sclose" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sbody">
+    <section class="sx">
+      <div class="sxh"><span class="no">01</span><h3>Colour theme</h3></div>
+      <div class="themes" id="themes" role="radiogroup" aria-label="Colour theme"></div>
+      <div class="sxh" style="margin-top:28px"><span class="no">02</span><h3>Text size</h3></div>
+      <div class="seg big" id="zoom" role="radiogroup" aria-label="Text size"><span class="thumb" aria-hidden="true"></span><button data-v="0.9" role="radio"><span class="aa" style="font-size:14px">Aa</span>Small</button><button data-v="1" role="radio"><span class="aa" style="font-size:18px">Aa</span>Default</button><button data-v="1.12" role="radio"><span class="aa" style="font-size:22px">Aa</span>Large</button></div>
+    </section>
+    <section class="sx">
+      <div class="sxh"><span class="no">03</span><h3>Your progress</h3></div>
+      <div class="stats" id="pstat"></div>
+      <p class="small" style="margin:12px 0 14px">Saved in this browser only, with no account. Export a file to carry it to another device, then import it there.</p>
+      <div class="acts"><button class="btn ghost sm" id="pexp">Export</button><label class="btn ghost sm" for="pimp" tabindex="0">Import</label><input type="file" id="pimp" accept="application/json,.json" hidden><button class="btn ghost sm danger" id="prst">Reset</button></div>
+      <p class="small" id="pmsg" aria-live="polite" style="margin:10px 0 0"></p>
+    </section>
+    <section class="sx">
+      <div class="sxh"><span class="no">04</span><h3>About</h3></div>
+      <div class="about">
+        <div class="abig">Quantum,<br>from zero<span class="ver">v1 · local</span></div>
+        <p>A free, self-paced route into quantum computing. Flip a real qubit, follow six stages from linear algebra to your first role, and find the courses, videos, books, code and people worth your time, all on one page.</p>
+        <ol class="princ">
+          <li><b>Learn by doing.</b> A working qubit lab and Bell-pair demo, with the code they write.</li>
+          <li><b>A route with a finish line.</b> Every stage ends in a test that tells you you’re done.</li>
+          <li><b>Only what’s worth your time.</b> Every link is free to start and checked by hand.</li>
+        </ol>
+        <div class="chips"><span>Free</span><span>No account</span><span>No tracking</span><span>One file</span></div>
+      </div>
+      <div class="maker">
+        <div class="bx me"><img class="dev" id="devimg" alt="" width="60" height="60"><span class="mtx"><span class="ket">made by</span><span class="mname">Mohamed Thoufic</span><span class="small">Designed and built Quantum, from zero</span></span></div>
+        <a class="bx so2 gh" href="https://github.com/iamthoufic" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 011.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0012 .3"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>GitHub</b><span>@iamthoufic</span></span></a>
+        <a class="bx so2 xx" href="https://x.com/iamthoufic" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>X</b><span>@iamthoufic</span></span></a>
+        <a class="bx so2 ln" href="https://www.linkedin.com/in/mohamedthoufic/" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>LinkedIn</b><span>mohamedthoufic</span></span></a>
+        <div class="bx cc"><span class="ctile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757"/></svg></span><span>Built with <strong>Claude Code</strong>, Anthropic’s AI coding tool, as a pair programmer.</span></div>
+      </div>
+      <p class="small" style="margin:16px 0 0">Product names, logos and book covers belong to their owners and are shown only to identify each resource.</p>
+    </section>
+  </div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const A=p=>{p=p.replace('logos/../','');return(window.ASSETS&&window.ASSETS[p])||p};
+const ketify=h=>h.replace(/\|([^|⟩<>\s]{1,6})⟩/g,'<span class="ket"><span class="vh">|</span>$1<span class="vh">⟩</span></span>');
+const pct=p=>{const x=Math.round(p*1000)/10;return(x%1?x.toFixed(1):x.toFixed(0))+'%'};
+const HLX={py:{c:'#.*$',k:'from|import|as|def|return|for|in|print|if|else|None|True|False|with|lambda',cl:'QuantumCircuit|Circuit|LocalSimulator|StatevectorSampler|Simulator|LineQubit'},
+ qs:{c:'\\/\\/.*$',k:'operation|function|import|open|namespace|use|let|mutable|set|return|for|in|if|else|within|apply',cl:'Qubit|Result|Unit|Int|Bool|Double'},
+ qasm:{c:'\\/\\/.*$',k:'OPENQASM|include|qubit|bit|measure|reset|gate',cl:'h|cx|x|z'}};
+const hl=(src,lang='py')=>{const L=HLX[lang],re=new RegExp(`(${L.c})|('[^']*'|"[^"]*")|\\b(${L.k})\\b|\\b(${L.cl})\\b|(\\.?[A-Za-z_]\\w*)(?=\\()|\\b(\\d+(?:\\.\\d+)?)\\b`,'gm');let out='',last=0,m;while((m=re.exec(src))){out+=esc(src.slice(last,m.index));const t=esc(m[0]);out+=m[1]?`<span class="tk-com">${t}</span>`:m[2]?`<span class="tk-str">${t}</span>`:m[3]?`<span class="tk-kw">${t}</span>`:m[4]?`<span class="tk-cls">${t}</span>`:m[5]?(m[5][0]==='.'?`.<span class="tk-fn">${esc(m[5].slice(1))}</span>`:`<span class="tk-fn">${t}</span>`):`<span class="tk-num">${t}</span>`;last=re.lastIndex}return out+esc(src.slice(last))};
+const ARW='<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+const ICO_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',ICO_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const copyBtn=(btn,pre)=>btn.addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(pre.textContent)}catch(e){ok=false;const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}btn.classList.toggle('ok',ok);btn.innerHTML=(ok?ICO_OK:ICO_COPY)+`<span>${ok?'Copied':'Selected: press Ctrl+C'}</span>`;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=ICO_COPY+'<span>Copy</span>'},1800)});
+
+/* ---------- qubit maths ---------- */
+const C=(re,im=0)=>({re,im});
+const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const add=(a,b)=>C(a.re+b.re,a.im+b.im);
+const ab2=a=>a.re*a.re+a.im*a.im;
+const r2=Math.SQRT1_2,PI=Math.PI;
+const G={
+  H:{m:[[C(r2),C(r2)],[C(r2),C(-r2)]],ax:[r2,0,r2],a:PI,d:'Hadamard. Sends |0⟩ to an equal superposition |+⟩: a half-turn about the axis between X and Z.'},
+  X:{m:[[C(0),C(1)],[C(1),C(0)]],ax:[1,0,0],a:PI,d:'Pauli-X, the quantum NOT. Swaps |0⟩ and |1⟩: a half-turn about X.'},
+  Y:{m:[[C(0),C(0,-1)],[C(0,1),C(0)]],ax:[0,1,0],a:PI,d:'Pauli-Y. Flips the bit and adds a phase: a half-turn about Y.'},
+  Z:{m:[[C(1),C(0)],[C(0),C(-1)]],ax:[0,0,1],a:PI,d:'Pauli-Z, a phase flip. Probabilities stay put, but |+⟩ becomes |−⟩. Try it after H.'},
+  S:{m:[[C(1),C(0)],[C(0),C(0,1)]],ax:[0,0,1],a:PI/2,d:'S gate. A quarter-turn about Z: changes phase only, so the bars below do not move.'},
+  T:{m:[[C(1),C(0)],[C(0),C(Math.cos(PI/4),Math.sin(PI/4))]],ax:[0,0,1],a:PI/4,d:'T gate. An eighth-turn about Z. H and T together can approximate any single-qubit gate.'}
+};
+const PREP=[['|0⟩',[]],['|1⟩',['X']],['|+⟩',['H']],['|−⟩',['X','H']],['|i⟩',['H','S']],['Random',null]];
+let st=[C(1),C(0)],hist=[];
+const applyM=(m,s)=>[add(mul(m[0][0],s[0]),mul(m[0][1],s[1])),add(mul(m[1][0],s[0]),mul(m[1][1],s[1]))];
+const bloch=s=>{const[a,b]=s;return[2*(a.re*b.re+a.im*b.im),2*(a.re*b.im-a.im*b.re),ab2(a)-ab2(b)]};
+const replay=()=>{let s=[C(1),C(0)];for(const h of hist){if(h.g==='M')s=h.r?[C(0),C(1)]:[C(1),C(0)];else s=applyM(G[h.g].m,s)}return s};
+
+/* ---------- vectors & animation ---------- */
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const rot=(v,k,t)=>{const c=Math.cos(t),s=Math.sin(t),kv=cross(k,v),d=dot(k,v)*(1-c);return[0,1,2].map(i=>v[i]*c+kv[i]*s+k[i]*d)};
+let cur=[0,0,1],queue=[],anim=null;
+function toAxis(from,to){let k=cross(from,to);const a=Math.acos(Math.max(-1,Math.min(1,dot(from,to))));if(Math.hypot(...k)<1e-6){if(a<1e-6)return null;k=Math.abs(from[0])<.9?cross(from,[1,0,0]):cross(from,[0,1,0])}return{k:norm(k),a}}
+function enqueue(item){queue.push(item);if(!anim)requestAnimationFrame(step)}
+function step(now){
+  if(!anim){const it=queue.shift();if(!it){drawB(bloch(st));return}
+    let k,a;if(it.to){const r=toAxis(cur,it.to);if(!r){requestAnimationFrame(step);return}k=r.k;a=r.a}else{k=it.k;a=it.a}
+    anim={from:cur,k,a,t0:now,dur:RM.matches?1:Math.max(260,a*230)}}
+  const p=Math.min(1,(now-anim.t0)/anim.dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
+  const v=rot(anim.from,anim.k,anim.a*e);drawB(v);
+  if(p>=1){cur=rot(anim.from,anim.k,anim.a);anim=null}
+  requestAnimationFrame(step)}
+
+/* ---------- Bloch drawing ---------- */
+const svg=$('bloch'),sph=$('sph');
+const AZ=-0.62,EL=0.34,LT=norm([-0.45,0.68,0.6]);
+const view=u=>{const ca=Math.cos(AZ),sa=Math.sin(AZ),ce=Math.cos(EL),se=Math.sin(EL),xp=u[0]*ca-u[1]*sa,yp=u[0]*sa+u[1]*ca;return[yp,u[2]*ce-xp*se,xp*ce+u[2]*se]};
+const shade=i=>{i=Math.max(0,Math.min(1,i));return i<.6?`color-mix(in srgb,var(--acc),#000 ${Math.round((.6-i)/.6*60)}%)`:`color-mix(in srgb,var(--acc),#fff ${Math.round((i-.6)/.4*50)}%)`};
+let shown=[0,0,1];
+function drawB(v){
+  shown=v;const W=sph.clientWidth,H=sph.clientHeight;if(!W)return;
+  const R=Math.min(W,H)/2-50,cx=W/2,cy=H/2-6,f=n=>n.toFixed(1);
+  const P=u=>{const q=view(u);return[cx+R*q[0],cy-R*q[1]]};
+  const ring=(g,mode)=>{let d='',pen=false;for(let i=0;i<=144;i++){const u=g(i/144*2*PI),dep=view(u)[2],ok=mode==='all'||(mode==='front'?dep>=0:dep<=0);if(ok){const[x,y]=P(u);d+=(pen?'L':'M')+f(x)+' '+f(y);pen=true}else pen=false}return d};
+  const EQ=t=>[Math.cos(t),Math.sin(t),0],M1=t=>[Math.cos(t),0,Math.sin(t)],M2=t=>[0,Math.cos(t),Math.sin(t)];
+  const rings=mode=>`<path d="${ring(EQ,mode)}" stroke="var(--mute)" stroke-width="1.4"/><path d="${ring(M1,mode)}" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.1"/><path d="${ring(M2,mode)}" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.1"/>`;
+  const axes=front=>[[1,0,0],[0,1,0],[0,0,1]].map(a=>{const sg=view(a)[2]>=0?1:-1,e=a.map(x=>x*sg*(front?1:-1)),[x1,y1]=P([0,0,0]),[x2,y2]=P(e);return`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`}).join('');
+  const labs=[],lab=(u,t)=>{const[x,y]=P(u.map(q=>q*1.2));labs.push(`<span style="left:${f(x)}px;top:${f(y)}px">${ketify(t)}</span>`);return''};
+  const arrow=op=>{
+    const n=norm(v),a=Math.abs(n[2])<.9?[0,0,1]:[1,0,0],e1=norm(cross(n,a)),e2=cross(n,e1),N=22;
+    const rad=k=>{const t=k/N*2*PI;return[0,1,2].map(i=>Math.cos(t)*e1[i]+Math.sin(t)*e2[i])};
+    const at=(h,r,k)=>{const q=rad(k);return[0,1,2].map(i=>h*n[i]+r*q[i])};
+    const rs=.024,h0=.03,h1=.8,rh=.08,hb=.78,sl=rh/(1-hb),F=[];
+    for(let k=0;k<N;k++){const m=rad(k+.5);F.push({p:[at(h0,rs,k),at(h0,rs,k+1),at(h1,rs,k+1),at(h1,rs,k)],n:m});F.push({p:[at(hb,rh,k),at(hb,rh,k+1),n],n:norm(m.map((x,i)=>x+sl*n[i]))})}
+    F.push({p:Array.from({length:N},(_,k)=>at(hb,rh,k)),n:n.map(x=>-x)});
+    return`<g opacity="${op}">`+F.map(o=>({...o,nv:view(o.n),d:o.p.reduce((s2,q)=>s2+view(q)[2],0)/o.p.length})).filter(o=>o.nv[2]>0).sort((a2,b2)=>a2.d-b2.d).map(o=>{const c=shade(.18+.82*Math.max(0,dot(o.nv,LT)));return`<polygon points="${o.p.map(q=>P(q).map(f).join(',')).join(' ')}" style="fill:${c};stroke:${c}" stroke-width=".7" stroke-linejoin="round"/>`}).join('')+'</g>'};
+  const vd=view(v)[2],sh=P([v[0],v[1],0]),tip=P(v),[ox,oy]=P([0,0,0]),flat=Math.hypot(v[0],v[1])>.02;
+  svg.innerHTML=`<defs><radialGradient id="sg" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="color-mix(in srgb,var(--bg),var(--ink) 9%)"/></radialGradient></defs>`+
+    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#sg)" stroke="var(--ink)" stroke-width="1.5"/>`+
+    `<path d="${ring(EQ,'all')}Z" fill="var(--ink)" fill-opacity=".05"/>`+
+    `<g fill="none" stroke-dasharray="3 5">${rings('back')}</g>`+
+    `<g stroke="var(--mute)" stroke-opacity=".55" stroke-dasharray="3 5">${axes(false)}</g>`+
+    (vd<0?arrow(.6):'')+
+    `<g fill="none">${rings('front')}</g>`+
+    `<g stroke="var(--mute)" stroke-width="1.2">${axes(true)}</g>`+
+    (flat?`<g stroke="var(--mute)" stroke-dasharray="2 4"><line x1="${f(ox)}" y1="${f(oy)}" x2="${f(sh[0])}" y2="${f(sh[1])}"/><line x1="${f(sh[0])}" y1="${f(sh[1])}" x2="${f(tip[0])}" y2="${f(tip[1])}"/></g><circle cx="${f(sh[0])}" cy="${f(sh[1])}" r="3" fill="var(--mute)"/>`:'')+
+    `<circle cx="${f(ox)}" cy="${f(oy)}" r="3.5" fill="var(--ink)"/>`+
+    (vd>=0?arrow(1):'')+
+    lab([0,0,1],'|0⟩')+lab([0,0,-1],'|1⟩')+lab([1,0,0],'|+⟩')+lab([-1,0,0],'|−⟩')+lab([0,1,0],'|i⟩')+lab([0,-1,0],'|−i⟩');$('klab').innerHTML=labs.join('');
+  const th=Math.acos(Math.max(-1,Math.min(1,v[2])))*180/PI,ph=(Math.atan2(v[1],v[0])*180/PI+360)%360;
+  $('ang').innerHTML=`<span><i>θ</i><b>${Math.round(th)}°</b></span><span><i>φ</i><b>${flat?Math.round(ph)%360+'°':'–'}</b></span>`;
+}
+const bro=new ResizeObserver(()=>drawB(shown));bro.observe(sph);
+
+/* ---------- readouts ---------- */
+const fmt=x=>{const r=Math.round(x*1000)/1000;return(Object.is(r,-0)?0:r).toFixed(3).replace(/\.?0+$/,'')||'0'};
+const cfmt=z=>{const re=Math.abs(z.re)<5e-4?0:z.re,im=Math.abs(z.im)<5e-4?0:z.im;if(!im)return fmt(re);if(!re)return(im<0?'−':'')+fmt(Math.abs(im))+'i';return`(${fmt(re)} ${im<0?'−':'+'} ${fmt(Math.abs(im))}i)`};
+function render(){
+  let[a,b]=st;const ref=ab2(a)>1e-9?a:b,m=Math.sqrt(ab2(ref)),ph=C(ref.re/m,-ref.im/m);a=mul(a,ph);b=mul(b,ph);
+  const terms=[];if(ab2(a)>1e-7)terms.push(`${cfmt(a)==='1'?'':cfmt(a)}|0⟩`);if(ab2(b)>1e-7)terms.push(`${cfmt(b)==='1'?'':cfmt(b).replace(/^−/,'−')}|1⟩`);
+  $('sv').textContent='|ψ⟩ = '+terms.join(' + ').replace('+ −','− ');
+  const p0=ab2(st[0]),p1=ab2(st[1]);
+  $('probs').innerHTML=[['0',p0],['1',p1]].map(([k,p])=>`<div class="prow"><span><i class="mi">P</i>(${k})</span><div class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><span>${pct(p)}</span></div>`).join('');
+  $('gcount').textContent=hist.length?`${hist.length} step${hist.length>1?'s':''}`:'';
+  $('wire').innerHTML=`<span class="q">q<sub>0</sub> |0⟩</span>`+hist.map((h,i)=>`<span class="seg"></span><button class="g${h.g==='M'?' ms':''}" data-i="${i}" draggable="true" title="${h.g==='M'?'Measured '+h.r:G[h.g].d}. Click to remove, drag to move." aria-label="Step ${i+1}: ${h.g==='M'?'measurement, result '+h.r:h.g+' gate'}. Remove">${h.g==='M'?'M'+h.r:h.g}<span class="x" aria-hidden="true">×</span></button>`).join('')+`<span class="tail"></span><span class="g ms end" title="Final measurement">M</span>`;
+  $('qk').innerHTML=hl(['from qiskit import QuantumCircuit','','qc = QuantumCircuit(1, 1)',...hist.map(h=>h.g==='M'?'qc.measure(0, 0)':`qc.${h.g.toLowerCase()}(0)`),'qc.measure(0, 0)','print(qc.draw())'].join('\n'));
+  $('undo').disabled=!hist.length;$('wclr').disabled=!hist.length;
+}
+function gate(g){const gb=$('gates').querySelector(`[data-g="${g}"]`);if(gb){gb.classList.remove('hit');void gb.offsetWidth;gb.classList.add('hit')}st=applyM(G[g].m,st);hist.push({g});$('gnote').textContent=G[g].d;$('out').textContent='';enqueue({k:G[g].ax,a:G[g].a});render()}
+$('gates').innerHTML=Object.keys(G).map(g=>`<button class="gate" data-g="${g}" aria-label="${g} gate">${g}</button>`).join('');
+$('gates').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)gate(b.dataset.g)});
+$('preps').innerHTML=PREP.map((p,i)=>`<button class="chip m" data-p="${i}">${p[0]}</button>`).join('');
+$('preps').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;let seq=PREP[b.dataset.p][1];
+  if(!seq){const ks=Object.keys(G);seq=Array.from({length:5},()=>ks[Math.floor(Math.random()*ks.length)])}
+  st=[C(1),C(0)];hist=[];enqueue({to:[0,0,1]});seq.forEach(g=>{st=applyM(G[g].m,st);hist.push({g});enqueue({k:G[g].ax,a:G[g].a})});
+  $('gnote').textContent=seq.length?`Prepared with ${seq.join(', then ')}. Every named state is a short sequence of gates from |0⟩.`:'Back to |0⟩, the north pole.';$('out').textContent='';render()});
+$('m1').addEventListener('click',()=>{const r=Math.random()<ab2(st[0])?0:1;st=r?[C(0),C(1)]:[C(1),C(0)];hist.push({g:'M',r});enqueue({to:[0,0,r?-1:1]});
+  $('out').textContent=`Measured ${r}. The superposition is gone.`;const fl=$('flash');fl.textContent=r;fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');$('gnote').textContent='Measurement collapses the state to |0⟩ or |1⟩ with the probabilities shown. Measure again: you will get the same answer.';render()});
+$('shots').addEventListener('click',()=>{const p0=ab2(st[0]);let n0=0;for(let i=0;i<1024;i++)if(Math.random()<p0)n0++;
+  $('out').textContent=`1024 shots:  |0⟩ ${n0}   |1⟩ ${1024-n0}`;$('gnote').textContent='Real hardware and simulators run a circuit many times (“shots”) and count outcomes. The counts approximate the probabilities, with noise.'});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;hist.pop();st=replay();enqueue({to:bloch(st)});$('out').textContent='';$('gnote').textContent='Undone.';render()});
+copyBtn($('copy'),$('qk'));
+{
+const W=$('wire');let dragI=-1;
+const resync=msg=>{st=replay();enqueue({to:bloch(st)});$('out').textContent='';$('gnote').textContent=msg;render()};
+W.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,h=hist[i];hist.splice(i,1);resync(`Removed ${h.g==='M'?'the measurement':'the '+h.g+' gate'} at step ${i+1}. The state was recomputed from |0⟩.`);const nx=W.querySelector(`[data-i="${Math.min(i,hist.length-1)}"]`);if(nx)nx.focus()});
+W.addEventListener('dragstart',e=>{const b=e.target.closest('[data-i]');if(!b)return;dragI=+b.dataset.i;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragI))});
+W.addEventListener('dragend',()=>{dragI=-1;W.querySelectorAll('.dragging,.over').forEach(x=>x.classList.remove('dragging','over'))});
+W.addEventListener('dragover',e=>{const b=e.target.closest('[data-i]');if(dragI<0||!b)return;e.preventDefault();W.querySelectorAll('.over').forEach(x=>x!==b&&x.classList.remove('over'));b.classList.add('over')});
+W.addEventListener('drop',e=>{const b=e.target.closest('[data-i]');if(dragI<0||!b)return;e.preventDefault();const to=+b.dataset.i;if(to!==dragI){const[h]=hist.splice(dragI,1);hist.splice(to,0,h);resync(`Moved ${h.g==='M'?'the measurement':'the '+h.g+' gate'} to step ${to+1}. Order matters: most gates don’t commute.`)}dragI=-1});
+$('wclr').addEventListener('click',()=>{hist=[];resync('Circuit cleared. Back to |0⟩.')});
+}
+render();drawB(cur);
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;const k=e.key.toUpperCase();if(G[k])gate(k);else if(k==='M')$('m1').click();else if(k==='U')$('undo').click()});
+
+/* ---------- resources ---------- */
+const RES=[
+['la','Essence of Linear Algebra','3Blue1Brown','Maths','Start','https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab','Visual intuition for vectors, matrices as transformations, eigenvectors. Watch this first.'],
+['cx','Complex numbers','Khan Academy','Maths','Start','https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex','Arithmetic, modulus, polar form and Euler’s formula, with practice sets.'],
+['strang','Linear Algebra (18.06)','MIT OpenCourseWare, Gilbert Strang','Maths','Middle','https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/','Full lectures and problem sets when you want rigour behind the intuition.'],
+['wong','Introduction to Classical and Quantum Computing','Thomas Wong','Book','Start','https://www.thomaswong.net/','Free textbook that assumes only high-school maths and builds up from classical bits.'],
+['ibmb','Basics of Quantum Information','IBM Quantum Learning','Course','Start','https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information','The best structured first course: single and multiple systems, entanglement, teleportation, with Qiskit.'],
+['ibma','Fundamentals of Quantum Algorithms','IBM Quantum Learning','Course','Middle','https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms','Query algorithms, phase estimation, Shor’s factoring and Grover, by John Watrous.'],
+['ibmg','General Formulation of Quantum Information','IBM Quantum Learning','Course','Deep','https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information','Density matrices, channels and measurements in full generality.'],
+['ibme','Foundations of Quantum Error Correction','IBM Quantum Learning','Course','Deep','https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction','Stabilizer codes, the surface code and fault tolerance.'],
+['ibmu','Utility-scale Quantum Computing','IBM Quantum Learning','Course','Middle','https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing','A taught university course on running large circuits on today’s noisy hardware.'],
+['cb','PennyLane Codebook','Xanadu','Practice','Start','https://pennylane.ai/codebook','Interactive coding modules from single gates to variational algorithms. Learn by doing.'],
+['qc','Quantum Country','Andy Matuschak and Michael Nielsen','Course','Start','https://quantum.country/','Essays with built-in spaced repetition, so the ideas stick. Strong on intuition.'],
+['mit','Quantum Information Science I (8.370x)','MIT OpenCourseWare','Course','Deep','https://ocw.mit.edu/courses/8-370x-quantum-information-science-i-spring-2018/','University course materials: from qubits through algorithms and error correction.'],
+['edx','Quantum computing on edX','MITx, DelftX and others','Course','Middle','https://www.edx.org/learn/quantum-computing','Many courses, including DelftX Quantum 101, are free to audit. Certificates cost money.'],
+['nptel','NPTEL quantum courses','IITs and IISc','Course','Middle','https://nptel.ac.in/courses','Indian university lecture series; search “quantum”. Useful if you want exam-based certificates.'],
+['msr','Quantum Computing for Computer Scientists','Microsoft Research','Video','Start','https://www.youtube.com/watch?v=F_Riqjdh2oM','One talk that derives qubits and Deutsch’s algorithm with nothing but matrices.'],
+['grover','But what is quantum computing? (Grover’s algorithm)','3Blue1Brown','Video','Middle','https://www.youtube.com/watch?v=RQWpF2Gb-gU','The geometric picture of Grover search. Watch after you know what a state vector is.'],
+['qyt','Qiskit on YouTube','IBM','Video','Start','https://www.youtube.com/@qiskit/playlists','Tutorials, coding streams and Global Summer School lecture recordings.'],
+['lgu','Looking Glass Universe','YouTube channel','Video','Start','https://www.youtube.com/@LookingGlassUniverse','Careful, friendly explanations of quantum mechanics and computing.'],
+['gqa','Google Quantum AI','YouTube channel','Video','Middle','https://www.youtube.com/@GoogleQuantumAI','Research talks and Cirq tutorials from Google’s hardware team.'],
+['nc','Quantum Computation and Quantum Information','Nielsen and Chuang','Book','Deep','https://www.cambridge.org/core/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE','The standard reference. Paid book; read alongside a course, not instead of one.'],
+['pres','Ph219/CS219 lecture notes','John Preskill, Caltech','Book','Deep','https://www.preskill.caltech.edu/ph229/','Free, famous graduate notes on quantum information and computation.'],
+['aar','Introduction to Quantum Information Science notes','Scott Aaronson','Book','Middle','https://www.scottaaronson.com/qclec.pdf','Undergraduate lecture notes with a computer-science point of view. Free PDF.'],
+['qtb','Qiskit Textbook (archived)','Qiskit community','Book','Start','https://github.com/qiskit-community/qiskit-textbook','The original notebook textbook. Older Qiskit syntax, still good explanations.'],
+['quirk','Quirk','Craig Gidney','Tool','Start','https://algassert.com/quirk','Drag-and-drop circuit simulator in the browser. No install, instant state display.'],
+['ibmp','IBM Quantum Platform','IBM','Tool','Middle','https://quantum.cloud.ibm.com/','Free Open Plan account with a monthly allowance of time on real quantum computers.'],
+['qdoc','Qiskit documentation','IBM','Tool','Middle','https://quantum.cloud.ibm.com/docs','Guides, API reference and tutorials for the current Qiskit release.'],
+['pl','PennyLane','Xanadu','Tool','Middle','https://github.com/PennyLaneAI/pennylane','Differentiable quantum programming; plugs into PyTorch and JAX.'],
+['cirq','Cirq','Google Quantum AI','Tool','Middle','https://quantumai.google/cirq','Python framework for writing and simulating NISQ circuits.'],
+['katas','Quantum Katas and the QDK','Microsoft','Practice','Start','https://quantum.microsoft.com/en-us/tools/quantum-katas','Self-checking programming exercises in Q#, plus the Quantum Development Kit.'],
+['brk','Amazon Braket','AWS','Tool','Middle','https://aws.amazon.com/braket/','One API to several hardware vendors. Simulators have a free tier; hardware is paid.'],
+['cudaq','CUDA-Q','NVIDIA','Tool','Deep','https://nvidia.github.io/cuda-quantum/latest/','GPU-accelerated simulation and hybrid quantum-classical programming in Python and C++.'],
+['plc','PennyLane Coding Challenges','Xanadu','Practice','Middle','https://pennylane.ai/challenges','Graded puzzles with leaderboards; good preparation for hackathons.'],
+['pld','PennyLane demos','Xanadu','Practice','Middle','https://pennylane.ai/qml/demonstrations','Hundreds of worked notebooks: VQE, QAOA, quantum machine learning and more.'],
+['zoo','Quantum Algorithm Zoo','Stephen Jordan','Reference','Deep','https://quantumalgorithmzoo.org/','A catalogue of known quantum algorithms with speed-ups and references.'],
+['arx','arXiv quant-ph','arXiv','Reference','Deep','https://arxiv.org/list/quant-ph/new','New papers daily. Look for ones with code linked.'],
+['awe','Awesome Quantum Computing','Community list on GitHub','Reference','Start','https://github.com/desireevl/awesome-quantum-computing','A curated index of courses, tools and papers.'],
+['fqc','Free Quantum Computing','freequantumcomputing.com','Reference','Start','https://www.freequantumcomputing.com/','Updated guides to free learning paths and hardware access.'],
+['qx','QuantumX community','QuantumX Foundation','Community','Start','https://quantumx.community/','Learners and builders; host of Qiskit Fall Fest events.'],
+['se','Quantum Computing Stack Exchange','Stack Exchange','Community','Start','https://quantumcomputing.stackexchange.com/','Ask precise questions, get answers from researchers. Search before asking.'],
+['qosf','Quantum Open Source Foundation','QOSF','Community','Middle','https://qosf.org/','Mentorship programme for newcomers and lists of open-source projects.'],
+['uf','Unitary Foundation','Non-profit','Community','Middle','https://unitary.foundation/','Funds open-source quantum software; microgrants for small projects.'],
+['ev','IBM Quantum events','IBM','Careers','Start','https://www.ibm.com/quantum/events','Qiskit Fall Fest, summer schools and challenges. Good for a first certificate and team.'],
+['nist','Post-Quantum Cryptography','NIST','Careers','Middle','https://csrc.nist.gov/projects/post-quantum-cryptography','The standards behind the most hireable quantum-adjacent skill today.'],
+['nqm','National Quantum Mission','Department of Science and Technology, India','Careers','Start','https://dst.gov.in/national-quantum-mission-nqm','India’s national programme: hubs, funding calls and fellowships.'],
+['qcr','Quantum Computing Report','GQI','Careers','Middle','https://quantumcomputingreport.com/','Industry news and company tracking; see who is hiring and why.']
+];
+const LOGO={nptel:'logos/nptel.png',aar:'logos/ut.png',quirk:'logos/quirk.png',awe:'logos/awe.png',se:'logos/se.png',nqm:'logos/dst.png',qcr:'logos/qcr.png',la:'yt/ch-3b1b.jpg',grover:'yt/ch-3b1b.jpg',cx:'logos/khanacademy.org.png',strang:'logos/mit.edu.png',mit:'logos/mit.edu.png',ibmb:'logos/gh-Qiskit.png',ibma:'logos/gh-Qiskit.png',ibmg:'logos/gh-Qiskit.png',ibme:'logos/gh-Qiskit.png',ibmu:'logos/gh-Qiskit.png',ibmp:'logos/gh-Qiskit.png',qdoc:'logos/gh-Qiskit.png',qyt:'yt/ch-qiskit.jpg',ev:'logos/gh-Qiskit.png',qtb:'logos/gh-Qiskit.png',cb:'logos/gh-PennyLaneAI.png',pl:'logos/gh-PennyLaneAI.png',plc:'logos/gh-PennyLaneAI.png',pld:'logos/gh-PennyLaneAI.png',qc:'logos/quantum.country.png',edx:'logos/edx.org.png',msr:'logos/gh-microsoft.png',katas:'logos/gh-microsoft.png',lgu:'yt/ch-lgu.jpg',gqa:'yt/ch-gqai.jpg',cirq:'logos/gh-quantumlib.png',brk:'logos/gh-amazon-braket.png',cudaq:'logos/gh-NVIDIA.png',zoo:'logos/quantumalgorithmzoo.org.png',arx:'logos/arxiv.org.png',fqc:'logos/freequantumcomputing.com.png',qx:'logos/quantumx.foundation.png',qosf:'logos/gh-qosf.png',uf:'logos/gh-unitaryfoundation.png',nist:'logos/nist.gov.png',pres:'logos/caltech.edu.png',wong:'books/wong.png',nc:'books/9781107002173.jpg'};
+const logoHTML=(id,by)=>LOGO[id]?`<img class="lg" src="${A(`assets/${LOGO[id]}`)}" alt="" width="28" height="28" loading="lazy">`:`<span class="mg" aria-hidden="true">${esc(by.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>`;
+const byId=Object.fromEntries(RES.map(r=>[r[0],r]));
+const TYPES=['All','Maths','Course','Video','Book','Tool','Practice','Reference','Community','Careers'];
+let ft=store.get('qfz-type','All');if(!TYPES.includes(ft))ft='All';
+$('types').innerHTML=TYPES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===ft}">${t}</button>`).join('');
+const BEN={la:{s:'xl',img:'ytl/fNk_zzaMoSs.jpg'},ibmb:{s:'w',c:'inv'},cb:{s:'w',c:'acc'},grover:{s:'w',img:'ytl/RQWpF2Gb-gU.jpg'},msr:{s:'w',img:'ytl/F_Riqjdh2oM.jpg'},nc:{s:'tall',cov:'books/9781107002173.jpg'},wong:{s:'tall',cov:'books/wong.png'},qc:{s:'w'},quirk:{c:'inv'},zoo:{c:'inv'}};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+const tile=r=>{const b=BEN[r[0]]||{};return`<a class="bt ${b.s||''} ${b.c||''}" href="${r[5]}" target="_blank" rel="noopener">${b.img?`<span class="bimg"><img src="${A('assets/'+b.img)}" alt="" loading="lazy"></span>`:''}<span class="bh">${b.cov?'':logoHTML(r[0],r[2])}<span class="tags"><span class="tg">${r[3]}</span><span class="tg${r[4]==='Deep'?' deep':''}"><span>${r[4]}</span></span></span></span>${b.cov?`<img class="bcov" src="${A('assets/'+b.cov)}" alt="" loading="lazy">`:''}<b>${esc(r[1])}</b><span class="by">${esc(r[2])}</span><p>${esc(r[6])}</p><span class="go"><span>${esc(host(r[5]))}</span><span class="ar">${ARW}</span></span></a>`};
+function listRes(){
+  const q=$('q').value.trim().toLowerCase(),lv=$('lv').value;
+  const rows=RES.filter(r=>(ft==='All'||r[3]===ft)&&(!lv||r[4]===lv)&&(!q||(r[1]+' '+r[2]+' '+r[3]+' '+r[6]).toLowerCase().includes(q)));
+  $('rcount').textContent=`${rows.length} of ${RES.length} resources`;
+  $('rl').innerHTML=rows.length?rows.map(tile).join(''):`<div class="empty">Nothing matches. Try a broader word, or set the type back to All.</div>`;
+}
+$('types').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;ft=b.dataset.t;store.set('qfz-type',ft);$('types').querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===ft));listRes()});
+$('q').addEventListener('input',listRes);$('lv').addEventListener('change',listRes);listRes();
+
+/* ---------- route ---------- */
+const SI=p=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const STI=[
+ SI('<path d="M4 6h11l-6.5 10L15 26H4"/><path d="M17 18h2.5l2.5 7 4.5-19H30"/>'),
+ SI('<ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>'),
+ SI('<path d="M2 10h5M15 10h15M2 22h15.5M24.5 22H30"/><rect x="7" y="5" width="8" height="10" rx="1"/><circle cx="21" cy="10" r="1.8" fill="currentColor"/><path d="M21 10v15.5"/><circle cx="21" cy="22" r="3.5"/>'),
+ SI('<rect x="3" y="5" width="26" height="22" rx="2.5"/><path d="M3 10.5h26"/><path d="M7.5 15.5h7M10.5 19.5h11M10.5 23h6.5M17.5 15.5h3"/>'),
+ SI('<circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="10" r="3"/><path d="M9 10v12M23 13c0 6-14 3-14 9"/>'),
+ SI('<rect x="3" y="4" width="26" height="24" rx="2.5"/><path d="M8 21a8 8 0 0 1 16 0"/><path d="M16 21l5-7"/>')];
+const STAGES=[
+{k:'Ma',n:'Maths & Python',w:'weeks 1–4',h:40,learn:['Vectors, matrices and matrix multiplication','Complex numbers: magnitude, phase, Euler’s formula','Eigenvalues, eigenvectors and unitary matrices','Tensor products, and why n qubits need 2ⁿ amplitudes','Probability and the Born rule','Python, NumPy arrays and Jupyter notebooks'],
+ done:'You can write the H gate as a NumPy array, apply it to |0⟩, and check the probabilities sum to 1.',links:['la','cx','wong','strang'],
+ todo:['Finish Essence of Linear Algebra','Work through complex-number practice to polar form','Apply H and X to |0⟩ in NumPy','Build a two-qubit state with np.kron']},
+{k:'Ψ',n:'Concepts',w:'weeks 4–8',h:30,learn:['Qubits, superposition and the Bloch sphere','Measurement and what it destroys','Multi-qubit states and entanglement','Bell states and the no-cloning theorem','Teleportation as a worked example'],
+ done:'You can explain why both halves of a Bell pair always agree when measured, and build one in Quirk.',links:['ibmb','qc','msr','quirk'],
+ todo:['Complete IBM Basics of Quantum Information','Read the first Quantum Country essay','Build a Bell state in Quirk','Explain teleportation to someone else in five minutes']},
+{k:'⊕',n:'Circuits & one SDK',w:'weeks 8–12',h:45,learn:['Qiskit (or PennyLane) circuits, gates and measurement','Local simulation with Qiskit Aer','Transpiling for real devices','Running jobs on IBM hardware with the free Open Plan','Reading noisy results'],
+ done:'Your Bell circuit has run on a real quantum computer and you can explain why the histogram isn’t a perfect 50/50.',links:['ibmp','qdoc','cb','katas'],
+ todo:['Install Qiskit and run a circuit locally','Create a free IBM Quantum Platform account','Run a Bell state on real hardware','Finish the first PennyLane Codebook module']},
+{k:'G',n:'Algorithms',w:'weeks 12–16',h:50,learn:['Deutsch–Jozsa and Bernstein–Vazirani','Grover’s search and amplitude amplification','Quantum Fourier transform and phase estimation','Shor’s algorithm, as an overview','Variational methods: VQE and QAOA','Error mitigation on today’s hardware'],
+ done:'You can implement Grover on three qubits from scratch and say why it needs about √N iterations.',links:['ibma','grover','pld','aar','zoo'],
+ todo:['Implement Deutsch–Jozsa','Implement Grover on three qubits','Build a QFT circuit and check it against NumPy','Run a small VQE example']},
+{k:'⌘',n:'Build & share',w:'weeks 16+',h:40,learn:['One project, start to finish, on GitHub with a notebook and README','Good first projects: CHSH Bell test on hardware; Grover with and without noise; VQE for H₂; a quantum random-number generator; simulator vs hardware noise study','A merged pull request to Qiskit, PennyLane or a Unitary Foundation project','A hackathon or challenge with a team'],
+ done:'A stranger can clone your repo and reproduce your main result in ten minutes.',links:['qosf','uf','plc','ev'],
+ todo:['Pick a project and write its README first','Publish the repo with results and plots','Open a pull request to an open-source project','Enter a challenge, hackathon or Fall Fest']},
+{k:'M',n:'Opportunities',w:'ongoing',h:0,learn:['Internships and research-assistant roles','Junior quantum software and applications roles','Post-quantum cryptography and quantum-adjacent security work','Mentorship, grants and further study'],
+ done:'You have applied to five roles or programmes with your project linked in each application.',links:['qosf','nqm','nist','qcr'],
+ todo:['Write a one-page CV that leads with projects','Apply to a QOSF mentorship cohort','Send five applications','Ask one person in the field for feedback']}
+];
+let sel=store.get('qfz-stage',0),done=store.get('qfz-done',{});
+if(!(sel>=0&&sel<STAGES.length))sel=0;
+const total=STAGES.reduce((s,x)=>s+x.todo.length,0);
+function drawRoute(){
+  const n=Object.values(done).filter(Boolean).length;
+  $('stations').innerHTML=`<span class="fill" style="width:${(n/total*100).toFixed(1)}%"></span>`+STAGES.map((s,i)=>{const all=s.todo.every((_,j)=>done[i+'.'+j]);
+    const box=i===STAGES.length-1?`<svg class="meter" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" fill="${i===sel?'var(--ink)':'var(--bg)'}" stroke="${all?'var(--acc)':'var(--ink)'}" stroke-width="2"/><path d="M14 44a18 18 0 0 1 36 0" fill="none" stroke="${i===sel?'var(--inv)':'var(--ink)'}" stroke-width="2.5"/><path d="M32 44 44 24" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>`:`<span class="box">${STI[i]||s.k}</span>`;
+    return`<button class="st${all?' done':''}" role="tab" aria-selected="${i===sel}" data-s="${i}">${box}<b>${s.n}</b><small>${s.w}</small></button>`}).join('');
+  const s=STAGES[sel],dn=s.todo.filter((_,j)=>done[sel+'.'+j]).length;
+  const C=2*PI*20,pc=dn/s.todo.length;
+  $('stage').innerHTML=`<div class="rb rb-learn"><span class="rk">Stage ${sel+1} of ${STAGES.length} · ${s.w}${s.h?' · about '+s.h+' hours':''}</span><h3>${s.n}</h3><div class="lbl"><span>What you’ll learn</span></div><ul class="lrn">${s.learn.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+    <div class="rb rb-done"><span class="ico">${STI[sel]||''}</span><div class="lbl"><span>Done when</span></div><p>${s.done}</p></div>
+    <div class="rb rb-check"><div class="ckh"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle class="rv" cx="24" cy="24" r="20" style="stroke-dasharray:${(pc*C).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b>${dn} of ${s.todo.length} done</b><span class="prog">${n} of ${total} across the route</span></div></div>
+      <ul class="check">${s.todo.map((t,j)=>`<li><label><input type="checkbox" data-c="${sel}.${j}" ${done[sel+'.'+j]?'checked':''}>${t}</label></li>`).join('')}</ul>
+      ${sel===STAGES.length-1?'<a class="btn ghost" href="#careers">See roles and employers</a>':''}</div>
+    <div class="rb rb-links"><div class="lbl"><span>Where to learn it</span></div><div class="rlinks">${s.links.map(id=>{const r=byId[id];return`<a class="rl2" href="${r[5]}" target="_blank" rel="noopener">${logoHTML(id,r[2])}<span><b>${esc(r[1])}</b><small>${esc(r[2])} · ${esc(r[6])}</small></span>${ARW}</a>`}).join('')}</div></div>`;
+}
+$('stations').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sel=+b.dataset.s;store.set('qfz-stage',sel);drawRoute()});
+$('stations').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;sel=(sel+(e.key==='ArrowRight'?1:STAGES.length-1))%STAGES.length;store.set('qfz-stage',sel);drawRoute();$('stations').querySelector(`[data-s="${sel}"]`).focus()});
+$('stage').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;done[c]=e.target.checked;store.set('qfz-done',done);drawRoute()});
+drawRoute();
+
+/* ---------- quiz ---------- */
+const QS=[
+{id:'la',q:'How comfortable are you with linear algebra?',o:['Matrices feel foreign','I can multiply matrices','Eigenvectors and tensor products are fine']},
+{id:'py',q:'And with Python?',o:['Never written it','Scripts, loops, functions','NumPy and notebooks daily']},
+{id:'goal',q:'What do you want from this?',o:['Understand it','A quantum software job','Research or grad school','Quantum machine learning','Security and post-quantum crypto']}
+];
+const GOAL=[
+{t:'Understanding comes from building small circuits, not from reading about them.',l:['qc','ibmb','grover'],end:4},
+{t:'Go deep on Qiskit, then make open-source contributions your portfolio.',l:['ibmb','ibmp','qosf'],end:6},
+{t:'Pair a course with the classic texts, and start reading arXiv early.',l:['ibmb','nc','pres'],end:6},
+{t:'PennyLane is your SDK; its demos are your reading list.',l:['cb','pld','plc'],end:6},
+{t:'Most quantum security work today is post-quantum crypto, which needs no quantum hardware at all. Learn the concepts, then the NIST standards.',l:['ibmb','nist','zoo'],end:6}
+];
+let ans=Object.assign({la:1,py:1,goal:0,hrs:6},store.get('qfz-quiz',{}));
+$('qs').innerHTML=QS.map(q=>`<fieldset class="q"><legend>${q.q}</legend><div class="chips">${q.o.map((o,i)=>`<button class="chip" data-q="${q.id}" data-v="${i}" aria-pressed="${ans[q.id]===i}">${o}</button>`).join('')}</div></fieldset>`).join('')+
+ `<div class="q"><label class="lbl" for="hrs" style="font-size:16px;color:inherit;font-weight:600">Hours a week you can give it</label><div class="hrs"><input type="range" id="hrs" min="2" max="20" step="1" value="${ans.hrs}"><output id="hrso">${ans.hrs} h</output></div><div class="small">5 to 10 hours a week, every week, beats a single long weekend.</div></div>`;
+const monthName=d=>d.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+function plan(){
+  const h=STAGES.slice(0,5).map(s=>s.h);
+  h[0]=Math.max(0,h[0]-[0,15,28][ans.la]-[0,6,12][ans.py]);
+  if(ans.goal===0)h[4]=Math.round(h[4]/2);
+  const wk=h.map(x=>x?Math.ceil(x/ans.hrs):0),startIdx=wk.findIndex(w=>w>0);
+  let acc=0;const rows=wk.map((w,i)=>{const r={i,s:acc,w};acc+=w;return r});
+  const end=new Date();end.setDate(end.getDate()+acc*7);
+  const g=GOAL[ans.goal],s=STAGES[startIdx];
+  $('res').innerHTML=`<div class="small">Your starting point</div><h3>${s.n}</h3>
+   <p>${startIdx===0?(ans.la===0?'Start with the maths. It is the real bottleneck, and three weeks of 3Blue1Brown plus NumPy practice make everything after it easier.':'Brush up the maths and Python in parallel with your first course; you don’t need perfect foundations before starting.'):'Your maths and Python are ready. Skip ahead and go straight to the concepts.'} ${g.t}</p>
+   <div class="gantt">${rows.map(r=>`<div class="grow${r.w?'':' skip'}${r.i===startIdx?' now':''}"><span>${STAGES[r.i].n.replace(' & ',' & ')}</span><div class="gtrack">${r.w?`<i style="left:${r.s/acc*100}%;width:${r.w/acc*100}%"></i>`:''}</div><span>${r.w?r.w+' wk':'skip'}</span></div>`).join('')}</div>
+   <p><strong>About ${acc} weeks</strong> at ${ans.hrs} hours a week: ready to apply for opportunities by around <strong>${monthName(end)}</strong>.</p>
+   <div class="lbl" style="color:inherit"><span>Open these three first</span></div>
+   <ul class="first3">${g.l.map(id=>{const r=byId[id];return`<li><a href="${r[5]}" target="_blank" rel="noopener">${esc(r[1])}</a> <span class="small">${esc(r[2])}</span></li>`}).join('')}</ul>
+   <div class="acts" style="margin-top:18px"><button class="btn" id="go" style="background:var(--inv);color:var(--ink);border-color:var(--inv)">Open “${s.n}” on the route</button></div>`;
+  $('go').addEventListener('click',()=>{sel=startIdx;store.set('qfz-stage',sel);drawRoute();$('route').scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+  store.set('qfz-quiz',ans);
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.v;$('qs').querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));plan()});
+$('hrs').addEventListener('input',e=>{ans.hrs=+e.target.value;$('hrso').textContent=ans.hrs+' h';plan()});
+plan();
+
+/* ---------- SDKs, roles, glossary ---------- */
+const LANGS=[
+{id:'qiskit',n:'Qiskit',k:'Python SDK',by:'IBM',lg:'logos/gh-Qiskit.png',lang:'py',best:'General circuits, the largest community, and IBM’s free courses',hw:'Free monthly time on IBM quantum computers',pip:'pip install qiskit',
+ code:`from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.measure_all()
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.meas.get_counts())`,
+ docs:[['IBM Quantum Learning: Basics of Quantum Information','https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information'],['Hello world, from the Qiskit docs','https://quantum.cloud.ibm.com/docs/en/guides/hello-world'],['Quantum computing in practice','https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice']],
+ vids:[['vSFv_i_FAXg','From Zero to Quantum: use a quantum computer today','Qiskit','13:19'],['dZWz4Gs_BuI','How to install Qiskit (Coding with Qiskit)','Qiskit','16:18'],['Jx7IuJMYtJM','How to program a quantum computer using Qiskit','IBM Technology','6:00']]},
+{id:'pl',n:'PennyLane',k:'Python library',by:'Xanadu',lg:'logos/gh-PennyLaneAI.png',lang:'py',best:'Quantum machine learning and variational algorithms; works with PyTorch and JAX',hw:'Through plugins for IBM, Braket and others',pip:'pip install pennylane',
+ code:`import pennylane as qml
+
+dev = qml.device("default.qubit", wires=2)
+
+@qml.qnode(dev)
+def bell():
+    qml.Hadamard(wires=0)
+    qml.CNOT(wires=[0, 1])
+    return qml.probs(wires=[0, 1])
+
+print(bell())  # [0.5 0.  0.  0.5]`,
+ docs:[['PennyLane Codebook','https://pennylane.ai/codebook'],['Demos and tutorials','https://pennylane.ai/learn']],
+ vids:[['uCm027_jvZ0','My first quantum circuit in PennyLane','PennyLane','5:18'],['RDdYapLntbE','How to install PennyLane','PennyLane','4:57'],['42aa-Ve5WmI','Optimizing a quantum circuit with PennyLane','PennyLane','8:30']]},
+{id:'cirq',n:'Cirq',k:'Python library',by:'Google',lg:'logos/gh-quantumlib.png',lang:'py',best:'Fine control of noisy circuits; Google’s research tooling',hw:'Mostly simulation for learners',pip:'pip install cirq',
+ code:`import cirq
+
+q0, q1 = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(
+    cirq.H(q0),
+    cirq.CNOT(q0, q1),
+    cirq.measure(q0, q1, key="m"),
+)
+
+result = cirq.Simulator().run(circuit, repetitions=1000)
+print(result.histogram(key="m"))`,
+ docs:[['Cirq basics','https://quantumai.google/cirq/start/basics']],
+ vids:[['4OQrPHmjpVc','Getting started with Cirq 1.0','Google Quantum AI','3:58'],['16ZfkPRVf2w','Programming a quantum computer with Cirq','TensorFlow · QuantumCasts','10:40']]},
+{id:'qs',n:'Q#',k:'Quantum language',by:'Microsoft',lg:'logos/gh-microsoft.png',lang:'qs',best:'Learning through the Katas; estimating the resources future machines will need',hw:'Through Azure Quantum partners (paid)',pip:'pip install qsharp',
+ code:`import Std.Measurement.*;
+
+operation Main() : (Result, Result) {
+    use (a, b) = (Qubit(), Qubit());
+    H(a);
+    CNOT(a, b);
+    return (MResetZ(a), MResetZ(b));
+}`,
+ docs:[['Introduction to Q#','https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview'],['Microsoft Quantum Development Kit and Katas','https://quantum.microsoft.com/en-us/tools/microsoft-quantum-development-kit']],
+ vids:[['551n6E8iCBI','QDK tutorial: learn quantum computing in VS Code','Microsoft Developer','4:46'],['fthyzc00Mx8','Installing the Microsoft Quantum Development Kit','Microsoft Developer','8:39'],['v7b4J2INq9c','Quantum Development Kit: introduction and demo','Microsoft Mechanics','10:35']]},
+{id:'cudaq',n:'CUDA-Q',k:'Python and C++',by:'NVIDIA',lg:'logos/gh-NVIDIA.png',lang:'py',best:'Fast GPU simulation and hybrid quantum-classical workflows',hw:'Through partner backends',pip:'pip install cudaq',
+ code:`import cudaq
+
+@cudaq.kernel
+def bell():
+    q = cudaq.qvector(2)
+    h(q[0])
+    x.ctrl(q[0], q[1])
+    mz(q)
+
+print(cudaq.sample(bell, shots_count=1000))`,
+ docs:[['CUDA-Q quick start','https://nvidia.github.io/cuda-quantum/latest/using/quick_start.html']],
+ vids:[['eFWVYQUDfpM','Getting started with CUDA Quantum','PennyLane · Efrat Shabtai','18:41'],['H7TE0JWJLjE','CUDA-Q Academic demo day','NVIDIA Developer','53:38']]},
+{id:'braket',n:'Amazon Braket',k:'Python SDK',by:'AWS',lg:'logos/gh-amazon-braket.png',lang:'py',best:'Trying several kinds of hardware through one API',hw:'Paid per task; free local simulator',pip:'pip install amazon-braket-sdk',
+ code:`from braket.circuits import Circuit
+from braket.devices import LocalSimulator
+
+bell = Circuit().h(0).cnot(0, 1)
+
+result = LocalSimulator().run(bell, shots=1000).result()
+print(result.measurement_counts)`,
+ docs:[['Braket Python SDK','https://amazon-braket-sdk-python.readthedocs.io/'],['Example notebooks','https://github.com/amazon-braket/amazon-braket-examples']],
+ vids:[['-vY2XIgXJ9A','Introduction to Amazon Braket','Amazon Web Services','1:48'],['rcCWcERVM_I','Amazon Braket demo: intro to quantum programming','Anastasia Marchenkova','11:22'],['kKItaYSA3u4','Use a real quantum computer with Braket Hybrid Jobs','PennyLane','12:41']]},
+{id:'qasm',n:'OpenQASM',k:'Assembly language',by:'Open standard',lg:'',lang:'qasm',best:'The common format that Qiskit, Braket and IBM hardware all read and write',hw:'Runs wherever the SDKs above run',pip:'pip install openqasm3',
+ code:`OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];
+cx q[0], q[1];
+c = measure q;`,
+ docs:[['OpenQASM specification','https://openqasm.com/']],
+ vids:[['zmFcvhWHntU','Open Quantum Assembly Language','ACM SIGPLAN','15:31'],['rF8QAPB9zVQ','Code a Bell pair with OpenQASM','Anastasia Marchenkova','0:16']]}];
+const MORE=[
+['pyQuil','Python · Rigetti','Write Quil programs for Rigetti’s superconducting chips.','https://pyquil-docs.rigetti.com/'],
+['TKET','Compiler · Quantinuum','Optimises and retargets circuits from other SDKs; used through pytket.','https://docs.quantinuum.com/tket/','U87HhGvoJpQ','Starter kit for TKET','24:17'],
+['Qrisp','Python · Fraunhofer FOKUS','High-level programming with quantum variables instead of raw gates.','https://qrisp.eu/','_wIMpA-0Qww','Qrisp: high-level programming of gate-based machines','25:50'],
+['Silq','Language · ETH Zürich','A high-level language that cleans up temporary values for you.','https://silq.ethz.ch/','0LXwyCcH8Kg','Silq: safe uncomputation and intuitive semantics','14:23'],
+['Quipper','Haskell · research','A functional language for describing very large circuits.','https://www.mathstat.dal.ca/~selinger/quipper/'],
+['Classiq','Platform · Classiq','Describe what a circuit should do and let it synthesise the gates.','https://docs.classiq.io/','2rg-jBxHRRo','Classiq platform overview','6:11']];
+let lsel=Math.max(0,LANGS.findIndex(l=>l.id===store.get('qfz-lang','qiskit')));
+const yt=id=>`https://www.youtube.com/watch?v=${id}`;
+const lgIco=(l,cls='')=>l.lg?`<img class="${cls}" src="${A('assets/'+l.lg)}" alt="" width="32" height="32" loading="lazy">`:`<span class="mg ${cls}" aria-hidden="true">QA</span>`;
+function drawLang(){
+  $('ltabs').innerHTML=LANGS.map((l,i)=>`<button class="lt" role="tab" id="lt-${l.id}" aria-selected="${i===lsel}" tabindex="${i===lsel?0:-1}" data-l="${i}">${lgIco(l)}<span><b>${l.n}</b><small>${l.k} · ${l.by}</small></span></button>`).join('');
+  const l=LANGS[lsel];$('lpanel').setAttribute('aria-labelledby','lt-'+l.id);
+  $('lpanel').innerHTML=`<div class="lhead">${lgIco(l)}<div><h3>${l.n}</h3><span class="meta">${l.k} from ${l.by}</span></div></div>
+   <div class="lgrid"><div class="facts">
+     <div><span class="k">Best for</span>${l.best}</div>
+     <div><span class="k">Real hardware</span>${l.hw}</div>
+     <div><span class="k">Install</span><div class="pip"><code id="pipc">${esc(l.pip)}</code><button id="pipb" aria-label="Copy install command">${ICO_COPY}<span>Copy</span></button></div></div>
+     <div><span class="k">Read</span><ul class="ldocs">${l.docs.map(d=>`<li><a href="${d[1]}" target="_blank" rel="noopener">${esc(d[0])}</a></li>`).join('')}</ul></div>
+   </div>
+   <div class="code" data-lang="Bell pair · ${l.lang==='py'?'Python':l.n}"><pre id="lcode">${hl(l.code,l.lang)}</pre><button id="lcopy" aria-label="Copy code">${ICO_COPY}<span>Copy</span></button></div></div>
+   <div><div class="lbl"><span>Video tutorials</span><span>open on YouTube</span></div><div class="tuts">${l.vids.map(v=>`<a class="tut" href="${yt(v[0])}" target="_blank" rel="noopener"><span class="th"><img src="${A(`assets/ytt/${v[0]}.jpg`)}" alt="" width="320" height="180" loading="lazy"><span class="len">${v[3]}</span><span class="play" aria-hidden="true"></span></span><b>${esc(v[1])}</b><span class="c">${esc(v[2])}</span></a>`).join('')}</div></div>`;
+  copyBtn($('lcopy'),$('lcode'));copyBtn($('pipb'),$('pipc'));
+}
+$('ltabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lsel=+b.dataset.l;store.set('qfz-lang',LANGS[lsel].id);drawLang()});
+$('ltabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();lsel=(lsel+d+LANGS.length)%LANGS.length;store.set('qfz-lang',LANGS[lsel].id);drawLang();$('ltabs').querySelector(`[data-l="${lsel}"]`).focus()});
+drawLang();
+$('lmore').innerHTML=MORE.map(m=>`<div class="lm"><span class="k">${m[1]}</span><a href="${m[3]}" target="_blank" rel="noopener"><b>${m[0]}</b></a><p>${m[2]}</p>${m[4]?`<a class="vl" href="${yt(m[4])}" target="_blank" rel="noopener"><img src="${A(`assets/ytt/${m[4]}.jpg`)}" alt="" width="96" height="54" loading="lazy"><span>${esc(m[5])}<small>${m[6]} · YouTube</small></span></a>`:''}</div>`).join('');
+const ROLES=[
+['Quantum software engineer','Build SDKs, compilers, transpilers and developer tools','Strong Python, open-source pull requests','Yes'],
+['Post-quantum cryptography engineer','Move systems to NIST’s new quantum-safe standards','Security or systems background; quantum concepts','Yes'],
+['Quantum cloud and infrastructure','Run access to simulators and hardware at scale','Cloud, HPC and DevOps skills','Yes'],
+['Algorithm and applications developer','Map chemistry, finance and optimisation problems onto circuits','Projects plus solid maths; a Master’s often preferred','Partly'],
+['Quantum ML researcher','Design and test variational and hybrid models','PennyLane projects and an ML background','Partly'],
+['Error-correction and theory researcher','Codes, decoders, complexity results','Master’s or PhD','Rarely'],
+['Hardware and control engineer','Build, calibrate and control physical qubits','Physics or electrical engineering, usually a PhD','Rarely']];
+$('roles').innerHTML=ROLES.map(r=>`<tr><td data-l="Role">${r[0]}</td><td data-l="What you do">${r[1]}</td><td data-l="What gets you in">${r[2]}</td><td data-l="Open early?" class="${r[3]==='Yes'?'yes':''}">${r[3]}</td></tr>`).join('');
+const GL=[
+['Qubit','A two-level quantum system. Its state is a 2D complex vector α|0⟩ + β|1⟩.'],
+['Amplitude','The complex numbers α and β. Their squared sizes are the measurement probabilities.'],
+['Superposition','A state with both amplitudes non-zero, like |+⟩. Not “both at once”: a single vector pointing between the poles.'],
+['Measurement','Reads 0 or 1 at random with probabilities |α|² and |β|², and leaves the qubit in that state.'],
+['Phase','The angle of an amplitude. Invisible to one measurement, but it decides how amplitudes interfere.'],
+['Gate','A unitary matrix applied to qubits. On one qubit, a rotation of the Bloch sphere.'],
+['Entanglement','A multi-qubit state that can’t be written as a tensor product of single-qubit states, like a Bell pair.'],
+['Shot','One run of a circuit ending in measurement. Results are counts over many shots.'],
+['Decoherence and noise','Unwanted interaction with the environment that erodes quantum states; why today’s hardware is called NISQ.'],
+['Transpilation','Rewriting a circuit into the gates and connections a particular device actually supports.']];
+const GLI={'Qubit':'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2" opacity=".5"/><path d="M12 12 16 5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>','Amplitude':'<path d="M4 20V4M4 20h16"/><path d="M4 20 16 8"/><path d="M12 8h4v4"/>','Superposition':'<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M3 12c3-3 6-3 9 0s6 3 9 0" opacity=".45"/>','Measurement':'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 16l3.5-4.5"/>','Phase':'<circle cx="12" cy="12" r="8"/><path d="M12 12h8"/><path d="M12 12 17.5 6.5"/><path d="M16 12a4 4 0 0 0-1.2-2.8" stroke-width="2"/>','Gate':'<path d="M2 12h5M17 12h5"/><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 9.5v5M14 9.5v5M10 12h4"/>','Entanglement':'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','Shot':'<path d="M3 20h18"/><rect x="5" y="9" width="5" height="11" rx="1"/><rect x="14" y="5" width="5" height="15" rx="1"/>','Decoherence and noise':'<path d="M3 12c1.5-5 3-5 4.5 0s3 4 4.5 0 2.5-2.5 3.5 0"/><circle cx="18" cy="11" r=".9" fill="currentColor"/><circle cx="20.5" cy="13.5" r=".7" fill="currentColor"/><circle cx="21" cy="9" r=".6" fill="currentColor"/>','Transpilation':'<rect x="2.5" y="5" width="6" height="6" rx="1"/><rect x="15.5" y="13" width="6" height="6" rx="1"/><path d="M8.5 8h4a3 3 0 0 1 3 3v2"/><path d="M13.5 11l2 2 2-2"/>'};
+$('gl').innerHTML=GL.map(g=>`<div><span class="gli" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${GLI[g[0]]||''}</svg></span><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+
+/* ---------- communities ---------- */
+const COMM=[
+['Qiskit Slack','Slack','Qiskit code, IBM Quantum, beginners to advanced','https://qisk.it/join-slack','The largest and most active community, run by IBM. Channels for beginners, algorithms, runtime and more, and questions really do get answered.','logos/slack.png','w inv'],
+['Quantum Computing Stack Exchange','Q&A forum','Technical questions','https://quantumcomputing.stackexchange.com/','The highest-quality answers on theory, algorithms and debugging. Search first: your question has often been asked.','logos/se.png','w'],
+['r/QuantumComputing','Reddit','News, discussion and careers','https://www.reddit.com/r/QuantumComputing/','A large, active subreddit with recurring threads for study and career questions.','logos/reddit.png',''],
+['Unitary Foundation Discord','Discord','Open source, hackathons, microgrants','https://unitary.foundation/','Where contributors gather: home of unitaryHACK and project discussions. The invite is on their site.','logos/uf.png',''],
+['Quantum Open Source Foundation','Slack and Discord','Mentorship and open-source projects','https://qosf.org/','Runs free mentorship cohorts and challenges. Check the site for the current invite.','logos/gh-qosf.png',''],
+['Girls in Quantum','Website and socials','Free resources, workshops, mentorship','https://www.girlsinquantum.com/','A youth-led nonprofit with free learning material, events and a global community. Open to everyone.','logos/giq.png',''],
+['IBM Quantum Learning','Official platform','Structured free courses with badges','https://quantum.cloud.ibm.com/learning','IBM’s official learning path, and a natural partner to the Qiskit Slack.','logos/ibmq.png','w acc']];
+$('comm').innerHTML=COMM.map(c=>`<a class="bt ${c[6]}" href="${c[3]}" target="_blank" rel="noopener"><span class="bh"><img class="lg" src="${A('assets/'+c[5])}" alt="" width="38" height="38" loading="lazy"><span class="tags"><span class="tg">${c[1]}</span></span></span><b>${esc(c[0])}</b><span class="by">Best for: ${esc(c[2])}</span><p>${esc(c[4])}</p><span class="go"><span>${esc(host(c[3]))}</span><span class="ar">${ARW}</span></span></a>`).join('')+
+ `<div class="bt w tip"><span class="bh"><span class="mg" aria-hidden="true">?</span></span><b>Before you post</b><p>Say what you tried, paste the full error, and share the smallest circuit that shows the problem. Good questions get answers within hours.</p></div>`;
+
+/* ---------- settings ---------- */
+{
+const root=document.documentElement,dlg=$('settings');
+const THEMES=[['lab','Lab','Black and white; follows your system’s light or dark mode',['#ffffff','#0b0b0b','#ee5a2f'],'#fff'],['royal','Royal purple','Deep violet with soft gold',['#15122a','#ebe7f5','#d6b25e'],'#15122a'],['orange','Ember','Warm paper with burnt orange',['#faf6f1','#231b16','#dd5a2b'],'#fff'],['gold','Royal gold','Navy on cream with gold',['#f8f5ea','#1d1b38','#c39a3a'],'#1d1b38']];
+const TICK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+$('themes').innerHTML=THEMES.map(([k,n,d,[bg,ink,acc],on])=>`<button class="thm" data-skin="${k}" role="radio"><span class="pal"><span style="background:${bg};color:${ink}"><em>Paper</em><code>${bg}</code></span><span style="background:${ink};color:${bg}"><em>Ink</em><code>${ink}</code></span><span style="background:${acc};color:${on}"><em>Accent</em><code>${acc}</code></span></span><span class="tn"><b>${n}</b><small>${d}</small></span><span class="tick">${TICK}</span></button>`).join('');
+const ls=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const thumb=()=>{const g=$('zoom'),on=g.querySelector('[aria-checked=true]');if(!on)return;g.style.setProperty('--x',on.offsetLeft+'px');g.style.setProperty('--w',on.offsetWidth+'px')};
+const bar=(n,of,l)=>`<div class="pst"><span class="sv">${n}<small>/${of}</small></span><span class="sl">${l}</span><span class="sb"><i style="width:${of?Math.round(n/of*100):0}%"></i></span></div>`;
+const sync=()=>{$('themes').querySelectorAll('.thm').forEach(b=>b.setAttribute('aria-checked',root.dataset.skin===b.dataset.skin));
+  $('zoom').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',(lg('qfz-zoom')||'1')===b.dataset.v));thumb();
+  const d=Object.values(store.get('qfz-done',{})).filter(Boolean).length,w=Object.values(store.get('qfz-watched',{})).filter(Boolean).length;
+  $('pstat').innerHTML=bar(d,total,'route steps ticked')+bar(w,VIDS.length,'videos watched')};
+/* smooth changes: the new theme spreads out from where you clicked; text size cross-fades and keeps your place */
+const calm=()=>RM.matches||!document.startViewTransition||document.visibilityState!=='visible';
+function morph(change,x,y){
+  if(calm()){root.classList.add('tx');change();setTimeout(()=>root.classList.remove('tx'),450);return}
+  root.classList.add('vt');if(x!=null)root.classList.add('vtc');
+  const t=document.startViewTransition(change);
+  t.ready.then(()=>{if(x==null)return;const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.3,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
+  t.finished.finally(()=>root.classList.remove('vt','vtc'));
+}
+$('themes').addEventListener('click',e=>{const b=e.target.closest('.thm');if(!b||root.dataset.skin===b.dataset.skin)return;const k=b.dataset.skin,r=b.getBoundingClientRect(),z=parseFloat(root.style.zoom)||1;
+  morph(()=>{root.dataset.skin=k;ls('qfz-skin',k);sync();drawB(shown)},(e.clientX||r.left+r.width/2)*z,(e.clientY||r.top+r.height/2)*z)});
+$('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-checked')==='true')return;const v=b.dataset.v,sc=dlg.querySelector('.sbody'),f=scrollY/Math.max(1,root.scrollHeight-innerHeight);
+  $('zoom').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));thumb();
+  setTimeout(()=>morph(()=>{root.style.zoom=v==='1'?'':v;v==='1'?root.style.removeProperty('--z'):root.style.setProperty('--z',v);ls('qfz-zoom',v);scrollTo(0,f*(root.scrollHeight-innerHeight));thumb()}),180)});
+$('devimg').src=A('assets/dev.webp');
+const open=()=>{$('pmsg').textContent='';dlg.classList.remove('out');const g=$('zoom');g.classList.add('still');dlg.showModal();sync();requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove('still')))};
+const close=()=>{if(!dlg.open||dlg.classList.contains('out'))return;if(RM.matches){dlg.close();return}dlg.classList.add('out');setTimeout(()=>{dlg.close();dlg.classList.remove('out')},260)};
+$('gear').addEventListener('click',open);
+$('sclose').addEventListener('click',close);
+dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+dlg.querySelector('label[for=pimp]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pimp').click()}});
+addEventListener('resize',()=>dlg.open&&thumb());
+const KEEP=['qfz-skin','qfz-zoom'];
+const mine=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('qfz-'))o[k]=localStorage.getItem(k)}}catch(e){}return o};
+$('pexp').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'quantum-from-zero',v:1,saved:new Date().toISOString(),data:mine()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quantum-from-zero-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('pmsg').textContent='Saved quantum-from-zero-progress.json to your downloads.'});
+$('pimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='quantum-from-zero'||!j.data)throw 0;Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('qfz-')&&typeof v==='string')ls(k,v)});$('pmsg').textContent='Imported. Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('pmsg').textContent='That file isn’t a Quantum, from zero progress file.'}e.target.value=''});
+$('prst').addEventListener('click',()=>{if(!confirm('Clear your route checklist, quiz answers, watched videos and saved choices? Your theme and text size stay. This can’t be undone.'))return;Object.keys(mine()).forEach(k=>{if(!KEEP.includes(k))ls(k,null)});location.reload()});
+}
+
+/* ---------- logo strip ---------- */
+const LOGOS=[['gh-Qiskit.png','Qiskit · IBM Quantum','https://www.ibm.com/quantum/qiskit'],['gh-PennyLaneAI.png','PennyLane · Xanadu','https://pennylane.ai/'],['gh-quantumlib.png','Google Quantum AI','https://quantumai.google/cirq'],['gh-microsoft.png','Microsoft Quantum','https://learn.microsoft.com/en-us/azure/quantum/'],['gh-amazon-braket.png','Amazon Braket','https://aws.amazon.com/braket/'],['gh-NVIDIA.png','NVIDIA CUDA-Q','https://nvidia.github.io/cuda-quantum/latest/'],['mit.edu.png','MIT OpenCourseWare','https://ocw.mit.edu/'],['nptel.png','NPTEL','https://nptel.ac.in/'],['caltech.edu.png','Caltech','https://www.preskill.caltech.edu/ph229/'],['khanacademy.org.png','Khan Academy','https://www.khanacademy.org/'],['edx.org.png','edX','https://www.edx.org/learn/quantum-computing'],['../yt/ch-3b1b.jpg','3Blue1Brown','https://www.youtube.com/@3blue1brown'],['arxiv.org.png','arXiv','https://arxiv.org/list/quant-ph/new'],['nist.gov.png','NIST','https://csrc.nist.gov/projects/post-quantum-cryptography'],['gh-qosf.png','QOSF','https://qosf.org/'],['gh-unitaryfoundation.png','Unitary Foundation','https://unitary.foundation/'],['quantum.country.png','Quantum Country','https://quantum.country/'],['quantumx.foundation.png','QuantumX Foundation','https://quantumx.foundation/']];
+const lgHTML=hide=>LOGOS.map(l=>`<a class="lgi" href="${l[2]}" target="_blank" rel="noopener"${hide?' aria-hidden="true" tabindex="-1"':''}><img src="${A(`assets/logos/${l[0]}`)}" alt="" width="32" height="32" loading="lazy">${l[1]}</a>`).join('');
+$('track').innerHTML=lgHTML(false)+(RM.matches?'':lgHTML(true));
+
+/* ---------- Bell pair ---------- */
+let bm='ent',tally={'00':0,'01':0,'10':0,'11':0};
+function drawCirc(){
+  const y0=50,y1=118,box=(x,y,t)=>`<rect x="${x-22}" y="${y-22}" width="44" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle">${t}</text>`;
+  const meter=(x,y)=>`<rect x="${x-22}" y="${y-22}" width="44" height="44" fill="var(--bg)" stroke="var(--acc)" stroke-width="2"/><path d="M${x-13} ${y+8}a13 13 0 0 1 26 0" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${x} ${y+8}L${x+9} ${y-9}" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>`;
+  let g=`<text x="8" y="${y0+6}">q<tspan dy="5" font-size="12">0</tspan></text><text x="8" y="${y1+6}">q<tspan dy="5" font-size="12">1</tspan></text><line x1="44" y1="${y0}" x2="540" y2="${y0}" stroke="var(--ink)" stroke-width="2"/><line x1="44" y1="${y1}" x2="540" y2="${y1}" stroke="var(--ink)" stroke-width="2"/>`+box(130,y0,'H');
+  g+=bm==='ent'?`<line x1="270" y1="${y0}" x2="270" y2="${y1+16}" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="${y0}" r="7" fill="var(--ink)"/><circle cx="270" cy="${y1}" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><line x1="254" y1="${y1}" x2="286" y2="${y1}" stroke="var(--ink)" stroke-width="2"/>`:box(130,y1,'H');
+  g+=meter(470,y0)+meter(470,y1);
+  $('bcirc').innerHTML=g;
+  $('bstate').textContent=bm==='ent'?'(|00⟩ + |11⟩) / √2':'(|00⟩ + |01⟩ + |10⟩ + |11⟩) / 2';
+  $('bqk').innerHTML=hl(['from qiskit import QuantumCircuit','','qc = QuantumCircuit(2)','qc.h(0)',bm==='ent'?'qc.cx(0, 1)':'qc.h(1)','qc.measure_all()','# Qiskit prints results as q1q0 (right to left)'].join('\n'));
+  $('bnote').textContent=bm==='ent'?'A Bell state. Neither qubit has a value of its own until measured, but the two results are always equal.':'Two separate coins. All four outcomes turn up, and the pair agrees only about half the time.';
+}
+function drawTally(){
+  const tot=Object.values(tally).reduce((a,b)=>a+b,0);
+  $('btally').innerHTML=['00','01','10','11'].map(k=>[k,tally[k]]).map(([k,n])=>`<div class="prow${k[0]===k[1]?' hot':''}"><span>|${k}⟩</span><div class="bar"><i style="width:${tot?(n/tot*100).toFixed(1):0}%"></i></div><span>${n}</span><span>${tot?Math.round(n/tot*100):0}%</span></div>`).join('');
+  $('btot').textContent=tot?`${tot} measurement${tot>1?'s':''}`:'';
+  $('bagree').textContent=tot?`Agree ${Math.round((tally['00']+tally['11'])/tot*100)}% of the time`:'Measure to start the count';
+}
+const shot=()=>bm==='ent'?(Math.random()<.5?'00':'11'):(Math.random()<.5?'0':'1')+(Math.random()<.5?'0':'1');
+function showCoins(k){['c0','c1'].forEach((id,i)=>{const c=$(id);c.textContent=k[i];c.classList.toggle('one',k[i]==='1');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')});$('blast').innerHTML=`Last result: q<sub>0</sub> = ${k[0]}, q<sub>1</sub> = ${k[1]}`}
+$('b1').addEventListener('click',()=>{const k=shot();tally[k]++;showCoins(k);drawTally()});
+$('b100').addEventListener('click',()=>{let k;for(let i=0;i<100;i++){k=shot();tally[k]++}showCoins(k);drawTally()});
+$('bclr').addEventListener('click',()=>{tally={'00':0,'01':0,'10':0,'11':0};['c0','c1'].forEach(id=>{$(id).textContent='?';$(id).classList.remove('one')});$('blast').innerHTML='q<sub>0</sub> and q<sub>1</sub>, read left to right';drawTally()});
+$('bmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;bm=b.dataset.m;$('bmode').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));tally={'00':0,'01':0,'10':0,'11':0};drawCirc();drawTally()});
+copyBtn($('bcopy'),$('bqk'));
+drawCirc();drawTally();
+
+/* ---------- videos ---------- */
+const VIDS=[
+['fNk_zzaMoSs','Vectors | Chapter 1, Essence of linear algebra','3Blue1Brown','Maths','Start the series here. The chapters on matrix multiplication, change of basis and eigenvectors matter most for quantum.'],
+['lt4OsgmUTGI','What is Quantum Computing?','IBM Technology','Start','A short whiteboard overview from the people who run the free hardware.'],
+['QuR969uMICM','A beginner’s guide to quantum computing','TED · Shohini Ghose','Start','A short talk on what quantum computers can and can’t do.'],
+['OWJCfOvochA','One concept in 5 levels of difficulty','WIRED','Start','The same idea explained five times, from a child to a professional. Find the level where you get lost.'],
+['g_IaVepNDT4','How Does a Quantum Computer Work?','Veritasium','Start','Spin, superposition and why n qubits carry 2ⁿ amplitudes.'],
+['jHoEjvuPoB8','Quantum Computers, Explained With Quantum Physics','Quanta Magazine','Start','An animated explainer from Quanta’s science team.'],
+['F_Riqjdh2oM','Quantum Computing for Computer Scientists','Microsoft Research','Middle','Qubits, gates and Deutsch’s algorithm with nothing but matrices. The best single talk for programmers.'],
+['RQWpF2Gb-gU','But what is quantum computing? (Grover’s Algorithm)','3Blue1Brown','Middle','Grover’s search as a rotation in a plane. Watch once state vectors feel normal.'],
+['Dlsa9EBKDGI','Where my explanation of Grover’s algorithm failed','3Blue1Brown','Middle','The follow-up, answering the most common confusions from the first video.']];
+let vcur=Math.min(VIDS.length-1,Math.max(0,+store.get('qfz-vcur',0)||0)),watched=store.get('qfz-watched',{});
+const NOEMBED=location.protocol==='file:';
+const AV={'3Blue1Brown':'assets/yt/ch-3b1b.jpg','IBM Technology':'assets/yt/ch-ibmt.jpg','TED · Shohini Ghose':'assets/yt/ch-ted.jpg','WIRED':'assets/yt/ch-wired.jpg','Veritasium':'assets/yt/ch-veri.jpg','Quanta Magazine':'assets/yt/ch-quanta.jpg','Microsoft Research':'assets/yt/ch-msr.jpg'};
+function drawPlayer(play){
+  const v=VIDS[vcur];
+  $('player').innerHTML=play?`<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<button class="poster" id="poster" aria-label="Play: ${esc(v[1])}"><img src="${A(`assets/ytl/${v[0]}.jpg`)}" alt="" width="960" height="540"><span class="bigplay" aria-hidden="true"></span>${NOEMBED?'<span class="ytn">Plays on YouTube</span>':''}</button>`;
+  if(!play)$('poster').addEventListener('click',()=>{watched[v[0]]=1;store.set('qfz-watched',watched);if(NOEMBED)window.open(yt(v[0]),'_blank','noopener');else drawPlayer(true);drawMeta();drawList()});
+}
+function drawMeta(){
+  const v=VIDS[vcur],av=AV[v[2]],w=!!watched[v[0]];
+  $('ptitle').textContent=v[1];
+  $('pmeta').innerHTML=`${av?`<img src="${A(av)}" alt="" width="40" height="40">`:`<span class="av mg">${esc(v[2][0])}</span>`}<span class="ch"><b>${esc(v[2])}</b><span>${v[3]} level · video ${vcur+1} of ${VIDS.length}</span></span><span class="sp"></span><button class="pill" id="wtog" aria-pressed="${w}">${w?ICO_OK.replace('<svg','<svg width="16" height="16"')+'Watched':'Mark as watched'}</button><a class="pill" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Open on YouTube ${ARW}</a>`;
+  $('pdesc').innerHTML=esc(v[4])+(NOEMBED?'<br><span style="font-size:13px;opacity:.75">YouTube won’t play videos inside a page opened straight from a file, so each video opens on YouTube. To watch them here, start the page with serve.cmd.</span>':'');
+  $('wtog').addEventListener('click',()=>{watched[v[0]]=w?0:1;store.set('qfz-watched',watched);drawMeta();drawList()});
+}
+function drawList(){
+  const n=VIDS.filter(v=>watched[v[0]]).length;
+  $('wprog').textContent=`${n} of ${VIDS.length} watched`;$('wbar').style.width=(n/VIDS.length*100)+'%';
+  $('plist').innerHTML=VIDS.map((v,i)=>`<li><button class="pi" data-v="${i}"${i===vcur?' aria-current="true"':''}><span class="n">${i===vcur?'<span class="eq" title="Now playing"><i></i><i></i><i></i></span>':i+1}</span><span class="pt"><img src="${A(`assets/yt/${v[0]}.jpg`)}" alt="" width="148" height="83" loading="lazy">${watched[v[0]]?'<span class="wd"></span>':''}</span><span><b>${esc(v[1])}</b><span class="c">${AV[v[2]]?`<img class="cav" src="${A(AV[v[2]])}" alt="" width="18" height="18" loading="lazy">`:''}<span>${esc(v[2])}${watched[v[0]]?' · watched':''}</span></span></span></button></li>`).join('');
+}
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vcur=+b.dataset.v;store.set('qfz-vcur',vcur);watched[VIDS[vcur][0]]=1;store.set('qfz-watched',watched);drawPlayer(!NOEMBED);drawMeta();drawList();if(innerWidth<900)$('player').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})});
+drawPlayer(false);drawMeta();drawList();
+const CH=[['ch-3b1b.jpg','3Blue1Brown','Maths you can see','https://www.youtube.com/@3blue1brown'],['ch-qiskit.jpg','Qiskit','Tutorials and summer-school lectures','https://www.youtube.com/@qiskit'],['ch-lgu.jpg','Looking Glass Universe','Quantum mechanics, carefully','https://www.youtube.com/@LookingGlassUniverse'],['ch-gqai.jpg','Google Quantum AI','Hardware milestones and talks','https://www.youtube.com/@GoogleQuantumAI']];
+$('chans').innerHTML=CH.map(c=>`<a class="chan" href="${c[3]}" target="_blank" rel="noopener"><img src="${A(`assets/yt/${c[0]}`)}" alt="" width="56" height="56" loading="lazy"><span><b>${c[1]}</b><span>${c[2]}</span></span></a>`).join('');
+
+/* ---------- books ---------- */
+const motif='<svg viewBox="0 0 100 34" aria-hidden="true"><line x1="0" y1="10" x2="100" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="0" y1="26" x2="100" y2="26" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="10" x2="60" y2="26" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="10" r="3" fill="currentColor"/><circle cx="60" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const OL=q=>'https://openlibrary.org/search?q='+encodeURIComponent(q);
+const BOOKS=[
+{id:'cox',t:'The Quantum Universe',a:'Brian Cox & Jeff Forshaw',y:'2011',lv:'Gen',free:false,img:'cox.jpg',r:.662,th:18,u:OL('The Quantum Universe Cox Forshaw'),w:'Quantum mechanics from scratch, with clocks and arrows the way Feynman taught it. Light on maths, heavy on real understanding.',get:'Paperback or ebook; most libraries have it.'},
+{id:'rudolph',t:'Q is for Quantum',a:'Terry Rudolph',y:'2017',lv:'Gen',free:false,img:'9780999063507.jpg',r:.619,th:12,u:'https://www.qisforquantum.org/',w:'A clever game of coloured balls carries you to superposition and entanglement with almost no maths. Written by a quantum-computing physicist for complete newcomers.',get:'Printed book; the author’s site has more.'},
+{id:'fabric',t:'The Fabric of Reality',a:'David Deutsch',y:'1997',lv:'Gen',free:false,img:'deutsch-fabric.jpg',r:.669,th:22,u:OL('The Fabric of Reality Deutsch'),w:'David Deutsch described the universal quantum computer in 1985. Here he ties quantum physics, computation, evolution and knowledge into one worldview. Big ideas, no equations.',get:'Paperback or ebook; most libraries have it.'},
+{id:'infinity',t:'The Beginning of Infinity',a:'David Deutsch',y:'2011',lv:'Gen',free:false,img:'deutsch-infinity.jpg',r:.76,th:28,u:OL('The Beginning of Infinity Deutsch'),w:'Deutsch on explanations, progress and why problems are soluble, with chapters on quantum theory and the multiverse. A book about how knowledge grows.',get:'Paperback or ebook; most libraries have it.'},
+{id:'helgoland',t:'Helgoland',a:'Carlo Rovelli',y:'2021',lv:'Gen',free:false,img:'rovelli.jpg',r:.652,th:14,u:OL('Helgoland Rovelli'),w:'A short, beautifully written book on what quantum theory says about reality, starting with a young Heisenberg on a North Sea island.',get:'Paperback or ebook.'},
+{id:'kaku',t:'Quantum Supremacy',a:'Michio Kaku',y:'2023',lv:'Gen',free:false,img:'kaku.jpg',r:.657,th:22,u:OL('Quantum Supremacy Kaku'),w:'A fast, optimistic tour of what quantum computers might do for medicine, energy and climate. Enjoy the excitement, then check the claims against the shelves below.',get:'Hardback, paperback or ebook.'},
+{id:'wong',t:'Introduction to Classical and Quantum Computing',a:'Thomas G. Wong',y:'2022',lv:'Start',free:true,img:'wong.png',r:.667,th:20,u:'https://www.thomaswong.net/',w:'The best free first book. It starts with classical bits, gates and complexity, then moves to qubits, entanglement, the main algorithms and some programming. Trigonometry is the only prerequisite; it teaches the rest.',get:'Free PDF from the author’s site.'},
+{id:'bern',t:'Quantum Computing for Everyone',a:'Chris Bernhardt',y:'2019',lv:'Start',free:false,img:'9780262039253.jpg',r:.671,th:16,u:'https://mitpress.mit.edu/9780262039253/quantum-computing-for-everyone/',w:'The gentlest high-quality entry point. Assumes only high-school algebra and builds the linear algebra itself, then covers qubits, entanglement, teleportation, Grover and Shor.',get:'No legal free PDF. Paperback or ebook from MIT Press, around $20–25.'},
+{id:'qc',t:'Quantum Computing for the Very Curious',st:'Quantum Computing for the Very Curious',sa:'Matuschak & Nielsen',a:'Andy Matuschak & Michael Nielsen',y:'2019',lv:'Start',free:true,bg:'#2b2f3a',fg:'#f3efe6',r:.667,th:12,u:'https://quantum.country/',w:'An online essay with spaced-repetition questions built in, so you remember what you read. Strong on the linear algebra of qubits.',get:'Free online.'},
+{id:'sutor',t:'Dancing with Qubits (2nd ed.)',a:'Robert S. Sutor',y:'2024',lv:'Start',free:false,img:'9781838827366.jpg',r:.811,th:30,u:'https://openlibrary.org/isbn/9781837636754',w:'Comprehensive and patient, from beginner to intermediate: the maths, the gates and the algorithms, by a long-time IBM Quantum leader.',get:'Printed book or ebook from Packt.'},
+{id:'qtb',t:'Qiskit Textbook',st:'Qiskit Textbook',sa:'Qiskit community',a:'Qiskit community',y:'archived',lv:'Start',free:true,bg:'#1b2437',fg:'#e7ecf5',r:.667,th:16,u:'https://github.com/qiskit-community/qiskit-textbook',w:'Notebooks that mix explanation and runnable code. Some Qiskit syntax is out of date; the explanations still hold. IBM Quantum Learning replaces it.',get:'Free on GitHub.'},
+{id:'rieffel',t:'Quantum Computing: A Gentle Introduction',a:'Eleanor Rieffel & Wolfgang Polak',y:'2011',lv:'Middle',free:false,img:'9780262526678.jpg',r:.769,th:22,u:'https://mitpress.mit.edu/9780262526678/quantum-computing/',w:'A well-paced technical introduction for readers comfortable with some linear algebra. Clear on algorithms and on error correction.',get:'Printed book from MIT Press.'},
+{id:'johnston',t:'Programming Quantum Computers',a:'Eric R. Johnston, Nic Harrigan & Mercedes Gimeno-Segovia',y:'2019',lv:'Middle',free:false,img:'9781492039686.jpg',r:.761,th:22,u:'https://www.oreilly.com/library/view/programming-quantum-computers/9781492039673/',w:'Practical and code-first, with examples that run in the browser. The one to read if you want to implement algorithms rather than prove things about them.',get:'Printed book or O’Reilly online.'},
+{id:'hidary',t:'Quantum Computing: An Applied Approach (2nd ed.)',a:'Jack D. Hidary',y:'2021',lv:'Middle',free:false,img:'9783030832735.jpg',r:.664,th:24,u:'https://openlibrary.org/books/OL33946795M',w:'Theory side by side with Cirq code, plus a long mathematical appendix that doubles as a refresher.',get:'Printed book from Springer.'},
+{id:'mermin',t:'Quantum Computer Science: An Introduction',a:'N. David Mermin',y:'2007',lv:'Middle',free:false,img:'9780521876582.jpg',r:.763,th:16,u:'https://openlibrary.org/books/OL7767682M',w:'Short, precise and written for computer scientists rather than physicists. A favourite first textbook for programmers.',get:'Printed book from Cambridge University Press.'},
+{id:'aar',t:'Introduction to Quantum Information Science',st:'Introduction to Quantum Information Science',sa:'Scott Aaronson',a:'Scott Aaronson · lecture notes',y:'2018',lv:'Middle',free:true,bg:'#23365f',fg:'#eef2fb',r:.667,th:18,u:'https://www.scottaaronson.com/qclec.pdf',w:'Undergraduate course notes from a computer scientist’s point of view: clear, opinionated and full of intuition.',get:'Free PDF.'},
+{id:'nc',t:'Quantum Computation and Quantum Information',a:'Michael A. Nielsen & Isaac L. Chuang',y:'2010',lv:'Deep',free:false,img:'9781107002173.jpg',r:.698,th:36,u:'https://www.cambridge.org/core/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE',w:'The standard graduate reference, “Mike and Ike”: algorithms, error correction and information theory. Needs solid linear algebra and a beginner book behind you.',get:'No official free copy. Buy the 10th anniversary edition or borrow it from a library.'},
+{id:'pres',t:'Lecture Notes for Ph219/CS219: Quantum Computation',st:'Quantum Computation: lecture notes',sa:'John Preskill · Caltech',a:'John Preskill · Caltech',y:'ongoing',lv:'Deep',free:true,bg:'#e9e4d8',fg:'#1d1b20',r:.667,th:26,u:'https://www.preskill.caltech.edu/ph229/',w:'Classic graduate notes on quantum information, error correction and fault tolerance. Read them next to Nielsen & Chuang.',get:'Free from Caltech.'},
+{id:'ezr',t:'Understanding Quantum Technologies',st:'Understanding Quantum Technologies',sa:'Olivier Ezratty',a:'Olivier Ezratty',y:'updated yearly',lv:'Deep',free:true,bg:'#3b2a4d',fg:'#f1eaf7',r:.667,th:34,u:'https://www.oezratty.net/wordpress/',w:'A huge yearly ebook, over 1,500 pages, on hardware, software, industry and applications. A map of the whole field rather than a theory textbook.',get:'Free download from the author’s site.'},
+{id:'demo',t:'Quantum Computing Since Democritus',a:'Scott Aaronson',y:'2013',lv:'Deep',free:false,img:'9780521199568.jpg',r:.672,th:24,u:'https://openlibrary.org/books/OL25429115M',w:'Complexity theory, ideas and philosophy rather than circuits. Read it for perspective once the basics are solid.',get:'Printed book from Cambridge University Press.'}];
+const LVS=['Gen','Start','Middle','Deep'],LV={Gen:['For everyone','No science or tech background needed.','Start with The Quantum Universe or Q is for Quantum.'],Start:['Beginner','High-school algebra is enough.','Start with Wong (free) or Bernhardt.'],Middle:['Intermediate','You can multiply matrices and have done a first course.','Pair one with IBM Quantum Learning.'],Deep:['Advanced','Graduate level: solid linear algebra and probability.','Nielsen & Chuang, with Preskill alongside.']};
+let bsel=store.get('qfz-book','wong'),bf=store.get('qfz-bf','all'),bfree=false;
+if(!LVS.includes(bf))bf='all';
+/* a book as a 3D object: front, spine, page block, top edge and back cover, sized from the cover's real proportions */
+const SPC={};
+const bk=(b,H)=>{const w=Math.round(H*b.r),t=Math.max(14,Math.round(b.th*H/160)),c=SPC[b.id]||(b.img?null:[b.bg,b.fg]);
+  return`<span class="b3" data-bk="${b.id}" style="--w:${w}px;--h:${H}px;--t:${t}px${c?`;--sp:${c[0]};--spf:${c[1]}`:''}"><span class="f fr">${b.img?`<img src="${A(`assets/books/${b.img}`)}" alt="" width="${w}" height="${H}" decoding="async">`:`<span class="gen" style="background:${b.bg};color:${b.fg}">${motif}<b>${esc(b.st||b.t)}</b><i>${esc(b.sa||b.a)}</i></span>`}</span><span class="f sp"><em>${esc(b.st||b.t)}</em></span><span class="f pg"></span><span class="f tp"></span><span class="f bk"><span>${esc(b.w)}</span><i>${esc(b.a)}</i></span></span>`};
+const spineOf=img=>{try{const c=document.createElement('canvas');c.width=6;c.height=40;const x=c.getContext('2d');x.drawImage(img,0,0,Math.max(2,img.naturalWidth*.05),img.naturalHeight,0,0,6,40);const d=x.getImageData(0,0,6,40).data;let r=0,g=0,bl=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];bl+=d[i+2]}const n=d.length/4;r=r/n|0;g=g/n|0;bl=bl/n|0;return[`rgb(${r},${g},${bl})`,(r*299+g*587+bl*114)/1000>150?'#1a1a1a':'#fff']}catch(e){return null}};
+function paintSpines(root){root.querySelectorAll('.b3').forEach(el=>{const id=el.dataset.bk;if(SPC[id])return;const im=el.querySelector('img');if(!im)return;const go=()=>{const v=spineOf(im);if(!v)return;SPC[id]=v;document.querySelectorAll(`.b3[data-bk="${id}"]`).forEach(e=>{e.style.setProperty('--sp',v[0]);e.style.setProperty('--spf',v[1])})};im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})})}
+function drawBooks(){
+  const lv=bf==='all'?LVS:[bf],vis=BOOKS.filter(b=>lv.includes(b.lv)&&(!bfree||b.free)),H=innerWidth<600?132:150;
+  if(!vis.some(b=>b.id===bsel)&&vis.length)bsel=vis[0].id;
+  $('bfil').querySelectorAll('[data-f]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.f===bf));
+  $('bcount').textContent=`${vis.length} of ${BOOKS.length} books`;
+  $('shelfb').innerHTML=lv.map(l=>{const bs=vis.filter(b=>b.lv===l);if(!bs.length)return'';return`<div class="srow"><div class="slab"><span class="sn">Shelf ${LVS.indexOf(l)+1}</span><b>${LV[l][0]}</b><span>${LV[l][1]}</span><em>${LV[l][2]}</em></div><div class="pw"><div class="plank">${bs.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="${b.id===bsel}" aria-label="${esc(b.t)} by ${esc(b.a)}${b.free?', free':''}">${b.free?'<span class="fb">Free</span>':''}<span class="bsh" aria-hidden="true"></span>${bk(b,H)}</button>`).join('')}<span class="bkend" aria-hidden="true"></span></div></div></div>`}).join('')||'<p class="empty">No free books on this shelf. Untick “Free only”.</p>';
+  const b=BOOKS.find(x=>x.id===bsel);
+  $('bd').innerHTML=b?`<div class="bd3" id="bd3"><span class="bob">${bk(b,innerWidth<600?190:230)}</span></div><span class="lvp">${LV[b.lv][0]}</span>${b.free?'<span class="lvp free">Free</span>':''}<h3>${esc(b.t)}</h3><span class="meta">${esc(b.a)} · ${esc(b.y)}</span><p>${esc(b.w)}</p><p class="small">${esc(b.get)}</p><div class="acts"><a class="btn" href="${b.u}" target="_blank" rel="noopener">${b.free?'Read it free':'Find the book'} ${ARW}</a><button class="btn ghost" id="bflip" aria-pressed="false">Turn it over</button></div>`:'';
+  paintSpines(document.getElementById('books'));
+  if(b)$('bflip').addEventListener('click',e=>{const on=$('bd3').classList.toggle('flip');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show the front':'Turn it over'});
+}
+$('shelfb').addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(!x)return;bsel=x.dataset.b;store.set('qfz-book',bsel);drawBooks();$('shelfb').querySelector(`[data-b="${bsel}"]`).focus();if(innerWidth<900)$('bd').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'})});
+$('bfil').addEventListener('click',e=>{const x=e.target.closest('[data-f]');if(!x)return;bf=x.dataset.f;store.set('qfz-bf',bf);drawBooks()});
+$('bfree').addEventListener('change',e=>{bfree=e.target.checked;drawBooks()});
+drawBooks();
+
+/* ---------- dilution refrigerator ---------- */
+const HW=[
+['300 K','Top flange, room temperature','Control electronics connect here. Microwave pulses of a few gigahertz, tens of nanoseconds long, are shaped at room temperature and sent down coaxial lines.'],
+['50 K','First cooling stage','The first stage of a pulse-tube cooler, a closed helium-gas refrigerator with no liquid bath to refill. Radiation shields hang from each plate.'],
+['4 K','Second cooling stage','Low-noise amplifiers sit here, boosting the faint readout signal from the chip on its way back up.'],
+['~1 K','Still','The dilution unit starts here: helium-3 is distilled out of a helium-3 and helium-4 mixture and pumped back round.'],
+['~100 mK','Cold plate','Attenuators on every input line soak up thermal noise from the warmer stages before it can reach the qubits.'],
+['~10 mK','Mixing chamber','Helium-3 crossing into helium-4 absorbs heat. This is the coldest point, about a hundred times colder than deep space.'],
+['chip','The quantum processor','Superconducting circuits on a small chip, each behaving like an artificial atom whose two lowest energy levels are |0⟩ and |1⟩. They keep their quantum state for only tens to hundreds of microseconds, which is why the cold and the shielding matter.']];
+let hsel=6;
+function drawFridge(){
+  const cx=200,W=[316,284,252,218,186,154],Y=[78,166,252,334,412,484],T=[16,14,13,12,11,11],LX=398,f=n=>+n.toFixed(1);
+  const lg=(id,st,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  let o=`<defs>
+   <radialGradient id="fbg" cx="42%" cy="38%" r="80%"><stop offset="0" stop-color="#1a2440"/><stop offset=".55" stop-color="#0c1222"/><stop offset="1" stop-color="#05070e"/></radialGradient>
+   ${lg('gs',[[0,'#4f3509'],[.16,'#9c7124'],[.4,'#f6dc97'],[.52,'#e6bd5d'],[.78,'#8f6219'],[1,'#3f2a07']])}
+   ${lg('gt',[[0,'#fff6d6'],[.35,'#f0cf78'],[.7,'#c9952f'],[1,'#94661a']])}
+   ${lg('gr',[[0,'#5a3e0d'],[.5,'#f1d07a'],[1,'#5a3e0d']])}
+   ${lg('grd',[[0,'#2e2006'],[.5,'#8a6620'],[1,'#2e2006']])}
+   ${lg('cu',[[0,'#6f7a8c'],[.5,'#eef2f7'],[1,'#6f7a8c']])}
+   ${lg('can',[[0,'rgba(150,180,255,.13)'],[.12,'rgba(150,180,255,.03)'],[.82,'rgba(150,180,255,.02)'],[.93,'rgba(210,225,255,.14)'],[1,'rgba(150,180,255,.05)']])}
+   <radialGradient id="cold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fd6ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/></radialGradient>
+   <radialGradient id="spot" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs><rect width="480" height="700" fill="url(#fbg)"/><rect width="480" height="700" fill="url(#spot)"/>`;
+  let g='';for(let x=40;x<480;x+=40)g+=`M${x} 0V700`;for(let y=40;y<700;y+=40)g+=`M0 ${y}H480`;
+  o+=`<path d="${g}" stroke="#fff" stroke-opacity=".03"/>`;
+  o+=`<ellipse class="coldglow" cx="${cx}" cy="${Y[5]+66}" rx="150" ry="74" fill="url(#cold)"/>`;
+  o+=`<path d="M${cx-176} 44V612a176 26 0 0 0 352 0V44" fill="url(#can)" stroke="rgba(180,200,255,.22)"/><ellipse cx="${cx}" cy="44" rx="176" ry="26" fill="rgba(180,200,255,.04)" stroke="rgba(180,200,255,.2)"/>`;
+  /* where a point at horizontal offset d sits on the front rim of plate i */
+  const rim=(i,d)=>W[i]*.085*Math.sqrt(Math.max(0,1-(d/(W[i]/2))**2));
+  let rods='',flan='';
+  for(let i=0;i<5;i++){const top=Y[i]+T[i];
+    /* back rods, half hidden behind each plate */
+    const rb=W[i+1]*.3;for(const x of[cx-rb,cx+rb])rods+=`<rect x="${f(x-2.5)}" y="${top}" width="5" height="${Y[i+1]-top}" fill="url(#grd)"/>`;
+    /* front rods with a flange collar at each end */
+    const r=W[i+1]*.42;for(const x of[cx-r,cx+r]){const yt=top+rim(i,r)-2,yb=Y[i+1]+rim(i+1,r);
+      rods+=`<rect x="${f(x-3.5)}" y="${f(yt)}" width="7" height="${f(yb-yt)}" fill="url(#gr)"/><rect x="${f(x-1)}" y="${f(yt)}" width="1.2" height="${f(yb-yt)}" fill="#fff6d6" opacity=".55"/>`;
+      flan+=`<rect x="${f(x-8)}" y="${f(yt)}" width="16" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><rect x="${f(x-9)}" y="${f(yb-6)}" width="18" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><circle cx="${f(x-5.5)}" cy="${f(yb-3)}" r="1" fill="#5a3e0d"/><circle cx="${f(x+5.5)}" cy="${f(yb-3)}" r="1" fill="#5a3e0d"/>`}
+    /* semi-rigid coax: hangs down with a bend between plates to take up thermal contraction */
+    for(const s of[-1,1]){const x=cx+s*58,m=(top+Y[i+1])/2;
+      rods+=`<path d="M${x} ${top}V${f(m-12)}c0 6 ${s*10} 6 ${s*10} 12s${-s*10} 6 ${-s*10} 12V${Y[i+1]}" fill="none" stroke="url(#cu)" stroke-width="2"/>`}
+  }
+  /* mixing-chamber flange under the last plate */
+  flan+=`<rect x="${cx-22}" y="${Y[5]+T[5]+rim(5,0)+2}" width="44" height="10" rx="2" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><rect x="${cx-26}" y="${Y[5]+T[5]+rim(5,0)+12}" width="52" height="5" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/>`;
+  rods+=`<rect x="${cx-4}" y="${Y[5]+T[5]}" width="8" height="${566-Y[5]-T[5]}" fill="url(#gr)"/>`;
+  const lx=[cx-36,cx-13,cx+13,cx+36];let lines='',pul='';
+  lx.forEach((x,j)=>{lines+=`<line x1="${x}" y1="14" x2="${x}" y2="566" stroke="url(#cu)" stroke-width="2.4"/>`;
+    for(let i=1;i<6;i++){if(j===2){if(i===2)lines+=`<rect x="${x-8}" y="${Y[i]-28}" width="16" height="16" rx="3" fill="#0f1a2b" stroke="#6fe3ff" stroke-width="1.3"/>`;if(i===5)lines+=`<circle cx="${x}" cy="${Y[i]-16}" r="6.5" fill="#0f1a2b" stroke="#6fe3ff" stroke-width="1.3"/>`}
+      else lines+=`<rect x="${x-4.5}" y="${Y[i]-24}" width="9" height="15" rx="1.5" fill="url(#cu)" stroke="#4b5566" stroke-width=".6"/>`}
+    if(!RM.matches)pul+=`<line class="pulse${j===2?' up':''}" x1="${x}" y1="14" x2="${x}" y2="566" style="animation-delay:${f(-j*.41)}s"/>`});
+  const lab=(i,y,x0,t)=>`<line class="ld" x1="${f(x0)}" y1="${f(y)}" x2="${LX-10}" y2="${f(y)}"/><circle class="ldot" cx="${LX-10}" cy="${f(y)}" r="2.5"/><text class="tl" x="${LX}" y="${f(y+5)}">${t}</text>`;
+  let plates='';W.forEach((w,i)=>{const ry=w*.085,y=Y[i],t=T[i];let bolts='';for(let k=0;k<12;k++){const a=k/12*2*PI;bolts+=`<circle cx="${f(cx+Math.cos(a)*w/2*.84)}" cy="${f(y+Math.sin(a)*ry*.84)}" r="1.7" fill="#7a5512"/>`}
+    plates+=`<g class="plate${i===hsel?' on':''}" data-h="${i}" tabindex="0" role="button" aria-label="${HW[i][1]}, ${HW[i][0]}"><ellipse cx="${cx}" cy="${y+t+4}" rx="${w/2+4}" ry="${f(ry+3)}" fill="#000" opacity=".35"/><ellipse cx="${cx}" cy="${y+t}" rx="${w/2}" ry="${f(ry)}" fill="#3a2706"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="${t}" fill="url(#gs)"/><ellipse class="top" cx="${cx}" cy="${y}" rx="${w/2}" ry="${f(ry)}" fill="url(#gt)" stroke="#a37521" stroke-width="1"/><ellipse cx="${cx}" cy="${y}" rx="${w/2-2}" ry="${f(ry-1.5)}" fill="none" stroke="#fff8e0" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="${f(w*.9)} ${f(w*3)}"/>${bolts}${lab(i,y+t/2,cx+w/2+8,HW[i][0])}</g>`});
+  const y0=566,qb=[0,1,2,3].map(k=>`<circle class="qb" cx="${cx-24+k*16}" cy="${y0+22}" r="4.3" style="animation-delay:${-k*.6}s"/>`).join('');
+  const chip=`<g class="plate${hsel===6?' on':''}" data-h="6" tabindex="0" role="button" aria-label="Quantum processor chip, about 10 mK"><rect x="${cx-58}" y="${y0+4}" width="116" height="44" rx="5" fill="#000" opacity=".35"/><rect class="top" x="${cx-56}" y="${y0}" width="112" height="44" rx="4" fill="url(#gs)" stroke="#a37521"/><rect x="${cx-36}" y="${y0+8}" width="72" height="28" rx="2" fill="#0b0f18" stroke="#2b3954"/><path d="M${cx-24} ${y0+22}H${cx+24}" stroke="#2c6a88" stroke-width="1.5"/>${[-30,-10,10,30].map(dx=>`<path d="M${cx+dx} ${y0+8}V${y0+2}M${cx+dx} ${y0+36}V${y0+42}" stroke="#d9e2ee" stroke-width=".9"/>`).join('')}<g filter="url(#glow)" fill="#7fe8ff">${qb}</g>${lab(6,y0+22,cx+64,'chip')}</g>`;
+  let fz='';if(!RM.matches)for(let k=0;k<16;k++){const x=cx-150+((k*73)%300),y=470+((k*37)%110);fz+=`<circle class="fz" cx="${x}" cy="${y}" r="${1+(k%3)*.5}" style="animation-delay:${f(-k*.53)}s;animation-duration:${f(5+(k%4)*1.3)}s"/>`}
+  $('fridge').innerHTML=o+rods+lines+plates+flan+`<g filter="url(#glow)">${pul}</g>`+chip+fz;
+  $('hdet').innerHTML=`<span class="small">${HW[hsel][0]==='chip'?'about 10 mK':HW[hsel][0]}</span><h3>${HW[hsel][1]}</h3><p style="margin:0">${HW[hsel][2]}</p>`;
+  $('tlist').innerHTML=HW.map((h,i)=>`<button class="tbtn" data-h="${i}" aria-pressed="${i===hsel}"><b>${h[0]==='chip'?'~10 mK':h[0]}</b><span>${h[1]}</span></button>`).join('');
+}
+const pickH=e=>{const x=e.target.closest('[data-h]');if(!x)return;hsel=+x.dataset.h;drawFridge()};
+$('fridge').addEventListener('click',pickH);$('tlist').addEventListener('click',pickH);
+$('fridge').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickH(e);const f=$('fridge').querySelector(`[data-h="${hsel}"]`);if(f)f.focus()}});
+drawFridge();
+const MODS=[
+['Superconducting','A tiny circuit cooled to about 10 mK','Fast gates; built with chip-making tools','Short coherence; wiring a large fridge','IBM, Google, Rigetti, Alice & Bob'],
+['Trapped ion','A single charged atom held by electric fields','Very accurate gates; any qubit can talk to any other','Slower gates; scaling traps','Quantinuum, IonQ'],
+['Neutral atom','An atom held in a laser “tweezer”','Hundreds of qubits in flexible layouts','Atom loss; slower cycles','QuEra, Pasqal, Atom Computing'],
+['Photonic','A particle of light in a chip or fibre','Much of it works at room temperature; networks naturally','Photon loss; making photons on demand','PsiQuantum, Xanadu, Quandela'],
+['Spin','An electron’s spin in silicon','Could reuse existing semiconductor fabs','Uniformity and control at scale','Intel, Diraq, Quantum Motion']];
+$('mods').innerHTML=MODS.map(m=>`<tr><td data-l="Type">${m[0]}</td><td data-l="The qubit is">${m[1]}</td><td data-l="Strength">${m[2]}</td><td data-l="Challenge">${m[3]}</td><td data-l="Who builds it">${m[4]}</td></tr>`).join('');
+{
+const KRE=/\|[^|⟩\s]{1,6}⟩/;
+const ketNode=t=>{const p=t.parentNode;if(!p||!KRE.test(t.data)||p.closest('script,style,pre,code,textarea,title,svg,option,.ket'))return;const w=document.createElement('span');w.innerHTML=ketify(esc(t.data));t.replaceWith(...w.childNodes)};
+const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(w.currentNode.data.includes('⟩'))L.push(w.currentNode);L.forEach(ketNode)};
+walk(document.body);
+const kmo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')ketNode(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(n.data.includes('⟩'))ketNode(n)}else if(n.nodeType===1)walk(n)})}});
+kmo.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+}
+</script>
+</body>
+</html>

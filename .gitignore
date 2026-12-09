@@ -1,0 +1,8 @@
+# local only
+course-materials/
+.claude/
+__pycache__/
+*.pyc
+.vercel/
+Thumbs.db
+.DS_Store

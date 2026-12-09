@@ -1,0 +1,7 @@
+# Vercel serves index.html and assets/ straight from the repo root.
+dist/
+build.py
+serve.cmd
+README.md
+course-materials/
+.claude/
