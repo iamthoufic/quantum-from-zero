@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-<script>(function(){var d=document.documentElement,k="orange",z,f;try{k=localStorage.getItem("qfz-skin")||k;z=localStorage.getItem("qfz-zoom");f=localStorage.getItem("qfz-font")}catch(e){}if(f&&f!=="grotesk")d.setAttribute("data-font",f);if(["lab","royal","orange","gold"].indexOf(k)<0)k="orange";d.setAttribute("data-skin",k);if(z&&z!=="1"){d.style.zoom=z;d.style.setProperty("--z",z)}})()</script>
+<script>(function(){var d=document.documentElement,k="orange",z,f;try{k=localStorage.getItem("qfz-skin")||k;z=localStorage.getItem("qfz-zoom");f=localStorage.getItem("qfz-font")}catch(e){}if(["swiss","editorial","technical"].indexOf(f)>=0)d.setAttribute("data-font",f);if(["lab","royal","orange","gold"].indexOf(k)<0)k="orange";d.setAttribute("data-skin",k);if(z==="0.9"||z==="1.12"){d.style.zoom=z;d.style.setProperty("--z",z)}})()</script>
 <style>
 /* VOICE  everyday learning guide with the confidence of a lab: plain, exact, no hype
    IDEA   a quantum circuit diagram: wires, gate boxes, a meter at the end. The route is a wire, stages are gates
@@ -1432,7 +1432,7 @@ const STAGES=[
  done:'You have applied to five roles or programmes with your project linked in each application.',links:['qosf','nqm','nist','qcr'],
  todo:['Write a one-page CV that leads with projects','Apply to a QOSF mentorship cohort','Send five applications','Ask one person in the field for feedback']}
 ];
-let sel=store.get('qfz-stage',0),done=store.get('qfz-done',{});
+let sel=+store.get('qfz-stage',0),done=store.get('qfz-done',{});if(!done||typeof done!=='object'||Array.isArray(done))done={};
 if(!(sel>=0&&sel<STAGES.length))sel=0;
 const total=STAGES.reduce((s,x)=>s+x.todo.length,0);
 function drawRoute(){
@@ -1468,6 +1468,7 @@ const GOAL=[
 {t:'Most quantum security work today is post-quantum crypto, which needs no quantum hardware at all. Learn the concepts, then the NIST standards.',l:['ibmb','nist','zoo'],end:6}
 ];
 let ans=Object.assign({la:1,py:1,goal:0,hrs:6},store.get('qfz-quiz',{}));
+{const n=(v,lo,hi,d)=>{v=Math.round(+v);return Number.isFinite(v)&&v>=lo&&v<=hi?v:d};ans={la:n(ans.la,0,2,1),py:n(ans.py,0,2,1),goal:n(ans.goal,0,4,0),hrs:n(ans.hrs,2,20,6)}}
 $('qs').innerHTML=QS.map(q=>`<fieldset class="q"><legend>${q.q}</legend><div class="chips">${q.o.map((o,i)=>`<button class="chip" data-q="${q.id}" data-v="${i}" aria-pressed="${ans[q.id]===i}">${o}</button>`).join('')}</div></fieldset>`).join('')+
  `<div class="q"><label class="lbl" for="hrs" style="font-size:16px;color:inherit;font-weight:600">Hours a week you can give it</label><div class="hrs"><input type="range" id="hrs" min="2" max="20" step="1" value="${ans.hrs}"><output id="hrso">${ans.hrs} h</output></div><div class="small">5 to 10 hours a week, every week, beats a single long weekend.</div></div>`;
 const monthName=d=>d.toLocaleDateString(undefined,{month:'long',year:'numeric'});
@@ -1656,7 +1657,7 @@ const thumb=()=>{const g=$('zoom'),on=g.querySelector('[aria-checked=true]');if(
 const bar=(n,of,l)=>`<div class="pst"><span class="sv">${n}</span><span class="sl">of ${of} ${l}</span><span class="sb"><i style="width:${of?Math.round(n/of*100):0}%"></i></span></div>`;
 const sync=()=>{$('themes').querySelectorAll('.thm').forEach(b=>b.setAttribute('aria-checked',root.dataset.skin===b.dataset.skin));
   $('zoom').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',(lg('qfz-zoom')||'1')===b.dataset.v));thumb();
-  const d=Object.values(store.get('qfz-done',{})).filter(Boolean).length,w=Object.values(store.get('qfz-watched',{})).filter(Boolean).length;
+  const d=Object.values(store.get('qfz-done',{})||{}).filter(Boolean).length,w=Object.values(store.get('qfz-watched',{})||{}).filter(Boolean).length;
   $('pstat').innerHTML=bar(d,total,'route steps ticked')+bar(w,VIDS.length,'videos watched')};
 /* smooth changes: the new theme spreads out from where you clicked; text size cross-fades and keeps your place */
 const calm=()=>RM.matches||!document.startViewTransition||document.visibilityState!=='visible';
@@ -1698,7 +1699,7 @@ fsync();
 const KEEP=['qfz-skin','qfz-zoom','qfz-font'];
 const mine=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('qfz-'))o[k]=localStorage.getItem(k)}}catch(e){}return o};
 $('pexp').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'quantum-from-zero',v:1,saved:new Date().toISOString(),data:mine()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quantum-from-zero-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('pmsg').textContent='Saved quantum-from-zero-progress.json to your downloads.'});
-$('pimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='quantum-from-zero'||!j.data)throw 0;Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('qfz-')&&typeof v==='string')ls(k,v)});$('pmsg').textContent='Imported. Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('pmsg').textContent='That file isn’t a Quantum, from zero progress file.'}e.target.value=''});
+$('pimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>200000)throw 0;const j=JSON.parse(await f.text());if(j.app!=='quantum-from-zero'||!j.data||typeof j.data!=='object')throw 0;const OK=['qfz-done','qfz-watched','qfz-quiz','qfz-stage','qfz-lang','qfz-type','qfz-vcur','qfz-book','qfz-bf','qfz-skin','qfz-zoom','qfz-font'];Object.entries(j.data).forEach(([k,v])=>{if(!OK.includes(k)||typeof v!=='string'||v.length>20000)return;if(!['qfz-skin','qfz-zoom','qfz-font'].includes(k)){try{JSON.parse(v)}catch(_){return}}ls(k,v)});$('pmsg').textContent='Imported. Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('pmsg').textContent='That file isn’t a Quantum, from zero progress file.'}e.target.value=''});
 $('prst').addEventListener('click',()=>{if(!confirm('Clear your route checklist, quiz answers, watched videos and saved choices? Your theme and text size stay. This can’t be undone.'))return;Object.keys(mine()).forEach(k=>{if(!KEEP.includes(k))ls(k,null)});location.reload()});
 }
 
@@ -1821,7 +1822,7 @@ const VIDS=[
 ['F_Riqjdh2oM','Quantum Computing for Computer Scientists','Microsoft Research','Middle','Qubits, gates and Deutsch’s algorithm with nothing but matrices. The best single talk for programmers.'],
 ['RQWpF2Gb-gU','But what is quantum computing? (Grover’s Algorithm)','3Blue1Brown','Middle','Grover’s search as a rotation in a plane. Watch once state vectors feel normal.'],
 ['Dlsa9EBKDGI','Where my explanation of Grover’s algorithm failed','3Blue1Brown','Middle','The follow-up, answering the most common confusions from the first video.']];
-let vcur=Math.min(VIDS.length-1,Math.max(0,+store.get('qfz-vcur',0)||0)),watched=store.get('qfz-watched',{});
+let vcur=Math.min(VIDS.length-1,Math.max(0,+store.get('qfz-vcur',0)||0)),watched=store.get('qfz-watched',{});if(!watched||typeof watched!=='object'||Array.isArray(watched))watched={};
 const NOEMBED=location.protocol==='file:';
 const AV={'3Blue1Brown':'assets/yt/ch-3b1b.jpg','IBM Technology':'assets/yt/ch-ibmt.jpg','TED · Shohini Ghose':'assets/yt/ch-ted.jpg','WIRED':'assets/yt/ch-wired.jpg','Veritasium':'assets/yt/ch-veri.jpg','Quanta Magazine':'assets/yt/ch-quanta.jpg','Microsoft Research':'assets/yt/ch-msr.jpg'};
 function drawPlayer(play){
