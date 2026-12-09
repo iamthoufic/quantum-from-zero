@@ -6,10 +6,12 @@
 <title>Quantum, From Zero</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315122a'/><circle cx='32' cy='33' r='21' fill='none' stroke='%23ebe7f5' stroke-width='3'/><ellipse cx='32' cy='33' rx='21' ry='7' fill='none' stroke='%23ebe7f5' stroke-opacity='.55' stroke-width='2.2'/><path d='M32 33 44 16' stroke='%23ee5a2f' stroke-width='4.5' stroke-linecap='round'/><circle cx='32' cy='33' r='3.4' fill='%23ee5a2f'/></svg>">
 <meta name="description" content="A free, self-paced route into quantum computing: the maths, the code, the courses and the jobs.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var d=document.documentElement,k="orange",z;try{k=localStorage.getItem("qfz-skin")||k;z=localStorage.getItem("qfz-zoom")}catch(e){}if(["lab","royal","orange","gold"].indexOf(k)<0)k="orange";d.setAttribute("data-skin",k);if(z&&z!=="1"){d.style.zoom=z;d.style.setProperty("--z",z)}})()</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,k="orange",z,f;try{k=localStorage.getItem("qfz-skin")||k;z=localStorage.getItem("qfz-zoom");f=localStorage.getItem("qfz-font")}catch(e){}if(f&&f!=="grotesk")d.setAttribute("data-font",f);if(["lab","royal","orange","gold"].indexOf(k)<0)k="orange";d.setAttribute("data-skin",k);if(z&&z!=="1"){d.style.zoom=z;d.style.setProperty("--z",z)}})()</script>
 <style>
 /* VOICE  everyday learning guide with the confidence of a lab: plain, exact, no hype
    IDEA   a quantum circuit diagram: wires, gate boxes, a meter at the end. The route is a wire, stages are gates
@@ -21,17 +23,17 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b0b,#ececec);--mute:light-dark(#5a5a5a,#9d9d9d);--rule:light-dark(#e3e3e3,#262626);--panel:light-dark(#f6f6f5,#121212);--grid:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.035));--acc:#ee5a2f;--acct:light-dark(#c0421a,#ff7a52);--inv:light-dark(#fff,#0a0a0a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-:root{--numf:"IBM Plex Sans",system-ui,sans-serif;--codef:"JetBrains Mono",ui-monospace,Consolas,monospace;--onacc:#fff}
+:root{--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--numf:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--codef:"JetBrains Mono",ui-monospace,Consolas,monospace;--onacc:#fff}
 :root[data-skin=royal]{color-scheme:dark;--bg:#15122a;--ink:#ebe7f5;--mute:#a49dbf;--rule:#2b2549;--panel:#1c1836;--grid:rgba(255,255,255,.03);--acc:#d6b25e;--acct:#e2c27a;--inv:#15122a;--onacc:#15122a}
 :root[data-skin=orange]{color-scheme:light;--bg:#faf6f1;--ink:#231b16;--mute:#6e6258;--rule:#e9dfd4;--panel:#f3ece3;--grid:rgba(60,30,10,.045);--acc:#dd5a2b;--acct:#b4461d;--inv:#faf6f1;--onacc:#fff}
 :root[data-skin=gold]{color-scheme:light;--bg:#f8f5ea;--ink:#1d1b38;--mute:#5f5b75;--rule:#e6dfc8;--panel:#f1ecdb;--grid:rgba(29,27,56,.045);--acc:#c39a3a;--acct:#8a6a1c;--inv:#f8f5ea;--onacc:#1d1b38}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--acct)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--hf);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,48px);font-weight:700}
 h3{font-size:22px;font-weight:700}
 p{margin:0 0 1em}
@@ -46,11 +48,11 @@ code,pre{font-family:var(--codef)}
 /* nav */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 .nav{display:flex;align-items:center;gap:24px;height:60px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{flex:none;display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
+.logo{flex:none;display:flex;align-items:center;gap:10px;font:700 17px var(--hf);text-decoration:none;white-space:nowrap}
 .logo b{display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--inv);font:500 15px var(--numf)}
 .nav nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav nav a{flex:none;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;padding:8px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--inv);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--inv);font:600 15px var(--bf);text-decoration:none;cursor:pointer;border-radius:0}
 .btn:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--inv);border-color:var(--ink)}
@@ -66,7 +68,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .sph svg{position:absolute;inset:0;width:100%;height:100%}
 .sph svg text{font:500 15px var(--numf);fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 .ang{position:absolute;left:16px;bottom:14px;display:flex;gap:22px;color:var(--ink)}
-.ang span{display:flex;align-items:baseline;gap:7px}
+.ang>span{display:flex;align-items:baseline;gap:7px}
 .ang i{font:italic 400 17px var(--numf);color:var(--mute)}
 .ang b{font:600 22px var(--numf);min-width:2.6em}
 .ctl{padding:20px clamp(16px,2.5vw,28px);display:flex;flex-direction:column;gap:18px}
@@ -76,7 +78,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .gate:hover{background:var(--ink);color:var(--inv)}
 .gate:active{transform:translateY(1px)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer;border-radius:0}
+.chip{min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px var(--bf);cursor:pointer;border-radius:0}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 .chip.m{font-family:var(--numf)}
@@ -87,7 +89,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .bar{height:14px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
 .bar i{display:block;height:100%;background:var(--ink);transition:width .35s}
 .prow:first-child .bar i{background:var(--acc)}
-.prow span:last-child{text-align:right;white-space:nowrap}
+.prow>span:last-child{text-align:right;white-space:nowrap}
 .meas{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .out{font:500 15px var(--numf);color:var(--acct)}
 .wire{display:flex;align-items:center;gap:0;overflow-x:auto;padding:6px 0;font:500 15px var(--numf)}
@@ -99,7 +101,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .code{position:relative;padding-top:48px;border:1px solid #262a33;background:#0f1117;color:#d7dae0}
 .code::before{content:attr(data-lang);position:absolute;left:16px;top:15px;font:500 13px var(--codef);color:#7f848e}
 .code pre{margin:0;padding:14px 16px;font-size:14px;line-height:1.65;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #262a33}
-.code button{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #2f3440;background:#181b23;color:#d7dae0;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
+.code button{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #2f3440;background:#181b23;color:#d7dae0;font:500 13px var(--bf);cursor:pointer;transition:border-color .2s,color .2s}
 .code button:hover{border-color:#5c6370;background:#1f232d}
 .code button svg{width:16px;height:16px;flex:none}
 .code button.ok{color:#98c379;border-color:#98c379}
@@ -133,7 +135,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .gtrack i{position:absolute;top:0;height:100%;background:var(--inv)}
 .grow.now i{background:var(--acc)}
 .grow.skip{opacity:.45}
-.grow span:last-child{font-family:var(--numf);text-align:right;white-space:nowrap}
+.grow>span:last-child{font-family:var(--numf);text-align:right;white-space:nowrap}
 .first3{margin:0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
 .first3 li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--inv) 25%,var(--ink))}
 .first3 a{font-weight:600}
@@ -146,7 +148,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .st:hover .box{background:var(--panel)}
 .st[aria-selected=true] .box{background:var(--ink);color:var(--inv)}
 .st.done .box{border-color:var(--acc)}
-.st b{font:700 16px "Space Grotesk",sans-serif;text-align:center}
+.st b{font:700 16px var(--hf);text-align:center}
 .st small{font-size:13px;color:var(--mute)}
 .meter{width:64px;height:64px}
 .stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--ink);margin-top:22px;padding-top:28px}
@@ -161,11 +163,11 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .check{list-style:none;padding:0!important}
 .check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:6px 0}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
-.meta{font:400 15px "IBM Plex Sans",system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+.meta{font:400 15px var(--bf);color:var(--mute);letter-spacing:0}
 .prog{font:500 15px var(--numf);color:var(--mute)}
 /* resources */
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.filters input,.filters select{min-height:44px;font:16px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0}
+.filters input,.filters select{min-height:44px;font:16px var(--bf);border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0}
 .filters input{flex:1 1 240px}
 .rl{border-top:2px solid var(--ink)}
 .r{display:grid;grid-template-columns:minmax(0,1.3fr) 7em 5.5em minmax(0,1.7fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
@@ -187,7 +189,7 @@ td:first-child{font-weight:600}
 .callout{border:1px solid var(--ink);padding:18px 20px;margin-top:18px;background:var(--panel)}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin:0}
 dl div{border-top:1px solid var(--rule);padding:14px 0}
-dt{font:700 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+dt{font:700 17px var(--hf);margin-bottom:4px}
 dd{margin:0;color:var(--mute)}
 footer{border-top:1px solid var(--ink)}
 .foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -212,10 +214,10 @@ sub{font-size:.68em;line-height:0;vertical-align:-.22em;margin-left:.03em}
 .ket::after{right:0;width:.34em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 55'%3E%3Cpath d='M3 2.5L14 27.5L3 52.5' fill='none' stroke='%23000' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .klab{position:absolute;inset:0;pointer-events:none}
-.klab span{position:absolute;transform:translate(-50%,-50%);font:500 15px var(--numf);color:var(--mute);white-space:nowrap;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel)}
+.klab>span{position:absolute;transform:translate(-50%,-50%);font:500 15px var(--numf);color:var(--mute);white-space:nowrap;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel)}
 .tally .prow{grid-template-columns:3.6em minmax(0,1fr) 3.2em 3.4em}
-.tally .prow span:nth-last-child(-n+2){text-align:right}
-.tally .prow span:last-child{opacity:.7}
+.tally .prow>span:nth-last-child(-n+2){text-align:right}
+.tally .prow>span:last-child{opacity:.7}
 /* logo strip */
 .logos .wrap{padding-inline:max(5vw,16px)}
 .logos{padding:8px 0 36px}
@@ -255,7 +257,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .play::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .vid:hover .play{transform:scale(1.12)}
 .tag{position:absolute;top:10px;left:10px;background:#0a0a0a;color:#fff;font:500 13px var(--numf);padding:2px 8px}
-.vid b{font:700 17px/1.2 "Space Grotesk",sans-serif}
+.vid b{font:700 17px/1.2 var(--hf)}
 .vid .c{font-size:15px;opacity:.75}
 .vid .w{font-size:15px}
 .shnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}
@@ -268,7 +270,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .chan b{transition:color .25s}
 .chan img{width:56px;height:56px;border-radius:50%;flex:none;transition:transform .35s}
 .chan:hover img{transform:rotate(-8deg) scale(1.08)}
-.chan b{display:block;font:700 16px "Space Grotesk",sans-serif}
+.chan b{display:block;font:700 16px var(--hf)}
 .chan span{font-size:15px;opacity:.75}
 /* books */
 .books{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
@@ -280,10 +282,10 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .book[aria-pressed=true] .cov{transform:translateY(-16px);outline:3px solid var(--acc);outline-offset:3px}
 .cov img{display:block;width:100%;height:100%;object-fit:cover}
 .gen{overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;text-align:left}
-.gen b{font:700 15px/1.1 "Space Grotesk",sans-serif}
+.gen b{font:700 15px/1.1 var(--hf)}
 .gen i{font-style:normal;font-size:13px;opacity:.85}
 .gen svg{width:100%;height:34px}
-.badge{position:absolute;top:6px;right:6px;background:var(--acc);color:var(--onacc);font:600 13px "IBM Plex Sans",sans-serif;padding:0 6px;line-height:1.6}
+.badge{position:absolute;top:6px;right:6px;background:var(--acc);color:var(--onacc);font:600 13px var(--bf);padding:0 6px;line-height:1.6}
 .bd{border:1px solid var(--ink);padding:22px;background:var(--panel)}
 .bd h3{margin:6px 0 6px}
 .bd .meta{display:block;margin-bottom:12px}
@@ -346,13 +348,13 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .pmeta .ch b{display:block;font-weight:600;line-height:1.2}
 .pmeta .ch span{font-size:13px;opacity:.75}
 .pmeta .sp{flex:1}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--inv) 30%,var(--ink));background:color-mix(in srgb,var(--inv) 10%,var(--ink));color:var(--inv);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--inv) 30%,var(--ink));background:color-mix(in srgb,var(--inv) 10%,var(--ink));color:var(--inv);font:600 15px var(--bf);text-decoration:none;cursor:pointer;white-space:nowrap}
 .pill:hover{background:color-mix(in srgb,var(--inv) 20%,var(--ink));color:var(--inv)}
 .pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .pdesc{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--inv) 8%,var(--ink));font-size:15px}
 .upnext{border:1px solid color-mix(in srgb,var(--inv) 22%,var(--ink));border-radius:12px;overflow:hidden}
 .uphead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:baseline;padding:14px 16px;background:color-mix(in srgb,var(--inv) 8%,var(--ink));font-size:15px}
-.uphead b{font:700 16px "Space Grotesk",sans-serif}
+.uphead b{font:700 16px var(--hf)}
 .wbar{grid-column:1/-1;height:4px;background:color-mix(in srgb,var(--inv) 18%,var(--ink))}
 .wbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
 .plist{list-style:none;margin:0;padding:6px;max-height:600px;overflow-y:auto}
@@ -363,7 +365,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .pt{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#222}
 .pt img{display:block;width:100%;height:100%;object-fit:cover}
 .pt .wd{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc)}
-.pi b{font:600 15px/1.3 "IBM Plex Sans",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pi b{font:600 15px/1.3 var(--bf);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pi .c{display:block;font-size:13px;opacity:.72;margin-top:2px}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
 .eq i{width:3px;height:6px;background:var(--acc);animation:eq 1s ease-in-out infinite}
@@ -388,12 +390,12 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .bh .lg,.bh .mg{width:38px;height:38px;border-radius:10px;margin:0}
 .bt.xl .bh .lg{width:48px;height:48px;border-radius:12px}
 .tags{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.tg{font:500 13px "IBM Plex Sans",sans-serif;padding:2px 10px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);white-space:nowrap}
+.tg{font:500 13px var(--bf);padding:2px 10px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);white-space:nowrap}
 .tg.deep{background:currentColor}
 .tg.deep span{color:var(--bg);mix-blend-mode:normal}
 .bt.inv .tg.deep span{color:var(--ink)}
 .bt.acc .tg.deep span{color:var(--acc)}
-.bt b{font:700 20px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.bt b{font:700 20px/1.2 var(--hf);letter-spacing:-.01em}
 .bt.xl b{font-size:clamp(24px,2.4vw,32px)}
 .bt .by{font-size:13px;opacity:.72;margin-top:-6px}
 .bt p{margin:0;font-size:15px;opacity:.9}
@@ -443,7 +445,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .srow{display:flex;flex-direction:column;gap:2px}
 .slab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .slab .sn{font:500 13px var(--numf);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
-.slab b{font:700 22px/1.1 "Space Grotesk",sans-serif;margin-right:4px}
+.slab b{font:700 22px/1.1 var(--hf);margin-right:4px}
 .slab span:not(.sn){font-size:13px;color:var(--mute);line-height:1.45}
 .slab em{font-style:normal;font-size:13px;line-height:1.45;color:var(--acct)}
 .pw{position:relative}
@@ -460,7 +462,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .bdtop{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
 .cov.big{position:relative;display:block;width:92px;height:138px;flex:none;transform:rotate(-2deg)}
 .cov.big b{font-size:13px}.cov.big i{display:none}
-.lvp{display:inline-block;margin:0 6px 8px 0;padding:1px 10px;border:1px solid var(--rule);border-radius:999px;font:500 13px "IBM Plex Sans",sans-serif;background:var(--bg)}
+.lvp{display:inline-block;margin:0 6px 8px 0;padding:1px 10px;border:1px solid var(--rule);border-radius:999px;font:500 13px var(--bf);background:var(--bg)}
 .lvp.free{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 @media(max-width:900px){.bd{position:static}}
 @media(max-width:600px){.cov{width:88px;height:132px}.plank{gap:12px}}
@@ -483,7 +485,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .facts .k{display:block;margin-bottom:3px;font-size:13px;font-weight:600;color:var(--mute)}
 .pip{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:1px solid #262a33;border-radius:8px;background:#0f1117;color:#d7dae0}
 .pip code{flex:1;overflow-x:auto;white-space:nowrap;font:500 14px var(--codef)}
-.pip button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #2f3440;border-radius:6px;background:#181b23;color:#d7dae0;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.pip button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #2f3440;border-radius:6px;background:#181b23;color:#d7dae0;font:500 13px var(--bf);cursor:pointer}
 .pip button svg{width:15px;height:15px}
 .pip button.ok{color:#98c379;border-color:#98c379}
 .ldocs{margin:0;padding-left:1.1em}
@@ -498,14 +500,14 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .tut .play{width:36px;height:36px;left:8px;right:auto;bottom:8px;border-radius:8px}
 .tut .play::before{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
 .tut .len{position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.82);color:#fff;font:500 13px var(--numf)}
-.tut b{font:600 15px/1.3 "IBM Plex Sans",sans-serif}
+.tut b{font:600 15px/1.3 var(--bf)}
 .tut .c{font-size:13px;color:var(--mute)}
 .lmore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lm{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);transition:transform .3s cubic-bezier(.2,.9,.3,1.3),border-color .25s,box-shadow .25s}
 .lm:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 12px 24px -16px color-mix(in srgb,var(--ink) 40%,transparent)}
 .lm .k{font-size:13px;color:var(--mute)}
 .lm>a{text-decoration:none}
-.lm b{font:700 20px "Space Grotesk",sans-serif}
+.lm b{font:700 20px var(--hf)}
 .lm p{margin:0;font-size:15px}
 .lm .vl{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;text-decoration:none}
 .lm .vl img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none}
@@ -514,7 +516,19 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 @media(max-width:600px){.tuts,.lmore{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lgi:hover,.chan:hover,.tut:hover,.lm:hover,.book:hover .cov{transform:none}}
 /* header aligned to the content column */
-.nav{max-width:calc(1240px + 2 * max(5vw,16px));gap:20px}
+/* header spans the full width: logo in the left corner, settings in the right, sections centred between */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,56px);max-width:none;padding-inline:clamp(16px,2.6vw,36px)}
+.nav .logo{justify-self:start}
+.nav .gear{justify-self:end}
+.nav nav{margin:0;justify-content:space-between;gap:4px}
+.nav nav a{position:relative;padding:8px 10px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-.005em;color:color-mix(in srgb,var(--ink) 66%,var(--bg));transition:color .2s,background-color .2s}
+.nav nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.nav nav a.cur{color:var(--ink)}
+.nav nav a::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--acc);transform:translateX(-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.nav nav a.cur::after{transform:translateX(-50%) scale(1)}
+@media(max-width:1400px){.nav nav{gap:2px}.nav nav a{padding:8px 7px;font-size:15px}}
+@media(max-width:1240px){.nav nav a{padding:8px 6px;font-size:14px}}
+@media(max-width:1100px){.nav{gap:14px}}
 .logo b{width:auto;min-width:36px;padding:0 6px;font-size:15px}
 .iconbtn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
 .iconbtn svg{width:20px;height:20px}
@@ -547,7 +561,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .rb-done{grid-column:span 2;display:flex;flex-direction:column;gap:6px;background:var(--ink);color:var(--inv);border-color:var(--ink)}
 .rb-done .ico svg{width:40px;height:40px;color:var(--acc)}
 .rb-done .lbl{color:inherit;opacity:.7;margin:14px 0 0}
-.rb-done p{margin:0;font:600 20px/1.35 "Space Grotesk",sans-serif}
+.rb-done p{margin:0;font:600 20px/1.35 var(--hf)}
 .rb-check,.rb-links{grid-column:span 3}
 .rk{font:500 13px var(--numf);color:var(--mute)}
 .rb h3{font-size:clamp(26px,3vw,34px);margin:6px 0 16px}
@@ -579,18 +593,18 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .fr img{display:block;width:100%;height:100%}
 .fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.16) 3%,rgba(0,0,0,.06) 6%,transparent 10%,transparent 88%,rgba(255,255,255,.08))}
 .fr .gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 9px}
-.fr .gen b{font:700 14px/1.15 "Space Grotesk",sans-serif;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fr .gen b{font:700 14px/1.15 var(--hf);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .fr .gen i{font-style:normal;font-size:13px;line-height:1.25;opacity:.85}
 .fr .gen svg{width:100%;height:26px}
 .sp{top:0;left:calc(var(--t) / -2);width:var(--t);height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:rotateY(-90deg);color:var(--spf,#fff);background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.14) 30%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.32)),var(--sp,#3a3a3a)}
-.sp em{max-height:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;writing-mode:vertical-rl;font:600 13px/1 "IBM Plex Sans",sans-serif;font-style:normal}
+.sp em{max-height:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;writing-mode:vertical-rl;font:600 13px/1 var(--bf);font-style:normal}
 .pg{top:3px;left:calc(var(--w) - var(--t) / 2);width:var(--t);height:calc(100% - 6px);transform:rotateY(90deg) translateZ(-2px);background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 25%,transparent 75%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,#f7f2e6 0 1px,#dcd4c1 1px 2px)}
 .tp{left:3px;top:calc(var(--t) / -2);width:calc(100% - 6px);height:var(--t);transform:rotateX(90deg) translateZ(-2px);background:repeating-linear-gradient(0deg,#f7f2e6 0 1px,#dcd4c1 1px 2px)}
 .bk{inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14% 11%;overflow:hidden;transform:rotateY(180deg) translateZ(calc(var(--t) / 2));color:var(--spf,#fff);background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),var(--sp,#333);font-size:13px;line-height:1.45;border-radius:3px 1px 1px 3px}
 .bk span{display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
 .bk i{font-style:normal;font-weight:600;opacity:.8}
 .bsh{position:absolute;left:4%;right:-14%;bottom:-5px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(1.5px);pointer-events:none}
-.fb{position:absolute;z-index:2;top:-30px;left:50%;transform:translateX(-50%);padding:0 8px;border-radius:999px;background:var(--acc);color:var(--onacc);font:600 13px/20px "IBM Plex Sans",sans-serif}
+.fb{position:absolute;z-index:2;top:-30px;left:50%;transform:translateX(-50%);padding:0 8px;border-radius:999px;background:var(--acc);color:var(--onacc);font:600 13px/20px var(--bf)}
 .bd3{display:grid;place-items:center;height:290px;margin:-6px 0 8px;perspective:1300px}
 .bob{display:block;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -618,7 +632,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .sbody{display:flex;flex-direction:column;gap:40px;padding:26px 24px 44px}
 .sxh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--rule)}
 .sxh .no{font:500 13px var(--numf);color:var(--acct)}
-.sxh h3{margin:0;font:600 18px "Space Grotesk",sans-serif}
+.sxh h3{margin:0;font:600 18px var(--hf)}
 /* theme cards show the real palette */
 .themes{display:grid;gap:12px}
 .thm{position:relative;display:block;width:100%;padding:8px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
@@ -628,7 +642,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .pal>span{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:8px 10px;flex:1;transition:flex .45s cubic-bezier(.2,.8,.2,1)}
 .pal>span:first-child{flex:2.2}
 .thm:hover .pal>span:first-child{flex:1.6}
-.pal em{font:600 12px "IBM Plex Sans",sans-serif;font-style:normal;opacity:.75}
+.pal em{font:600 12px var(--bf);font-style:normal;opacity:.75}
 .pal code{font:500 12px var(--numf);letter-spacing:.02em}
 .tn{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 6px 4px}
 .tn b{font-weight:600}
@@ -640,10 +654,10 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .seg{position:relative;display:flex;gap:0;padding:4px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
 .seg .thumb{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:10px;background:var(--ink);transition:transform .42s cubic-bezier(.3,1.2,.4,1),width .42s cubic-bezier(.3,1.2,.4,1)}
 .seg.still .thumb{transition:none}
-.seg button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:40px;padding:8px 6px;border:0;border-radius:10px;background:none;color:var(--mute);font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer;transition:color .3s}
+.seg button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:40px;padding:8px 6px;border:0;border-radius:10px;background:none;color:var(--mute);font:500 13px var(--bf);cursor:pointer;transition:color .3s}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-checked=true]{color:var(--inv)}
-.seg .aa{height:26px;display:flex;align-items:flex-end;font-family:"Space Grotesk",sans-serif;font-weight:600;line-height:1}
+.seg .aa{height:26px;display:flex;align-items:flex-end;font-family:var(--hf);font-weight:600;line-height:1}
 /* progress */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pst{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
@@ -657,19 +671,19 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 /* about */
 .about{position:relative;padding:22px;border-radius:18px;background:var(--ink);color:var(--inv);overflow:hidden}
 .about::after{content:"|ψ⟩";position:absolute;right:-8px;top:-26px;font:500 120px var(--numf);color:var(--acc);opacity:.16;pointer-events:none}
-.abig{position:relative;font:700 34px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.abig{position:relative;font:700 34px/1 var(--hf);letter-spacing:-.01em}
 .ver{display:inline-block;margin-left:10px;vertical-align:middle;padding:2px 8px;border:1px solid color-mix(in srgb,var(--inv) 30%,transparent);border-radius:999px;font:500 12px var(--numf);letter-spacing:0;opacity:.8}
 .about p{margin:14px 0 0;opacity:.88}
 .princ{margin:16px 0 0;padding:0;list-style:none;counter-reset:p}
 .princ li{position:relative;padding:10px 0 10px 34px;border-top:1px solid color-mix(in srgb,var(--inv) 16%,transparent);counter-increment:p}
 .princ li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:11px;font:500 13px var(--numf);color:var(--ainv)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chips span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--inv) 12%,transparent);font-size:13px;font-weight:500}
+.about .chips>span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--inv) 12%,transparent);font-size:13px;font-weight:500}
 .maker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
 .bx{position:relative;min-width:0;padding:14px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s}
 .me{grid-column:1/-1;flex-direction:row!important;align-items:center!important;gap:16px!important;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;overflow:hidden}
 .dev{width:60px;height:60px;flex:none;margin-bottom:10px;border-radius:50%;object-fit:cover;background:var(--rule);box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--acc)}
-.mname{font:700 22px/1.1 "Space Grotesk",sans-serif}
+.mname{font:700 22px/1.1 var(--hf)}
 .me .small{margin-top:4px}
 .so2{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px}
 .so2.gh,.so2.xx,.so2.ln{grid-column:span 2}
@@ -717,7 +731,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 #gl>div:hover .gli{transform:rotate(-6deg) scale(1.08)}
 .ink #gl .gli{color:var(--acc)}
 /* video poster when opened from a file */
-.ytn{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:500 13px "IBM Plex Sans",sans-serif;white-space:nowrap}
+.ytn{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:500 13px var(--bf);white-space:nowrap}
 /* developer bento */
 .me .mtx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .me .dev{margin:0}
@@ -744,6 +758,59 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .bkend{flex:none;align-self:flex-end;width:10px;height:70px;margin-left:4px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#3a3f47,#9aa3ad 45%,#4a5059);box-shadow:-14px 0 0 -6px transparent,4px 4px 8px rgba(0,0,0,.35)}
 .slab{margin-bottom:10px}
 @media(max-width:600px){.pw{padding:0 6px;border-inline-width:8px;border-top-width:8px}.pw::after{left:-8px;right:-8px}.plank{gap:14px;padding:42px 6px 18px}}
+/* font sets */
+:root[data-font=swiss]{--hf:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--bf:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+:root[data-font=editorial]{--hf:Fraunces,Georgia,serif;--bf:Inter,system-ui,sans-serif}
+:root[data-font=technical]{--hf:"JetBrains Mono",ui-monospace,Consolas,monospace;--bf:"IBM Plex Sans",system-ui,sans-serif;--numf:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-font=editorial] h1,:root[data-font=editorial] h2{letter-spacing:-.01em}
+:root[data-font=technical] h1,:root[data-font=technical] h2{letter-spacing:-.04em}
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fnt{position:relative;display:block;padding:8px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.fnt:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
+.fnt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fnt[aria-checked=true] .tick{transform:scale(1)}
+.fnt .tick{top:12px;right:12px;width:22px;height:22px}
+.fpv{display:flex;align-items:baseline;justify-content:flex-start;gap:8px;padding:12px 12px 10px;border-radius:10px;background:var(--bg)}
+.fpv b{font-size:34px;line-height:1}
+.fpv span{font-size:14px;color:var(--mute)}
+.fnt[data-font=grotesk] .fpv b{font-family:"Space Grotesk",sans-serif}.fnt[data-font=grotesk] .fpv span{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.fnt[data-font=swiss] .fpv *{font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+.fnt[data-font=editorial] .fpv b{font-family:Fraunces,Georgia,serif}.fnt[data-font=editorial] .fpv span{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.fnt[data-font=technical] .fpv *{font-family:"JetBrains Mono",monospace}
+.fnt .tn{padding:8px 4px 2px;flex-direction:column;gap:0}
+/* typeset maths: bigger, with numbers in the number font */
+.state{font-size:clamp(22px,2.5vw,28px)}
+.state .katex{font-size:1.02em}
+.katex .mord:not(.mathnormal):not(.mathit):not(.mathrm){font-family:var(--numf)}
+.ang .katex,.prow .katex{font-size:1.08em}
+.ang b{font-size:24px}
+.lbl .katex{font-size:1em}
+.prow>span:last-child{font-size:16px;font-weight:600}
+/* KaTeX kets */
+.ket.kx{padding:0;margin:0 .04em}
+.ket.kx::before,.ket.kx::after{content:none}
+.ket.kx .katex{font-size:1.1em}
+.chip.m .ket.kx .katex{font-size:1.18em}
+.klab .ket.kx .katex{font-size:1.15em}
+#bstate .katex{font-size:1.15em}
+/* glossary: no rules, bigger icons, no boxes */
+#gl>div{border-top:0;grid-template-columns:52px minmax(0,1fr);column-gap:16px;padding:16px 0}
+#gl .gli{width:52px;height:52px;background:none;border:0;border-radius:0;place-items:start center;color:var(--acct)}
+#gl .gli svg{width:44px;height:44px;stroke-width:1.4}
+.vtf::view-transition-old(root),.vtf::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.vtf::view-transition-old(root){animation-name:-ua-view-transition-fade-out,vtblur}
+@keyframes vtblur{to{filter:blur(2px)}}
+/* developer links: big brand logos */
+.so2{min-height:132px;padding:14px 14px 16px}
+.bxt .li{width:58px;height:58px;border-radius:16px;background:var(--bg);border:1px solid var(--rule);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background-color .3s,border-color .3s}
+.bxt svg:not(.arw){width:30px;height:30px}
+.so2:hover .li{transform:scale(1.06) rotate(-4deg)}
+.so2.gh:hover .li{background:#181717;border-color:#181717;color:#fff}
+.so2.xx:hover .li{background:#000;border-color:#000;color:#fff}
+.so2.ln .li{color:#0a66c2}
+.so2.ln:hover .li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.bxb b{font:700 17px/1.2 var(--hf)}
+.bxb span{font:500 13px var(--bf);margin-top:2px}
 </style>
 </head>
 <body>
@@ -780,7 +847,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
         <div class="state" id="sv"></div>
       </div>
       <div>
-        <div class="lbl"><span>Measurement probabilities</span><span>Born rule: |α|² + |β|² = 1</span></div>
+        <div class="lbl"><span>Measurement probabilities</span><span>Born rule: <span data-tex="\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1">|α|² + |β|² = 1</span></span></div>
         <div id="probs"></div>
       </div>
       <div class="meas">
@@ -1026,18 +1093,20 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
     <section class="sx">
       <div class="sxh"><span class="no">01</span><h3>Colour theme</h3></div>
       <div class="themes" id="themes" role="radiogroup" aria-label="Colour theme"></div>
-      <div class="sxh" style="margin-top:28px"><span class="no">02</span><h3>Text size</h3></div>
+      <div class="sxh" style="margin-top:28px"><span class="no">02</span><h3>Typeface</h3></div>
+      <div class="fonts" id="fonts" role="radiogroup" aria-label="Typeface"></div>
+      <div class="sxh" style="margin-top:28px"><span class="no">03</span><h3>Text size</h3></div>
       <div class="seg big" id="zoom" role="radiogroup" aria-label="Text size"><span class="thumb" aria-hidden="true"></span><button data-v="0.9" role="radio"><span class="aa" style="font-size:14px">Aa</span>Small</button><button data-v="1" role="radio"><span class="aa" style="font-size:18px">Aa</span>Default</button><button data-v="1.12" role="radio"><span class="aa" style="font-size:22px">Aa</span>Large</button></div>
     </section>
     <section class="sx">
-      <div class="sxh"><span class="no">03</span><h3>Your progress</h3></div>
+      <div class="sxh"><span class="no">04</span><h3>Your progress</h3></div>
       <div class="stats" id="pstat"></div>
       <p class="small" style="margin:12px 0 14px">Saved in this browser only, with no account. Export a file to carry it to another device, then import it there.</p>
       <div class="acts"><button class="btn ghost sm" id="pexp">Export</button><label class="btn ghost sm" for="pimp" tabindex="0">Import</label><input type="file" id="pimp" accept="application/json,.json" hidden><button class="btn ghost sm danger" id="prst">Reset</button></div>
       <p class="small" id="pmsg" aria-live="polite" style="margin:10px 0 0"></p>
     </section>
     <section class="sx">
-      <div class="sxh"><span class="no">04</span><h3>About</h3></div>
+      <div class="sxh"><span class="no">05</span><h3>About</h3></div>
       <div class="about">
         <div class="abig">Quantum,<br>from zero<span class="ver">v1 · local</span></div>
         <p>A free, self-paced route into quantum computing. Flip a real qubit, follow six stages from linear algebra to your first role, and find the courses, videos, books, code and people worth your time, all on one page.</p>
@@ -1067,7 +1136,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const A=p=>{p=p.replace('logos/../','');return(window.ASSETS&&window.ASSETS[p])||p};
-const ketify=h=>h.replace(/\|([^|⟩<>\s]{1,6})⟩/g,'<span class="ket"><span class="vh">|</span>$1<span class="vh">⟩</span></span>');
+/* kets: typeset with KaTeX once it has loaded, drawn brackets before that */
+const KC=new Map(),ktx=x=>x.replace(/ψ/g,'\\psi ').replace(/φ/g,'\\varphi ').replace(/−/g,'-').replace(/&amp;/g,'&');
+const ketify=h=>h.replace(/\|([^|⟩<>\s]{1,6})⟩/g,(m,x)=>{if(window.katex){let r=KC.get(x);if(!r){try{r=katex.renderToString('\\lvert '+ktx(x)+'\\rangle',{throwOnError:false})}catch(e){}if(r)KC.set(x,r)}if(r)return`<span class="ket kx">${r}</span>`}return`<span class="ket"><span class="vh">|</span>${x}<span class="vh">⟩</span></span>`});
 const pct=p=>{const x=Math.round(p*1000)/10;return(x%1?x.toFixed(1):x.toFixed(0))+'%'};
 const HLX={py:{c:'#.*$',k:'from|import|as|def|return|for|in|print|if|else|None|True|False|with|lambda',cl:'QuantumCircuit|Circuit|LocalSimulator|StatevectorSampler|Simulator|LineQubit'},
  qs:{c:'\\/\\/.*$',k:'operation|function|import|open|namespace|use|let|mutable|set|return|for|in|if|else|within|apply',cl:'Qubit|Result|Unit|Int|Bool|Double'},
@@ -1151,19 +1222,26 @@ function drawB(v){
     (vd>=0?arrow(1):'')+
     lab([0,0,1],'|0⟩')+lab([0,0,-1],'|1⟩')+lab([1,0,0],'|+⟩')+lab([-1,0,0],'|−⟩')+lab([0,1,0],'|i⟩')+lab([0,-1,0],'|−i⟩');$('klab').innerHTML=labs.join('');
   const th=Math.acos(Math.max(-1,Math.min(1,v[2])))*180/PI,ph=(Math.atan2(v[1],v[0])*180/PI+360)%360;
-  $('ang').innerHTML=`<span><i>θ</i><b>${Math.round(th)}°</b></span><span><i>φ</i><b>${flat?Math.round(ph)%360+'°':'–'}</b></span>`;
+  $('ang').innerHTML=`<span><i data-tex="\\theta">θ</i><b>${Math.round(th)}°</b></span><span><i data-tex="\\varphi">φ</i><b>${flat?Math.round(ph)%360+'°':'–'}</b></span>`;
 }
 const bro=new ResizeObserver(()=>drawB(shown));bro.observe(sph);
 
 /* ---------- readouts ---------- */
 const fmt=x=>{const r=Math.round(x*1000)/1000;return(Object.is(r,-0)?0:r).toFixed(3).replace(/\.?0+$/,'')||'0'};
 const cfmt=z=>{const re=Math.abs(z.re)<5e-4?0:z.re,im=Math.abs(z.im)<5e-4?0:z.im;if(!im)return fmt(re);if(!re)return(im<0?'−':'')+fmt(Math.abs(im))+'i';return`(${fmt(re)} ${im<0?'−':'+'} ${fmt(Math.abs(im))}i)`};
+/* maths is typeset with KaTeX when it has loaded, and falls back to plain text offline */
+let svT='',svX='';
+function tex(el,t,fb){el.dataset.tex=t;if(window.katex){try{katex.render(t,el,{throwOnError:false});el.dataset.done=1;return}catch(e){}}delete el.dataset.done;el.textContent=fb}
+function texAll(root){if(!window.katex)return;root.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.dataset.tex,el,{throwOnError:false});el.dataset.done=1}catch(e){}})}
+document.addEventListener('DOMContentLoaded',()=>{if(!window.katex)return;texAll(document);document.querySelectorAll('.ket:not(.kx)').forEach(k=>{if(!k.querySelector('.vh'))return;const w=document.createElement('span');w.innerHTML=ketify(esc(k.textContent));k.replaceWith(...w.childNodes)})});
 function render(){
   let[a,b]=st;const ref=ab2(a)>1e-9?a:b,m=Math.sqrt(ab2(ref)),ph=C(ref.re/m,-ref.im/m);a=mul(a,ph);b=mul(b,ph);
   const terms=[];if(ab2(a)>1e-7)terms.push(`${cfmt(a)==='1'?'':cfmt(a)}|0⟩`);if(ab2(b)>1e-7)terms.push(`${cfmt(b)==='1'?'':cfmt(b).replace(/^−/,'−')}|1⟩`);
-  $('sv').textContent='|ψ⟩ = '+terms.join(' + ').replace('+ −','− ');
+  svT='|ψ⟩ = '+terms.join(' + ').replace('+ −','− ');
+  svX='\\lvert\\psi\\rangle = '+terms.map(t=>t.replace(/−/g,'-').replace(/\|([01])⟩/,'\\,\\lvert $1\\rangle')).join(' + ').replace('+ -','- ');
+  tex($('sv'),svX,svT);texAll($('probs'));texAll($('ang'));
   const p0=ab2(st[0]),p1=ab2(st[1]);
-  $('probs').innerHTML=[['0',p0],['1',p1]].map(([k,p])=>`<div class="prow"><span><i class="mi">P</i>(${k})</span><div class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><span>${pct(p)}</span></div>`).join('');
+  $('probs').innerHTML=[['0',p0],['1',p1]].map(([k,p])=>`<div class="prow"><span data-tex="P(${k})"><i class="mi">P</i>(${k})</span><div class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><span>${pct(p)}</span></div>`).join('');
   $('gcount').textContent=hist.length?`${hist.length} step${hist.length>1?'s':''}`:'';
   $('wire').innerHTML=`<span class="q">q<sub>0</sub> |0⟩</span>`+hist.map((h,i)=>`<span class="seg"></span><button class="g${h.g==='M'?' ms':''}" data-i="${i}" draggable="true" title="${h.g==='M'?'Measured '+h.r:G[h.g].d}. Click to remove, drag to move." aria-label="Step ${i+1}: ${h.g==='M'?'measurement, result '+h.r:h.g+' gate'}. Remove">${h.g==='M'?'M'+h.r:h.g}<span class="x" aria-hidden="true">×</span></button>`).join('')+`<span class="tail"></span><span class="g ms end" title="Final measurement">M</span>`;
   $('qk').innerHTML=hl(['from qiskit import QuantumCircuit','','qc = QuantumCircuit(1, 1)',...hist.map(h=>h.g==='M'?'qc.measure(0, 0)':`qc.${h.g.toLowerCase()}(0)`),'qc.measure(0, 0)','print(qc.draw())'].join('\n'));
@@ -1533,7 +1611,7 @@ $('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   $('zoom').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));thumb();
   setTimeout(()=>morph(()=>{root.style.zoom=v==='1'?'':v;v==='1'?root.style.removeProperty('--z'):root.style.setProperty('--z',v);ls('qfz-zoom',v);scrollTo(0,f*(root.scrollHeight-innerHeight));thumb()}),180)});
 $('devimg').src=A('assets/dev.webp');
-const open=()=>{$('pmsg').textContent='';dlg.classList.remove('out');const g=$('zoom');g.classList.add('still');dlg.showModal();sync();requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove('still')))};
+const open=()=>{fsync();Object.keys(FLOAD).forEach(fready);$('pmsg').textContent='';dlg.classList.remove('out');const g=$('zoom');g.classList.add('still');dlg.showModal();sync();requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove('still')))};
 const close=()=>{if(!dlg.open||dlg.classList.contains('out'))return;if(RM.matches){dlg.close();return}dlg.classList.add('out');setTimeout(()=>{dlg.close();dlg.classList.remove('out')},260)};
 $('gear').addEventListener('click',open);
 $('sclose').addEventListener('click',close);
@@ -1541,11 +1619,32 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 dlg.querySelector('label[for=pimp]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pimp').click()}});
 addEventListener('resize',()=>dlg.open&&thumb());
-const KEEP=['qfz-skin','qfz-zoom'];
+const FONTS=[['grotesk','Grotesk','Space Grotesk and Plex'],['swiss','Swiss','Helvetica throughout'],['editorial','Editorial','Fraunces and Inter'],['technical','Technical','JetBrains Mono and Plex']];
+$('fonts').innerHTML=FONTS.map(([k,n,d])=>`<button class="fnt" data-font="${k}" role="radio"><span class="fpv"><b>Aa</b></span><span class="tn"><b>${n}</b><small>${d}</small></span><span class="tick">${TICK}</span></button>`).join('');
+const fsync=()=>$('fonts').querySelectorAll('.fnt').forEach(b=>b.setAttribute('aria-checked',(root.dataset.font||'grotesk')===b.dataset.font));
+/* load a set's fonts before switching, so the page never flashes a fallback font mid-fade */
+const FLOAD={grotesk:['700 1em "Space Grotesk"','400 1em "IBM Plex Sans"','600 1em "IBM Plex Sans"'],swiss:['400 1em Inter','600 1em Inter','700 1em Inter'],editorial:['700 1em Fraunces','600 1em Fraunces','400 1em Inter','600 1em Inter'],technical:['700 1em "JetBrains Mono"','500 1em "JetBrains Mono"','400 1em "IBM Plex Sans"']};
+const fready=k=>Promise.race([Promise.all((FLOAD[k]||[]).map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,900))]);
+let fbusy=false;
+$('fonts').addEventListener('click',async e=>{const b=e.target.closest('.fnt');if(!b||fbusy)return;const k=b.dataset.font;if((root.dataset.font||'grotesk')===k)return;
+  fbusy=true;$('fonts').querySelectorAll('.fnt').forEach(x=>x.setAttribute('aria-checked',x===b));
+  await fready(k);root.classList.add('vtf');
+  morph(()=>{k==='grotesk'?delete root.dataset.font:root.dataset.font=k;ls('qfz-font',k==='grotesk'?null:k);fsync();thumb();drawB(shown)});
+  setTimeout(()=>{root.classList.remove('vtf');fbusy=false},800)});
+fsync();
+const KEEP=['qfz-skin','qfz-zoom','qfz-font'];
 const mine=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('qfz-'))o[k]=localStorage.getItem(k)}}catch(e){}return o};
 $('pexp').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'quantum-from-zero',v:1,saved:new Date().toISOString(),data:mine()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quantum-from-zero-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('pmsg').textContent='Saved quantum-from-zero-progress.json to your downloads.'});
 $('pimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='quantum-from-zero'||!j.data)throw 0;Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('qfz-')&&typeof v==='string')ls(k,v)});$('pmsg').textContent='Imported. Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('pmsg').textContent='That file isn’t a Quantum, from zero progress file.'}e.target.value=''});
 $('prst').addEventListener('click',()=>{if(!confirm('Clear your route checklist, quiz answers, watched videos and saved choices? Your theme and text size stay. This can’t be undone.'))return;Object.keys(mine()).forEach(k=>{if(!KEEP.includes(k))ls(k,null)});location.reload()});
+}
+
+/* ---------- header: mark the section you're reading ---------- */
+{
+const links=[...document.querySelectorAll('.nav nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let cur=null;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target.id});links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x));
 }
 
 /* ---------- logo strip ---------- */
@@ -1562,7 +1661,7 @@ function drawCirc(){
   g+=bm==='ent'?`<line x1="270" y1="${y0}" x2="270" y2="${y1+16}" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="${y0}" r="7" fill="var(--ink)"/><circle cx="270" cy="${y1}" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><line x1="254" y1="${y1}" x2="286" y2="${y1}" stroke="var(--ink)" stroke-width="2"/>`:box(130,y1,'H');
   g+=meter(470,y0)+meter(470,y1);
   $('bcirc').innerHTML=g;
-  $('bstate').textContent=bm==='ent'?'(|00⟩ + |11⟩) / √2':'(|00⟩ + |01⟩ + |10⟩ + |11⟩) / 2';
+  bm==='ent'?tex($('bstate'),'\\tfrac{1}{\\sqrt{2}}\\big(\\lvert 00\\rangle + \\lvert 11\\rangle\\big)','(|00⟩ + |11⟩) / √2'):tex($('bstate'),'\\tfrac{1}{2}\\big(\\lvert 00\\rangle + \\lvert 01\\rangle + \\lvert 10\\rangle + \\lvert 11\\rangle\\big)','(|00⟩ + |01⟩ + |10⟩ + |11⟩) / 2');
   $('bqk').innerHTML=hl(['from qiskit import QuantumCircuit','','qc = QuantumCircuit(2)','qc.h(0)',bm==='ent'?'qc.cx(0, 1)':'qc.h(1)','qc.measure_all()','# Qiskit prints results as q1q0 (right to left)'].join('\n'));
   $('bnote').textContent=bm==='ent'?'A Bell state. Neither qubit has a value of its own until measured, but the two results are always equal.':'Two separate coins. All four outcomes turn up, and the pair agrees only about half the time.';
 }
@@ -1740,7 +1839,7 @@ const MODS=[
 $('mods').innerHTML=MODS.map(m=>`<tr><td data-l="Type">${m[0]}</td><td data-l="The qubit is">${m[1]}</td><td data-l="Strength">${m[2]}</td><td data-l="Challenge">${m[3]}</td><td data-l="Who builds it">${m[4]}</td></tr>`).join('');
 {
 const KRE=/\|[^|⟩\s]{1,6}⟩/;
-const ketNode=t=>{const p=t.parentNode;if(!p||!KRE.test(t.data)||p.closest('script,style,pre,code,textarea,title,svg,option,.ket'))return;const w=document.createElement('span');w.innerHTML=ketify(esc(t.data));t.replaceWith(...w.childNodes)};
+const ketNode=t=>{const p=t.parentNode;if(!p||!KRE.test(t.data)||p.closest('script,style,pre,code,textarea,title,svg,option,.ket,.katex,.fpv'))return;const w=document.createElement('span');w.innerHTML=ketify(esc(t.data));t.replaceWith(...w.childNodes)};
 const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(w.currentNode.data.includes('⟩'))L.push(w.currentNode);L.forEach(ketNode)};
 walk(document.body);
 const kmo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')ketNode(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(n.data.includes('⟩'))ketNode(n)}else if(n.nodeType===1)walk(n)})}});

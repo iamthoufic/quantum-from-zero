@@ -6,6 +6,8 @@ A free, self-paced route into quantum computing on one page: a working qubit lab
 
 Open `index.html` in a browser, or double-click `serve.cmd` (needs Python) to serve the single-file build at http://localhost:8765. YouTube videos only play inline when the page is served over http.
 
+Maths is typeset with KaTeX and the fonts come from Google Fonts, both loaded from public CDNs; without a connection the page falls back to plain text and system fonts.
+
 ## Single-file build
 
 ```
