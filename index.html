@@ -28,7 +28,7 @@
 :root[data-skin=orange]{color-scheme:light;--bg:#faf6f1;--ink:#231b16;--mute:#6e6258;--rule:#e9dfd4;--panel:#f3ece3;--grid:rgba(60,30,10,.045);--acc:#dd5a2b;--acct:#b4461d;--inv:#faf6f1;--onacc:#fff}
 :root[data-skin=gold]{color-scheme:light;--bg:#f8f5ea;--ink:#1d1b38;--mute:#5f5b75;--rule:#e6dfc8;--panel:#f1ecdb;--grid:rgba(29,27,56,.045);--acc:#c39a3a;--acct:#8a6a1c;--inv:#f8f5ea;--onacc:#1d1b38}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--acct)}
@@ -504,7 +504,7 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .tut .c{font-size:13px;color:var(--mute)}
 .lmore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lm{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);transition:transform .3s cubic-bezier(.2,.9,.3,1.3),border-color .25s,box-shadow .25s}
-.lm:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 12px 24px -16px color-mix(in srgb,var(--ink) 40%,transparent)}
+.lm:hover{border-color:var(--ink)}
 .lm .k{font-size:13px;color:var(--mute)}
 .lm>a{text-decoration:none}
 .lm b{font:700 20px var(--hf)}
@@ -524,8 +524,8 @@ kbd{font:500 13px var(--numf);border:1px solid var(--rule);padding:0 5px;backgro
 .nav nav a{position:relative;padding:8px 10px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-.005em;color:color-mix(in srgb,var(--ink) 66%,var(--bg));transition:color .2s,background-color .2s}
 .nav nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .nav nav a.cur{color:var(--ink)}
-.nav nav a::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--acc);transform:translateX(-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.nav nav a.cur::after{transform:translateX(-50%) scale(1)}
+.nav nav a::after{content:"";position:absolute;left:50%;bottom:-3px;width:22px;height:3px;border-radius:2px;background:var(--acc);transform:translateX(-50%) scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav nav a.cur::after{display:none}
 @media(max-width:1400px){.nav nav{gap:2px}.nav nav a{padding:8px 7px;font-size:15px}}
 @media(max-width:1240px){.nav nav a{padding:8px 6px;font-size:14px}}
 @media(max-width:1100px){.nav{gap:14px}}
@@ -630,13 +630,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .shd h2{margin:2px 0 0;font-size:26px}
 .sheet .ket:not(.kx){font:500 13px var(--numf);color:var(--acct)}
 .sbody{display:flex;flex-direction:column;gap:40px;padding:26px 24px 44px}
-.sxh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--rule)}
+.sxh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .sxh .no{font:500 13px var(--numf);color:var(--acct)}
 .sxh h3{margin:0;font:600 18px var(--hf)}
 /* theme cards show the real palette */
 .themes{display:grid;gap:12px}
 .thm{position:relative;display:block;width:100%;padding:8px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-.thm:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
+.thm:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
 .thm[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 30px -18px var(--acc)}
 .pal{display:flex;height:78px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}
 .pal>span{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:8px 10px;flex:1;transition:flex .45s cubic-bezier(.2,.8,.2,1)}
@@ -661,7 +661,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 /* progress */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pst{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
-.sv{display:block;font:600 30px/1 var(--numf)}
+.sv{display:block;font:600 30px/1 var(--numf);font-variant-numeric:tabular-nums}
 .sv small{font-size:15px;color:var(--mute)}
 .pst .sl{display:block;margin:6px 0 10px;font-size:13px;color:var(--mute)}
 .sb{display:block;height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
@@ -670,13 +670,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .btn.danger:hover{background:#b3261e;border-color:#b3261e;color:#fff}
 /* about */
 .about{position:relative;padding:22px;border-radius:18px;background:var(--ink);color:var(--inv);overflow:hidden}
-.about::after{content:"|ψ⟩";position:absolute;right:-8px;top:-26px;font:500 120px var(--numf);color:var(--acc);opacity:.16;pointer-events:none}
+.about::after{content:none;position:absolute;right:-8px;top:-26px;font:500 120px var(--numf);color:var(--acc);opacity:.16;pointer-events:none}
 .abig{position:relative;font:700 34px/1 var(--hf);letter-spacing:-.01em}
 .ver{display:inline-block;margin-left:10px;vertical-align:middle;padding:2px 8px;border:1px solid color-mix(in srgb,var(--inv) 30%,transparent);border-radius:999px;font:500 12px var(--numf);letter-spacing:0;opacity:.8}
 .about p{margin:14px 0 0;opacity:.88}
 .princ{margin:16px 0 0;padding:0;list-style:none;counter-reset:p}
-.princ li{position:relative;padding:10px 0 10px 34px;border-top:1px solid color-mix(in srgb,var(--inv) 16%,transparent);counter-increment:p}
-.princ li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:11px;font:500 13px var(--numf);color:var(--ainv)}
+.princ li{position:relative;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--inv) 16%,transparent);counter-increment:p}
+.princ li::before{content:none;position:absolute;left:0;top:11px;font:500 13px var(--numf);color:var(--ainv)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .about .chips>span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--inv) 12%,transparent);font-size:13px;font-weight:500}
 .maker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -687,7 +687,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .me .small{margin-top:4px}
 .so2{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px}
 .so2.gh,.so2.xx,.so2.ln{grid-column:span 2}
-.so2:hover{transform:translateY(-3px);border-color:var(--ink);color:inherit}
+.so2:hover{border-color:var(--ink);color:inherit}
 .bxt{display:flex;justify-content:space-between;align-items:flex-start}
 .bxt .li{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--bg);border:1px solid var(--rule)}
 .bxt svg:not(.arw){width:18px;height:18px}
@@ -766,7 +766,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 :root[data-font=technical] h1,:root[data-font=technical] h2{letter-spacing:-.04em}
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fnt{position:relative;display:block;padding:8px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-.fnt:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
+.fnt:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
 .fnt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .fnt[aria-checked=true] .tick{transform:scale(1)}
 .fnt .tick{top:12px;right:12px;width:22px;height:22px}
@@ -832,11 +832,44 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .tip b{display:block;margin-bottom:4px;font:700 16px var(--hf)}
 .tip p{margin:6px 0 0;color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
 .tip::backdrop{background:transparent}
+/* entanglement demo as bento tiles */
+.bell{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"circ state" "circ out" "meas out" "how code";gap:12px;border:0;background:none;padding:0}
+.bt2{min-width:0;padding:18px 20px;border:1px solid var(--rule);border-radius:18px;background:var(--panel)}
+.bt-circ{grid-area:circ}.bt-state{grid-area:state}.bt-meas{grid-area:meas}.bt-out{grid-area:out}.bt-how{grid-area:how}
+.bt-code{grid-area:code;margin:0;border-radius:18px;overflow:hidden;align-self:stretch}
+.bt-circ .bcirc{margin-top:10px}
+.bt-meas .coins{margin:6px 0 16px}
+.bt-out #bnote{margin-bottom:0}
+.how{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+.how li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.how .hk{display:grid;place-items:center;height:30px;border:1.5px solid var(--ink);background:var(--bg);font:600 13px var(--numf);color:var(--ink)}
+.how b{display:block;font:500 17px var(--numf);line-height:1.3}
+.how b .ket.kx .katex{font-size:1.12em}
+.how .hs .katex .text,.how .hs .katex .text *{font-family:var(--bf)!important;font-size:.82em;font-weight:600}
+.how p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 74%,var(--bg))}
+@media(max-width:900px){.bell{grid-template-columns:minmax(0,1fr);grid-template-areas:"how" "circ" "state" "meas" "out" "code"}}
+.logo .qicon{flex:none;display:block;width:32px;height:32px;border-radius:24%}
+.foot .logo .qicon{width:40px;height:40px}
+/* taller header */
+.nav{height:72px}
+header .logo{font-size:18px;gap:12px}
+header .logo .qicon{width:38px;height:38px}
+/* sliding section indicator: accent text and a dash that slides under it */
+.nav nav{position:relative;z-index:1}
+.navpill{position:absolute;z-index:2;opacity:0;pointer-events:none;transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.navpill.on{opacity:1}
+.navpill::after{content:"";position:absolute;left:10px;right:10px;bottom:-3px;height:3px;border-radius:3px;background:var(--acc)}
+.nav nav a.cur{color:var(--acct)}
+.nav nav a.cur:hover{background:none}
+.nav nav a:not(.cur)::before{content:"";position:absolute;left:10px;right:10px;bottom:-3px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,transparent);transform:scaleX(0);transition:transform .25s}
+.nav nav a:not(.cur):hover::before{transform:scaleX(1)}
+@media(max-width:1400px){.navpill::after,.nav nav a::before{left:7px!important;right:7px!important}}
+@media(prefers-reduced-motion:reduce){.navpill{transition:opacity .2s}}
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <a class="logo" href="#top"><b>|ψ⟩</b><span>Quantum, from zero</span></a>
+  <a class="logo" href="#top" aria-label="Quantum from zero"><img class="qicon" alt="" width="32" height="32"><span>Quantum from zero</span></a>
   <nav aria-label="Sections"><a href="#qubit">Qubit lab</a><a href="#bell">Entanglement</a><a href="#start">Start here</a><a href="#route">Route</a><a href="#watch">Watch</a><a href="#books">Books</a><a href="#resources">Resources</a><a href="#hardware">Hardware</a><a href="#sdks">Languages</a><a href="#community">Community</a><a href="#careers">Careers</a></nav>
   <button class="iconbtn gear" id="gear" aria-label="Settings, themes and about" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div></header>
@@ -901,28 +934,38 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
     <p class="lede">Two qubits, a Hadamard and a CNOT. Each bit alone is a fair coin, yet the pair always agrees. Switch to independent qubits and the agreement drops to chance.</p>
   </div>
   <div class="bell">
-    <div>
+    <div class="bt2 bt-circ">
+      <div class="lbl"><span>The circuit</span></div>
       <div class="chips" id="bmode" role="group" aria-label="Circuit">
         <button class="chip" data-m="ent" aria-pressed="true">Entangled: H then CNOT</button>
         <button class="chip" data-m="ind" aria-pressed="false">Independent: H on each</button>
       </div>
       <svg class="bcirc" id="bcirc" viewBox="0 0 560 160" role="img" aria-label="Two-qubit circuit"></svg>
+    </div>
+    <div class="bt2 bt-state">
+      <div class="lbl"><span>State before measuring</span></div>
+      <div class="state" id="bstate"></div>
+    </div>
+    <div class="bt2 bt-meas">
+      <div class="lbl"><span>Measure</span></div>
       <div class="coins" aria-live="polite"><div class="coin" id="c0">?</div><div class="coin" id="c1">?</div><span class="small" id="blast">q<sub>0</sub> and q<sub>1</sub>, read left to right</span></div>
-      <div class="meas" style="margin-top:14px">
+      <div class="meas">
         <button class="btn" id="b1">Measure the pair</button>
         <button class="btn ghost" id="b100">Measure 100 times</button>
         <button class="chip" id="bclr">Clear</button>
       </div>
     </div>
-    <div>
-      <div class="lbl"><span>State before measuring</span></div>
-      <div class="state" id="bstate"></div>
-      <div class="lbl" style="margin-top:18px"><span>Outcomes</span><span id="btot"></span></div>
+    <div class="bt2 bt-out">
+      <div class="lbl"><span>Outcomes</span><span id="btot"></span></div>
       <div class="tally" id="btally"></div>
       <div class="agree" id="bagree"></div>
       <p class="small" id="bnote"></p>
-      <div class="code" style="margin-top:12px"><pre id="bqk"></pre><button id="bcopy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
     </div>
+    <div class="bt2 bt-how">
+      <div class="lbl"><span>What the circuit does</span></div>
+      <ol class="how" id="bhow"></ol>
+    </div>
+    <div class="code bt-code"><pre id="bqk"></pre><button id="bcopy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
   </div>
 </div></section>
 
@@ -959,7 +1002,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
       <p class="pdesc" id="pdesc"></p>
     </div>
     <aside class="upnext" aria-label="Playlist">
-      <div class="uphead"><b>Quantum, from zero</b><span id="wprog"></span><div class="wbar"><i id="wbar"></i></div></div>
+      <div class="uphead"><b>Quantum from zero</b><span id="wprog"></span><div class="wbar"><i id="wbar"></i></div></div>
       <ol class="plist" id="plist"></ol>
     </aside>
   </div>
@@ -1095,8 +1138,8 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 
 <footer class="band"><div class="wrap foot">
   <div>
-    <div class="logo" style="margin-bottom:12px"><b>|ψ⟩</b>Quantum, from zero</div>
-    <p class="small" style="max-width:46ch">A free study guide for anyone starting quantum computing. Not affiliated with any company listed. Visual direction after the <a href="https://quantumx.foundation">QuantumX Foundation</a>. Links checked 7 December 2026.</p>
+    <div class="logo" style="margin-bottom:12px"><img class="qicon" alt="" width="32" height="32">Quantum from zero</div>
+    <p class="small" style="max-width:46ch">A free study guide for anyone starting quantum computing. Not affiliated with any company listed.</p>
   </div>
   <div><h3 style="font-size:17px;margin-bottom:8px">Begin today</h3><ul>
     <li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information">IBM: Basics of Quantum Information</a></li>
@@ -1109,37 +1152,36 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 </div></footer>
 
 <dialog class="sheet" id="settings" aria-labelledby="sttl">
-  <div class="shd"><div><span class="ket">|settings⟩</span><h2 id="sttl">Make it yours</h2></div><button class="iconbtn" id="sclose" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="shd"><div><h2 id="sttl">Settings</h2></div><button class="iconbtn" id="sclose" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="sbody">
     <section class="sx">
-      <div class="sxh"><span class="no">01</span><h3>Colour theme</h3></div>
+      <div class="sxh"><h3>Colour theme</h3></div>
       <div class="themes" id="themes" role="radiogroup" aria-label="Colour theme"></div>
-      <div class="sxh" style="margin-top:28px"><span class="no">02</span><h3>Typeface</h3></div>
+      <div class="sxh" style="margin-top:28px"><h3>Typeface</h3></div>
       <div class="fonts" id="fonts" role="radiogroup" aria-label="Typeface"></div>
-      <div class="sxh" style="margin-top:28px"><span class="no">03</span><h3>Text size</h3></div>
+      <div class="sxh" style="margin-top:28px"><h3>Text size</h3></div>
       <div class="seg big" id="zoom" role="radiogroup" aria-label="Text size"><span class="thumb" aria-hidden="true"></span><button data-v="0.9" role="radio"><span class="aa" style="font-size:14px">Aa</span>Small</button><button data-v="1" role="radio"><span class="aa" style="font-size:18px">Aa</span>Default</button><button data-v="1.12" role="radio"><span class="aa" style="font-size:22px">Aa</span>Large</button></div>
     </section>
     <section class="sx">
-      <div class="sxh"><span class="no">04</span><h3>Your progress</h3></div>
+      <div class="sxh"><h3>Your progress</h3></div>
       <div class="stats" id="pstat"></div>
       <p class="small" style="margin:12px 0 14px">Saved in this browser only, with no account. Export a file to carry it to another device, then import it there.</p>
       <div class="acts"><button class="btn ghost sm" id="pexp">Export</button><label class="btn ghost sm" for="pimp" tabindex="0">Import</label><input type="file" id="pimp" accept="application/json,.json" hidden><button class="btn ghost sm danger" id="prst">Reset</button></div>
       <p class="small" id="pmsg" aria-live="polite" style="margin:10px 0 0"></p>
     </section>
     <section class="sx">
-      <div class="sxh"><span class="no">05</span><h3>About</h3></div>
+      <div class="sxh"><h3>About</h3></div>
       <div class="about">
-        <div class="abig">Quantum,<br>from zero<span class="ver">v1 · local</span></div>
+        <div class="abig">Quantum,<br>from zero</div>
         <p>A free, self-paced route into quantum computing. Flip a real qubit, follow six stages from linear algebra to your first role, and find the courses, videos, books, code and people worth your time, all on one page.</p>
         <ol class="princ">
           <li><b>Learn by doing.</b> A working qubit lab and Bell-pair demo, with the code they write.</li>
           <li><b>A route with a finish line.</b> Every stage ends in a test that tells you you’re done.</li>
           <li><b>Only what’s worth your time.</b> Every link is free to start and checked by hand.</li>
         </ol>
-        <div class="chips"><span>Free</span><span>No account</span><span>No tracking</span><span>One file</span></div>
       </div>
       <div class="maker">
-        <div class="bx me"><img class="dev" id="devimg" alt="" width="60" height="60"><span class="mtx"><span class="ket">made by</span><span class="mname">Mohamed Thoufic</span><span class="small">Designed and built Quantum, from zero</span></span></div>
+        <div class="bx me"><img class="dev" id="devimg" alt="" width="60" height="60"><span class="mtx"><span class="small">Made by</span><span class="mname">Mohamed Thoufic</span><span class="small">Designed and built Quantum, from zero</span></span></div>
         <a class="bx so2 gh" href="https://github.com/iamthoufic" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 011.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0012 .3"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>GitHub</b><span>@iamthoufic</span></span></a>
         <a class="bx so2 xx" href="https://x.com/iamthoufic" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>X</b><span>@iamthoufic</span></span></a>
         <a class="bx so2 ln" href="https://www.linkedin.com/in/mohamedthoufic/" target="_blank" rel="noopener"><span class="bxt"><span class="li"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="bxb"><b>LinkedIn</b><span>mohamedthoufic</span></span></a>
@@ -1437,13 +1479,13 @@ function plan(){
   let acc=0;const rows=wk.map((w,i)=>{const r={i,s:acc,w};acc+=w;return r});
   const end=new Date();end.setDate(end.getDate()+acc*7);
   const g=GOAL[ans.goal],s=STAGES[startIdx];
-  $('res').innerHTML=`<div class="small">Your starting point</div><h3>${s.n}</h3>
-   <p>${startIdx===0?(ans.la===0?'Start with the maths. It is the real bottleneck, and three weeks of 3Blue1Brown plus NumPy practice make everything after it easier.':'Brush up the maths and Python in parallel with your first course; you don’t need perfect foundations before starting.'):'Your maths and Python are ready. Skip ahead and go straight to the concepts.'} ${g.t}</p>
-   <div class="gantt">${rows.map(r=>`<div class="grow${r.w?'':' skip'}${r.i===startIdx?' now':''}"><span>${STAGES[r.i].n.replace(' & ',' & ')}</span><div class="gtrack">${r.w?`<i style="left:${r.s/acc*100}%;width:${r.w/acc*100}%"></i>`:''}</div><span>${r.w?r.w+' wk':'skip'}</span></div>`).join('')}</div>
-   <p><strong>About ${acc} weeks</strong> at ${ans.hrs} hours a week: ready to apply for opportunities by around <strong>${monthName(end)}</strong>.</p>
-   <div class="lbl" style="color:inherit"><span>Open these three first</span></div>
+  $('res').innerHTML=`<div class="rt rt-start"><div class="small">Your starting point</div><h3>${s.n}</h3>
+   <p>${startIdx===0?(ans.la===0?'Start with the maths. It is the real bottleneck, and three weeks of 3Blue1Brown plus NumPy practice make everything after it easier.':'Brush up the maths and Python in parallel with your first course; you don’t need perfect foundations before starting.'):'Your maths and Python are ready. Skip ahead and go straight to the concepts.'} ${g.t}</p></div>
+   <div class="rt"><div class="lbl" style="color:inherit"><span>Your plan, week by week</span></div><div class="gantt">${rows.map(r=>`<div class="grow${r.w?'':' skip'}${r.i===startIdx?' now':''}"><span>${STAGES[r.i].n.replace(' & ',' & ')}</span><div class="gtrack">${r.w?`<i style="left:${r.s/acc*100}%;width:${r.w/acc*100}%"></i>`:''}</div><span>${r.w?r.w+(r.w===1?' week':' weeks'):'skip'}</span></div>`).join('')}</div>
+   <p><strong>About ${acc} weeks</strong> at ${ans.hrs} hours a week: ready to apply for opportunities by around <strong>${monthName(end)}</strong>.</p></div>
+   <div class="rt"><div class="lbl" style="color:inherit"><span>Open these three first</span></div>
    <ul class="first3">${g.l.map(id=>{const r=byId[id];return`<li><a href="${r[5]}" target="_blank" rel="noopener">${esc(r[1])}</a> <span class="small">${esc(r[2])}</span></li>`}).join('')}</ul>
-   <div class="acts" style="margin-top:18px"><button class="btn" id="go" style="background:var(--inv);color:var(--ink);border-color:var(--inv)">Open “${s.n}” on the route</button></div>`;
+   <div class="acts" style="margin-top:18px"><button class="btn" id="go" style="background:var(--inv);color:var(--ink);border-color:var(--inv)">Open “${s.n}” on the route</button></div></div>`;
   $('go').addEventListener('click',()=>{sel=startIdx;store.set('qfz-stage',sel);drawRoute();$('route').scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
   store.set('qfz-quiz',ans);
 }
@@ -1611,7 +1653,7 @@ const TICK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-wi
 $('themes').innerHTML=THEMES.map(([k,n,d,[bg,ink,acc],on])=>`<button class="thm" data-skin="${k}" role="radio"><span class="pal"><span style="background:${bg};color:${ink}"><em>Paper</em><code>${bg}</code></span><span style="background:${ink};color:${bg}"><em>Ink</em><code>${ink}</code></span><span style="background:${acc};color:${on}"><em>Accent</em><code>${acc}</code></span></span><span class="tn"><b>${n}</b><small>${d}</small></span><span class="tick">${TICK}</span></button>`).join('');
 const ls=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const thumb=()=>{const g=$('zoom'),on=g.querySelector('[aria-checked=true]');if(!on)return;g.style.setProperty('--x',on.offsetLeft+'px');g.style.setProperty('--w',on.offsetWidth+'px')};
-const bar=(n,of,l)=>`<div class="pst"><span class="sv">${n}<small>/${of}</small></span><span class="sl">${l}</span><span class="sb"><i style="width:${of?Math.round(n/of*100):0}%"></i></span></div>`;
+const bar=(n,of,l)=>`<div class="pst"><span class="sv">${n}</span><span class="sl">of ${of} ${l}</span><span class="sb"><i style="width:${of?Math.round(n/of*100):0}%"></i></span></div>`;
 const sync=()=>{$('themes').querySelectorAll('.thm').forEach(b=>b.setAttribute('aria-checked',root.dataset.skin===b.dataset.skin));
   $('zoom').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',(lg('qfz-zoom')||'1')===b.dataset.v));thumb();
   const d=Object.values(store.get('qfz-done',{})).filter(Boolean).length,w=Object.values(store.get('qfz-watched',{})).filter(Boolean).length;
@@ -1664,8 +1706,22 @@ $('prst').addEventListener('click',()=>{if(!confirm('Clear your route checklist,
 {
 const links=[...document.querySelectorAll('.nav nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 let cur=null;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target.id});links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -50% 0px'});
+/* one highlight that slides to the current link, with an accent bar on the header's bottom edge */
+const hdr=document.querySelector('header'),nav=document.querySelector('.nav nav'),pill=document.createElement('span');
+pill.className='navpill';pill.setAttribute('aria-hidden','true');hdr.append(pill);
+const place=()=>{const a=links.find(x=>x.classList.contains('cur'));const nb=nav.getBoundingClientRect(),ar=a&&a.getBoundingClientRect();if(!a||ar.right<nb.left+4||ar.left>nb.right-4){pill.classList.remove('on');return}
+  const z=parseFloat(document.documentElement.style.zoom)||1,h=hdr.getBoundingClientRect(),r=a.getBoundingClientRect();
+  pill.style.cssText=`left:${(r.left-h.left)/z}px;top:${(r.top-h.top)/z}px;width:${r.width/z}px;height:${r.height/z}px;--drop:${(h.bottom-r.bottom)/z}px`;
+  if(!pill.classList.contains('on'))requestAnimationFrame(()=>pill.classList.add('on'))};
+const mark=()=>{if(!cur||scrollY<120)cur=secs[0].id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  const c=links.find(x=>x.classList.contains('cur'));if(c&&nav.scrollWidth>nav.clientWidth){const l=c.offsetLeft-nav.offsetLeft,v=nav.scrollLeft;if(l<v||l+c.offsetWidth>v+nav.clientWidth)nav.scrollTo({left:l-nav.clientWidth/2+c.offsetWidth/2,behavior:RM.matches?'auto':'smooth'})}
+  place()};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target.id});mark()},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>io.observe(x));
+addEventListener('scroll',()=>{if(scrollY<120&&cur!==secs[0].id){cur=secs[0].id;mark()}},{passive:true});
+addEventListener('resize',place);nav.addEventListener('scroll',place,{passive:true});document.fonts.ready.then(place);
+new MutationObserver(()=>requestAnimationFrame(place)).observe(document.documentElement,{attributes:true,attributeFilter:['style','data-font']});
+mark();
 }
 
 /* ---------- info buttons: plain-language help for first-time visitors ---------- */
@@ -1680,6 +1736,8 @@ const INFO={
  'Your circuit':['Your circuit','The gates you applied, in order from left to right, on one wire called q₀. The box marked M at the end is the measurement.','Click a gate to remove it, or drag it to a new place. The sphere and the code below update to match.'],
  'code':['The same circuit in code','This is your circuit written in Qiskit, IBM’s free Python library and the most common way to program real quantum hardware.','Copy it into a Jupyter notebook with Qiskit installed, or into IBM Quantum’s online tools, to run it on a simulator or a real device.'],
  'State before measuring':['Two-qubit state','Two qubits have four possible readings: 00, 01, 10 and 11. This line shows how much of each is in the state.','Entangled, the state is half |00⟩ and half |11⟩: each qubit alone is a coin flip, yet the two always agree. Independent, all four readings are equally likely.'],
+ 'The circuit':['Two-qubit circuit','Two wires, q₀ on top and q₁ below, read from left to right. Boxes are gates; the dial at the end is a measurement.','The dot and ⊕ joined by a line is a CNOT: the dot is the control qubit, the ⊕ is the target it flips. Switch modes to compare an entangled pair with two independent qubits.'],
+ 'Measure':['Measuring both qubits','Each coin shows what one qubit read: 0 or 1. Measure the pair once to see a single result, or 100 times to build up the counts.','Each new measurement starts the circuit again from |00⟩, exactly as a real device repeats a circuit shot after shot.'],
  'Outcomes':['Outcomes','A tally of every pair you have measured so far.','With the entangled circuit, only 00 and 11 ever appear. Switch to independent qubits and 01 and 10 show up about half the time.']};
 const ICO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/></svg>';
 let n=0;
@@ -1698,6 +1756,16 @@ make('measure',document.querySelector('.ctl>.meas'),'corner');
 make('code',document.querySelector('.labx .codecell'),'corner dark');
 }
 
+/* ---------- logo and favicon: one icon per theme ---------- */
+const DARKQ=matchMedia('(prefers-color-scheme:dark)');
+function favicon(){const k=document.documentElement.dataset.skin,key=k==='royal'?'royal':k==='gold'?'gold':k==='orange'?'ember':DARKQ.matches?'lab-dark':'lab-light',src=A('assets/brand/icon-'+key+'.png');
+  document.querySelectorAll('.qicon').forEach(i=>{if(i.getAttribute('src')!==src)i.src=src});
+  let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}
+  l.type='image/png';l.href=src}
+favicon();
+new MutationObserver(favicon).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']});
+DARKQ.addEventListener('change',favicon);
+
 /* ---------- logo strip ---------- */
 const LOGOS=[['gh-Qiskit.png','Qiskit · IBM Quantum','https://www.ibm.com/quantum/qiskit'],['gh-PennyLaneAI.png','PennyLane · Xanadu','https://pennylane.ai/'],['gh-quantumlib.png','Google Quantum AI','https://quantumai.google/cirq'],['gh-microsoft.png','Microsoft Quantum','https://learn.microsoft.com/en-us/azure/quantum/'],['gh-amazon-braket.png','Amazon Braket','https://aws.amazon.com/braket/'],['gh-NVIDIA.png','NVIDIA CUDA-Q','https://nvidia.github.io/cuda-quantum/latest/'],['mit.edu.png','MIT OpenCourseWare','https://ocw.mit.edu/'],['nptel.png','NPTEL','https://nptel.ac.in/'],['caltech.edu.png','Caltech','https://www.preskill.caltech.edu/ph229/'],['khanacademy.org.png','Khan Academy','https://www.khanacademy.org/'],['edx.org.png','edX','https://www.edx.org/learn/quantum-computing'],['../yt/ch-3b1b.jpg','3Blue1Brown','https://www.youtube.com/@3blue1brown'],['arxiv.org.png','arXiv','https://arxiv.org/list/quant-ph/new'],['nist.gov.png','NIST','https://csrc.nist.gov/projects/post-quantum-cryptography'],['gh-qosf.png','QOSF','https://qosf.org/'],['gh-unitaryfoundation.png','Unitary Foundation','https://unitary.foundation/'],['quantum.country.png','Quantum Country','https://quantum.country/'],['quantumx.foundation.png','QuantumX Foundation','https://quantumx.foundation/']];
 const lgHTML=hide=>LOGOS.map(l=>`<a class="lgi" href="${l[2]}" target="_blank" rel="noopener"${hide?' aria-hidden="true" tabindex="-1"':''}><img src="${A(`assets/logos/${l[0]}`)}" alt="" width="32" height="32" loading="lazy">${l[1]}</a>`).join('');
@@ -1714,6 +1782,17 @@ function drawCirc(){
   $('bcirc').innerHTML=g;
   bm==='ent'?tex($('bstate'),'\\tfrac{1}{\\sqrt{2}}\\big(\\lvert 00\\rangle + \\lvert 11\\rangle\\big)','(|00⟩ + |11⟩) / √2'):tex($('bstate'),'\\tfrac{1}{2}\\big(\\lvert 00\\rangle + \\lvert 01\\rangle + \\lvert 10\\rangle + \\lvert 11\\rangle\\big)','(|00⟩ + |01⟩ + |10⟩ + |11⟩) / 2');
   $('bqk').innerHTML=hl(['from qiskit import QuantumCircuit','','qc = QuantumCircuit(2)','qc.h(0)',bm==='ent'?'qc.cx(0, 1)':'qc.h(1)','qc.measure_all()','# Qiskit prints results as q1q0 (right to left)'].join('\n'));
+  const HOW=bm==='ent'?[
+    ['Start','\\lvert 00\\rangle','Both qubits begin at 0.'],
+    ['H','\\tfrac{1}{\\sqrt{2}}\\big(\\lvert 00\\rangle + \\lvert 10\\rangle\\big)','The Hadamard turns q₀ into a fair coin: half 0, half 1. q₁ has not moved yet.'],
+    ['CNOT','\\tfrac{1}{\\sqrt{2}}\\big(\\lvert 00\\rangle + \\lvert 11\\rangle\\big)','CNOT flips q₁ only when q₀ is 1. Now neither qubit has a value of its own, only the pair does: they are entangled.'],
+    ['Read','00\\text{ or }11','Each result is random, yet the two always match. You will never see 01 or 10.']]:[
+    ['Start','\\lvert 00\\rangle','Both qubits begin at 0.'],
+    ['H','\\tfrac{1}{\\sqrt{2}}\\big(\\lvert 00\\rangle + \\lvert 10\\rangle\\big)','A Hadamard on q₀ makes it a fair coin.'],
+    ['H','\\tfrac{1}{2}\\big(\\lvert 00\\rangle + \\lvert 01\\rangle + \\lvert 10\\rangle + \\lvert 11\\rangle\\big)','A second Hadamard makes q₁ a fair coin of its own. Nothing links the two.'],
+    ['Read','\\text{any of the four}','All four pairs are equally likely, so the two agree only about half the time.']];
+  $('bhow').innerHTML=HOW.map(([g,st,t])=>`<li data-st="${esc(st)}"><span class="hk">${g}</span><div><b class="hs"></b><p>${t}</p></div></li>`).join('');
+  $('bhow').querySelectorAll('li').forEach(li=>{const st=li.dataset.st;tex(li.querySelector('.hs'),st,st.replace(/\\tfrac\{1\}\{\\sqrt\{2\}\}/g,'1/√2 ').replace(/\\tfrac\{1\}\{2\}/g,'½ ').replace(/\\lvert /g,'|').replace(/\\rangle/g,'⟩').replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\big/g,''))});
   $('bnote').textContent=bm==='ent'?'A Bell state. Neither qubit has a value of its own until measured, but the two results are always equal.':'Two separate coins. All four outcomes turn up, and the pair agrees only about half the time.';
 }
 function drawTally(){
@@ -1805,7 +1884,7 @@ function drawBooks(){
   if(!vis.some(b=>b.id===bsel)&&vis.length)bsel=vis[0].id;
   $('bfil').querySelectorAll('[data-f]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.f===bf));
   $('bcount').textContent=`${vis.length} of ${BOOKS.length} books`;
-  $('shelfb').innerHTML=lv.map(l=>{const bs=vis.filter(b=>b.lv===l);if(!bs.length)return'';return`<div class="srow"><div class="slab"><span class="sn">Shelf ${LVS.indexOf(l)+1}</span><b>${LV[l][0]}</b><span>${LV[l][1]}</span><em>${LV[l][2]}</em></div><div class="pw"><div class="plank">${bs.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="${b.id===bsel}" aria-label="${esc(b.t)} by ${esc(b.a)}${b.free?', free':''}">${b.free?'<span class="fb">Free</span>':''}<span class="bsh" aria-hidden="true"></span>${bk(b,H)}</button>`).join('')}<span class="bkend" aria-hidden="true"></span></div></div></div>`}).join('')||'<p class="empty">No free books on this shelf. Untick “Free only”.</p>';
+  $('shelfb').innerHTML=lv.map(l=>{const bs=vis.filter(b=>b.lv===l);if(!bs.length)return'';return`<div class="srow"><div class="slab"><b>${LV[l][0]}</b><span>${LV[l][1]}</span><em>${LV[l][2]}</em></div><div class="pw"><div class="plank">${bs.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="${b.id===bsel}" aria-label="${esc(b.t)} by ${esc(b.a)}${b.free?', free':''}">${b.free?'<span class="fb">Free</span>':''}<span class="bsh" aria-hidden="true"></span>${bk(b,H)}</button>`).join('')}<span class="bkend" aria-hidden="true"></span></div></div></div>`}).join('')||'<p class="empty">No free books on this shelf. Untick “Free only”.</p>';
   const b=BOOKS.find(x=>x.id===bsel);
   $('bd').innerHTML=b?`<div class="bd3" id="bd3"><span class="bob">${bk(b,innerWidth<600?190:230)}</span></div><span class="lvp">${LV[b.lv][0]}</span>${b.free?'<span class="lvp free">Free</span>':''}<h3>${esc(b.t)}</h3><span class="meta">${esc(b.a)} · ${esc(b.y)}</span><p>${esc(b.w)}</p><p class="small">${esc(b.get)}</p><div class="acts"><a class="btn" href="${b.u}" target="_blank" rel="noopener">${b.free?'Read it free':'Find the book'} ${ARW}</a><button class="btn ghost" id="bflip" aria-pressed="false">Turn it over</button></div>`:'';
   paintSpines(document.getElementById('books'));
@@ -1827,53 +1906,74 @@ const HW=[
 ['chip','The quantum processor','Superconducting circuits on a small chip, each behaving like an artificial atom whose two lowest energy levels are |0⟩ and |1⟩. They keep their quantum state for only tens to hundreds of microseconds, which is why the cold and the shielding matter.']];
 let hsel=6;
 function drawFridge(){
-  const cx=200,W=[316,284,252,218,186,154],Y=[78,166,252,334,412,484],T=[16,14,13,12,11,11],LX=398,f=n=>+n.toFixed(1);
+  const cx=200,W=[332,310,284,254,222,190],Y=[66,156,244,326,404,476],T=[18,16,15,14,13,12],LX=398,f=n=>+n.toFixed(1);
   const lg=(id,st,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   let o=`<defs>
-   <radialGradient id="fbg" cx="42%" cy="38%" r="80%"><stop offset="0" stop-color="#1a2440"/><stop offset=".55" stop-color="#0c1222"/><stop offset="1" stop-color="#05070e"/></radialGradient>
-   ${lg('gs',[[0,'#4f3509'],[.16,'#9c7124'],[.4,'#f6dc97'],[.52,'#e6bd5d'],[.78,'#8f6219'],[1,'#3f2a07']])}
-   ${lg('gt',[[0,'#fff6d6'],[.35,'#f0cf78'],[.7,'#c9952f'],[1,'#94661a']])}
+   <radialGradient id="fbg" cx="45%" cy="30%" r="85%"><stop offset="0" stop-color="#1b2338"/><stop offset=".6" stop-color="#0b101d"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+   ${lg('gs',[[0,'#4f3509'],[.14,'#9c7124'],[.38,'#f6dc97'],[.5,'#e9c266'],[.76,'#8f6219'],[1,'#3f2a07']])}
+   ${lg('gt',[[0,'#fff3cf'],[.35,'#efcb72'],[.7,'#c9952f'],[1,'#94661a']])}
    ${lg('gr',[[0,'#5a3e0d'],[.5,'#f1d07a'],[1,'#5a3e0d']])}
-   ${lg('grd',[[0,'#2e2006'],[.5,'#8a6620'],[1,'#2e2006']])}
-   ${lg('cu',[[0,'#6f7a8c'],[.5,'#eef2f7'],[1,'#6f7a8c']])}
-   ${lg('can',[[0,'rgba(150,180,255,.13)'],[.12,'rgba(150,180,255,.03)'],[.82,'rgba(150,180,255,.02)'],[.93,'rgba(210,225,255,.14)'],[1,'rgba(150,180,255,.05)']])}
-   <radialGradient id="cold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fd6ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/></radialGradient>
-   <radialGradient id="spot" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   ${lg('sil',[[0,'#7d8796'],[.45,'#f2f5f9'],[1,'#7d8796']])}
+   <radialGradient id="cold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fd6ff" stop-opacity=".45"/><stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/></radialGradient>
+   <radialGradient id="spot" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".1"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs><rect width="480" height="700" fill="url(#fbg)"/><rect width="480" height="700" fill="url(#spot)"/>`;
-  let g='';for(let x=40;x<480;x+=40)g+=`M${x} 0V700`;for(let y=40;y<700;y+=40)g+=`M0 ${y}H480`;
-  o+=`<path d="${g}" stroke="#fff" stroke-opacity=".03"/>`;
-  o+=`<ellipse class="coldglow" cx="${cx}" cy="${Y[5]+66}" rx="150" ry="74" fill="url(#cold)"/>`;
-  o+=`<path d="M${cx-176} 44V612a176 26 0 0 0 352 0V44" fill="url(#can)" stroke="rgba(180,200,255,.22)"/><ellipse cx="${cx}" cy="44" rx="176" ry="26" fill="rgba(180,200,255,.04)" stroke="rgba(180,200,255,.2)"/>`;
-  /* where a point at horizontal offset d sits on the front rim of plate i */
-  const rim=(i,d)=>W[i]*.085*Math.sqrt(Math.max(0,1-(d/(W[i]/2))**2));
-  let rods='',flan='';
-  for(let i=0;i<5;i++){const top=Y[i]+T[i];
-    /* back rods, half hidden behind each plate */
-    const rb=W[i+1]*.3;for(const x of[cx-rb,cx+rb])rods+=`<rect x="${f(x-2.5)}" y="${top}" width="5" height="${Y[i+1]-top}" fill="url(#grd)"/>`;
-    /* front rods with a flange collar at each end */
-    const r=W[i+1]*.42;for(const x of[cx-r,cx+r]){const yt=top+rim(i,r)-2,yb=Y[i+1]+rim(i+1,r);
-      rods+=`<rect x="${f(x-3.5)}" y="${f(yt)}" width="7" height="${f(yb-yt)}" fill="url(#gr)"/><rect x="${f(x-1)}" y="${f(yt)}" width="1.2" height="${f(yb-yt)}" fill="#fff6d6" opacity=".55"/>`;
-      flan+=`<rect x="${f(x-8)}" y="${f(yt)}" width="16" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><rect x="${f(x-9)}" y="${f(yb-6)}" width="18" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><circle cx="${f(x-5.5)}" cy="${f(yb-3)}" r="1" fill="#5a3e0d"/><circle cx="${f(x+5.5)}" cy="${f(yb-3)}" r="1" fill="#5a3e0d"/>`}
-    /* semi-rigid coax: hangs down with a bend between plates to take up thermal contraction */
-    for(const s of[-1,1]){const x=cx+s*58,m=(top+Y[i+1])/2;
-      rods+=`<path d="M${x} ${top}V${f(m-12)}c0 6 ${s*10} 6 ${s*10} 12s${-s*10} 6 ${-s*10} 12V${Y[i+1]}" fill="none" stroke="url(#cu)" stroke-width="2"/>`}
+  o+=`<ellipse class="coldglow" cx="${cx}" cy="${Y[5]+86}" rx="150" ry="74" fill="url(#cold)"/>`;
+  const RY=i=>W[i]*.085, fr=k=>(k*.6180339)%1;
+  /* a point on the ring of radius rr (fraction of the plate) at angle a, under plate i (top) or on plate i (top face) */
+  const P=(i,a,rr,under)=>[cx+Math.cos(a)*W[i]/2*rr,Y[i]+(under?T[i]:0)+Math.sin(a)*RY(i)*rr];
+  const COL=['#d5dce6','#c5cdd8','#e0e5ec','#c98a55'];
+  /* one semi-rigid coax: drops, makes a coil loop to take up thermal contraction, drops again */
+  const coax=(x1,y1,x2,y2,k,front,lr)=>{const m=y1+(y2-y1)*(.3+.4*fr(k)),s=((k%2)?1:-1),sw=s>0?1:0,
+      d=`M${f(x1)} ${f(y1)}L${f(x1)} ${f(m)}a${lr} ${lr} 0 1 ${sw} ${f(s*2*lr)} 0a${lr} ${lr} 0 1 ${sw} ${f(-s*2*lr)} 0L${f(x2)} ${f(y2)}`;
+    return front?`<path d="${d}" fill="none" stroke="#2a2f38" stroke-width="2.6"/><path d="${d}" fill="none" stroke="${COL[k%4]}" stroke-width="1.6"/>`
+                :`<path d="${d}" fill="none" stroke="#596170" stroke-width="1.3"/>`};
+  let back='',front='',rods='',flan='',parts='';
+  /* cables and suspension above the top plate */
+  for(const x of[cx-120,cx,cx+120])back+=`<rect x="${x-4}" y="0" width="8" height="${Y[0]}" fill="url(#gr)"/>`;
+  for(let k=0;k<26;k++){const x=cx-130+k*10.4;back+=`<path d="M${f(x)} 0V${Y[0]+4}" stroke="${k%4===3?'#8a6037':'#7b8494'}" stroke-width="1.3"/>`}
+  /* side bundle, the coloured lines you see on real systems */
+  [['#2f6fd6',22],['#3fb58a',30],['#5aa0ff',38]].forEach(([c,x],j)=>{const y=Y[3]+6+j*4,ex=cx-W[3]/2+8;
+    front+=`<path d="M${x} 0V${y-60}Q${x} ${y} ${ex} ${y}" fill="none" stroke="#0a0e16" stroke-width="5"/><path d="M${x} 0V${y-60}Q${x} ${y} ${ex} ${y}" fill="none" stroke="${c}" stroke-width="3"/>`});
+  for(let i=0;i<5;i++){
+    /* ring of coax between plate i and i+1 */
+    const n=20-i*2;
+    for(let k=0;k<n;k++){const a=(k+.5)/n*2*PI+i*.17,rr=.8,[x1,y1]=P(i,a,rr*Math.min(1,W[i+1]/W[i]),true),[x2,y2]=P(i+1,a,rr,false),isF=Math.sin(a)>0;
+      const lr=isF?4+(k%3)*1.4:3.2;
+      if(isF){front+=coax(x1,y1,x2,y2,k+i*7,true,lr);
+        /* attenuators and filters hanging under the plate */
+        if(k%2===0)parts+=`<rect x="${f(x1-3.2)}" y="${f(y1)}" width="6.4" height="${9+(k%3)*3}" rx="1.2" fill="${k%4?'url(#sil)':'url(#gr)'}" stroke="#3b3320" stroke-width=".5"/>`}
+      else back+=coax(x1,y1,x2,y2,k+i*7,false,lr)}
+    /* gold support posts with flange collars */
+    for(const a of[.55,PI-.55]){const [xt,yt]=P(i,a,.93*Math.min(1,W[i+1]/W[i]),true),[,yb]=P(i+1,a,.93,false),x=xt;
+      rods+=`<rect x="${f(x-3.5)}" y="${f(yt-2)}" width="7" height="${f(yb-yt+2)}" fill="url(#gr)"/><rect x="${f(x-1)}" y="${f(yt)}" width="1.2" height="${f(yb-yt)}" fill="#fff6d6" opacity=".55"/>`;
+      flan+=`<rect x="${f(x-8)}" y="${f(yt-2)}" width="16" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><rect x="${f(x-9)}" y="${f(yb-6)}" width="18" height="6" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/>`}
+    for(const a of[-.9,PI+.9]){const [x,yt]=P(i,a,.9*Math.min(1,W[i+1]/W[i]),true),[,yb]=P(i+1,a,.9,false);back+=`<rect x="${f(x-2.5)}" y="${f(yt)}" width="5" height="${f(yb-yt)}" fill="#6d5016"/>`}
   }
-  /* mixing-chamber flange under the last plate */
-  flan+=`<rect x="${cx-22}" y="${Y[5]+T[5]+rim(5,0)+2}" width="44" height="10" rx="2" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/><rect x="${cx-26}" y="${Y[5]+T[5]+rim(5,0)+12}" width="52" height="5" rx="1.5" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/>`;
-  rods+=`<rect x="${cx-4}" y="${Y[5]+T[5]}" width="8" height="${566-Y[5]-T[5]}" fill="url(#gr)"/>`;
+  /* under the mixing chamber: cables gather into the sample holder that carries the chip */
+  const y0=566,yu=Y[5]+T[5];
+  for(let k=0;k<22;k++){const a=(k+.5)/22*2*PI,[x1,y1]=P(5,a,.78,true),isF=Math.sin(a)>0,x2=cx+Math.cos(a)*30,y2=y0-14+Math.sin(a)*3;
+    const d=`M${f(x1)} ${f(y1)}C${f(x1)} ${f(y1+40)} ${f(x2)} ${f(y2-40)} ${f(x2)} ${f(y2)}`;
+    if(isF)front+=`<path d="${d}" fill="none" stroke="#2a2f38" stroke-width="2.6"/><path d="${d}" fill="none" stroke="${COL[k%4]}" stroke-width="1.6"/>`;
+    else back+=`<path d="${d}" fill="none" stroke="#596170" stroke-width="1.3"/>`}
+  back+=`<rect x="${cx-26}" y="${yu}" width="52" height="${y0-14-yu}" fill="url(#gs)"/><rect x="${cx-26}" y="${yu}" width="52" height="${y0-14-yu}" fill="#000" opacity=".25"/>`;
+  flan+=`<rect x="${cx-34}" y="${y0-18}" width="68" height="8" rx="2" fill="url(#gs)" stroke="#6b4a10" stroke-width=".6"/>`;
+  /* signal lines down the middle, with their attenuators and the amplifier coming back up */
   const lx=[cx-36,cx-13,cx+13,cx+36];let lines='',pul='';
-  lx.forEach((x,j)=>{lines+=`<line x1="${x}" y1="14" x2="${x}" y2="566" stroke="url(#cu)" stroke-width="2.4"/>`;
+  lx.forEach((x,j)=>{lines+=`<line x1="${x}" y1="0" x2="${x}" y2="${y0}" stroke="#d5dce6" stroke-width="2.2"/>`;
     for(let i=1;i<6;i++){if(j===2){if(i===2)lines+=`<rect x="${x-8}" y="${Y[i]-28}" width="16" height="16" rx="3" fill="#0f1a2b" stroke="#6fe3ff" stroke-width="1.3"/>`;if(i===5)lines+=`<circle cx="${x}" cy="${Y[i]-16}" r="6.5" fill="#0f1a2b" stroke="#6fe3ff" stroke-width="1.3"/>`}
-      else lines+=`<rect x="${x-4.5}" y="${Y[i]-24}" width="9" height="15" rx="1.5" fill="url(#cu)" stroke="#4b5566" stroke-width=".6"/>`}
-    if(!RM.matches)pul+=`<line class="pulse${j===2?' up':''}" x1="${x}" y1="14" x2="${x}" y2="566" style="animation-delay:${f(-j*.41)}s"/>`});
+      else lines+=`<rect x="${x-4.5}" y="${Y[i]-24}" width="9" height="15" rx="1.5" fill="url(#sil)" stroke="#4b5566" stroke-width=".6"/>`}
+    if(!RM.matches)pul+=`<line class="pulse${j===2?' up':''}" x1="${x}" y1="0" x2="${x}" y2="${y0}" style="animation-delay:${f(-j*.41)}s"/>`});
   const lab=(i,y,x0,t)=>`<line class="ld" x1="${f(x0)}" y1="${f(y)}" x2="${LX-10}" y2="${f(y)}"/><circle class="ldot" cx="${LX-10}" cy="${f(y)}" r="2.5"/><text class="tl" x="${LX}" y="${f(y+5)}">${t}</text>`;
-  let plates='';W.forEach((w,i)=>{const ry=w*.085,y=Y[i],t=T[i];let bolts='';for(let k=0;k<12;k++){const a=k/12*2*PI;bolts+=`<circle cx="${f(cx+Math.cos(a)*w/2*.84)}" cy="${f(y+Math.sin(a)*ry*.84)}" r="1.7" fill="#7a5512"/>`}
-    plates+=`<g class="plate${i===hsel?' on':''}" data-h="${i}" tabindex="0" role="button" aria-label="${HW[i][1]}, ${HW[i][0]}"><ellipse cx="${cx}" cy="${y+t+4}" rx="${w/2+4}" ry="${f(ry+3)}" fill="#000" opacity=".35"/><ellipse cx="${cx}" cy="${y+t}" rx="${w/2}" ry="${f(ry)}" fill="#3a2706"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="${t}" fill="url(#gs)"/><ellipse class="top" cx="${cx}" cy="${y}" rx="${w/2}" ry="${f(ry)}" fill="url(#gt)" stroke="#a37521" stroke-width="1"/><ellipse cx="${cx}" cy="${y}" rx="${w/2-2}" ry="${f(ry-1.5)}" fill="none" stroke="#fff8e0" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="${f(w*.9)} ${f(w*3)}"/>${bolts}${lab(i,y+t/2,cx+w/2+8,HW[i][0])}</g>`});
-  const y0=566,qb=[0,1,2,3].map(k=>`<circle class="qb" cx="${cx-24+k*16}" cy="${y0+22}" r="4.3" style="animation-delay:${-k*.6}s"/>`).join('');
+  let plates='';W.forEach((w,i)=>{const ry=RY(i),y=Y[i],t=T[i];let bolts='',pads='';
+    for(let k=0;k<16;k++){const a=k/16*2*PI;bolts+=`<circle cx="${f(cx+Math.cos(a)*w/2*.9)}" cy="${f(y+Math.sin(a)*ry*.9)}" r="1.6" fill="#7a5512"/>`}
+    /* feedthroughs on the top face where the cables pass */
+    for(let k=0;k<10;k++){const a=(k+.5)/10*2*PI+.3;pads+=`<ellipse cx="${f(cx+Math.cos(a)*w/2*.62)}" cy="${f(y+Math.sin(a)*ry*.62)}" rx="5" ry="${f(Math.max(1.4,ry*.12))}" fill="#a87a25" stroke="#6b4a10" stroke-width=".5"/>`}
+    plates+=`<g class="plate${i===hsel?' on':''}" data-h="${i}" tabindex="0" role="button" aria-label="${HW[i][1]}, ${HW[i][0]}"><ellipse cx="${cx}" cy="${y+t+4}" rx="${w/2+4}" ry="${f(ry+3)}" fill="#000" opacity=".35"/><ellipse cx="${cx}" cy="${y+t}" rx="${w/2}" ry="${f(ry)}" fill="#3a2706"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="${t}" fill="url(#gs)"/><rect x="${cx-w/2}" y="${f(y+t*.55)}" width="${w}" height="1.2" fill="#5a3e0d" opacity=".7"/><ellipse class="top" cx="${cx}" cy="${y}" rx="${w/2}" ry="${f(ry)}" fill="url(#gt)" stroke="#a37521" stroke-width="1"/><ellipse cx="${cx}" cy="${y}" rx="${f(w/2*.75)}" ry="${f(ry*.75)}" fill="none" stroke="#8f6219" stroke-opacity=".6" stroke-width=".8"/><ellipse cx="${cx}" cy="${y}" rx="${w/2-2}" ry="${f(ry-1.5)}" fill="none" stroke="#fff8e0" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="${f(w*.9)} ${f(w*3)}"/>${pads}${bolts}${lab(i,y+t/2,cx+w/2+8,HW[i][0])}</g>`});
+  const qb=[0,1,2,3].map(k=>`<circle class="qb" cx="${cx-24+k*16}" cy="${y0+22}" r="4.3" style="animation-delay:${-k*.6}s"/>`).join('');
   const chip=`<g class="plate${hsel===6?' on':''}" data-h="6" tabindex="0" role="button" aria-label="Quantum processor chip, about 10 mK"><rect x="${cx-58}" y="${y0+4}" width="116" height="44" rx="5" fill="#000" opacity=".35"/><rect class="top" x="${cx-56}" y="${y0}" width="112" height="44" rx="4" fill="url(#gs)" stroke="#a37521"/><rect x="${cx-36}" y="${y0+8}" width="72" height="28" rx="2" fill="#0b0f18" stroke="#2b3954"/><path d="M${cx-24} ${y0+22}H${cx+24}" stroke="#2c6a88" stroke-width="1.5"/>${[-30,-10,10,30].map(dx=>`<path d="M${cx+dx} ${y0+8}V${y0+2}M${cx+dx} ${y0+36}V${y0+42}" stroke="#d9e2ee" stroke-width=".9"/>`).join('')}<g filter="url(#glow)" fill="#7fe8ff">${qb}</g>${lab(6,y0+22,cx+64,'chip')}</g>`;
-  let fz='';if(!RM.matches)for(let k=0;k<16;k++){const x=cx-150+((k*73)%300),y=470+((k*37)%110);fz+=`<circle class="fz" cx="${x}" cy="${y}" r="${1+(k%3)*.5}" style="animation-delay:${f(-k*.53)}s;animation-duration:${f(5+(k%4)*1.3)}s"/>`}
-  $('fridge').innerHTML=o+rods+lines+plates+flan+`<g filter="url(#glow)">${pul}</g>`+chip+fz;
+  let fz='';if(!RM.matches)for(let k=0;k<16;k++){const x=cx-150+((k*73)%300),y=480+((k*37)%110);fz+=`<circle class="fz" cx="${x}" cy="${y}" r="${1+(k%3)*.5}" style="animation-delay:${f(-k*.53)}s;animation-duration:${f(5+(k%4)*1.3)}s"/>`}
+  $('fridge').innerHTML=o+back+lines+rods+plates+front+parts+flan+`<g filter="url(#glow)">${pul}</g>`+chip+fz;
   $('hdet').innerHTML=`<span class="small">${HW[hsel][0]==='chip'?'about 10 mK':HW[hsel][0]}</span><h3>${HW[hsel][1]}</h3><p style="margin:0">${HW[hsel][2]}</p>`;
   $('tlist').innerHTML=HW.map((h,i)=>`<button class="tbtn" data-h="${i}" aria-pressed="${i===hsel}"><b>${h[0]==='chip'?'~10 mK':h[0]}</b><span>${h[1]}</span></button>`).join('');
 }
