@@ -1,0 +1,4 @@
+# Bundled third-party files are checked against integrity hashes: never change their bytes.
+android/app/src/main/assets/web/vendor/** -text
+*.woff2 binary
+*.apk binary
