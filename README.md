@@ -20,6 +20,10 @@ writes `dist/quantum-from-zero.html` with every image embedded, so it works as o
 
 Import this repository in Vercel with the framework preset **Other**, no build command and the root directory as output. Vercel serves `index.html` and `assets/` as static files; `vercel.json` sets caching and security headers, and `.vercelignore` keeps the build tooling out of the deployment.
 
+## Android app
+
+`android/` holds an offline Android app (Android 8.0 and newer) that bundles the single-file build, with KaTeX and the fonts stored in the app. Its only permission is internet access, which Android grants at install without a prompt, and it is used only for the optional videos. Build steps, release signing and how to update the bundled page are in [`android/README.md`](android/README.md).
+
 ## Credits
 
 Designed and built by Mohamed Thoufic ([GitHub](https://github.com/iamthoufic) · [X](https://x.com/iamthoufic) · [LinkedIn](https://www.linkedin.com/in/mohamedthoufic/)), with Claude Code as a pair programmer. Product names, logos and book covers belong to their owners and are shown only to identify each resource.
