@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pixel "Q" from assets/brand/q-logo.svg (1050 x 1137), inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="31.4" android:translateY="29.5"
+        android:scaleX="0.04310" android:scaleY="0.04310">
+        <path android:fillColor="@color/icon_mark"
+            android:pathData="M185 0H865V102H956V195H1050V738H834V300H756V215H292V302H216V793H292V883H554V1086H185V995H94V905H0V195H94V102H185ZM579 340H722V482H579ZM441 482H583V625H441ZM303 625H445V768H303ZM610 800H870V895H991V1137H761V1018H610Z" />
+    </group>
+</vector>
