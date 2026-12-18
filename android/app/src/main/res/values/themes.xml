@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A light/dark ("DayNight") theme: WebView takes prefers-color-scheme from
+         android:isLightTheme, so the site's Lab theme follows the system setting. -->
+    <style name="Theme.QuantumFromZero" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page_background</item>
+        <item name="android:colorBackground">@color/page_background</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>
