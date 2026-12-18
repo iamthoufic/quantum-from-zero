@@ -889,13 +889,12 @@ header .logo .qicon{width:38px;height:38px}
 @media(max-width:900px){.jhub{grid-template-columns:56px minmax(0,1fr);align-items:start}.jhub .jlinks{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}}
 @media(max-width:600px){.jhub,.jlist{padding:20px}.jhub{grid-template-columns:minmax(0,1fr);gap:14px}.jhub .jlinks{grid-column:1;margin-top:0}.jlist li a{grid-template-columns:minmax(0,1fr) 18px;gap:6px 12px}.jd{grid-column:1}.jlist .ar{grid-column:2;grid-row:1}}
 /* measure card: one grid, equal buttons */
-.ctl>.meas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.ctl>.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px;align-content:start}
 .ctl>.meas .lbl{grid-column:1/-1;min-height:30px;align-items:center;margin:-4px 0 0}
 .ctl>.meas .btn,.ctl>.meas .chip{width:100%;min-height:44px;padding:0 10px;white-space:nowrap}
 .ctl>.meas .chip{grid-column:1/-1;min-height:40px}
 .ctl>.meas .out{grid-column:1/-1}
 .ctl>.meas .out:empty{display:none}
-@media(max-width:340px){.ctl>.meas{grid-template-columns:minmax(0,1fr)}}
 /* code blocks as a macOS window: title bar, traffic lights, centred title */
 .code{border-radius:12px;overflow:hidden;border-color:#2a2e38;background:linear-gradient(#1a1d25 0 48px,#0f1117 48px);box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
 .code::after{content:"";position:absolute;left:16px;top:18px;width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25),20px 0 0 #febc2e,40px 0 0 #28c840;pointer-events:none}
@@ -916,6 +915,19 @@ header .logo .qicon{width:38px;height:38px}
 .bt .bimg img{position:absolute;inset:0}
 .bt.w .bimg{aspect-ratio:auto;flex:1 1 120px;min-height:120px}
 @media(max-width:600px){.bt .bimg,.bt.w .bimg,.bt.xl .bimg{flex:none;aspect-ratio:16/9;min-height:0}}
+.navpill.snap{transition:opacity .3s}
+/* rows that scroll sideways fade at the edge that has more, and show no raw scrollbar */
+.nav nav,.ltabs{scrollbar-width:none}
+.nav nav::-webkit-scrollbar,.ltabs::-webkit-scrollbar{display:none}
+.nav nav.edge-r,.ltabs.edge-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.nav nav.edge-l,.ltabs.edge-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.nav nav.edge-l.edge-r,.ltabs.edge-l.edge-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent)}
+/* long names and tags wrap inside narrow cards instead of spilling out */
+.bt b,.lt b,.jt b{overflow-wrap:anywhere}
+.tags{min-width:0}
+.tg{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* the sliding bar can never push the page wider than the window */
+header{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -1322,7 +1334,7 @@ const shade=i=>{i=Math.max(0,Math.min(1,i));return i<.6?`color-mix(in srgb,var(-
 let shown=[0,0,1];
 function drawB(v){
   shown=v;const W=sph.clientWidth,H=sph.clientHeight;if(!W)return;
-  const R=Math.min(W,H)/2-50,cx=W/2,cy=H/2-6,f=n=>n.toFixed(1);
+  const R=Math.min(W/2-60,H/2-50),cx=W/2,cy=H/2-6,f=n=>n.toFixed(1);
   const P=u=>{const q=view(u);return[cx+R*q[0],cy-R*q[1]]};
   const ring=(g,mode)=>{let d='',pen=false;for(let i=0;i<=144;i++){const u=g(i/144*2*PI),dep=view(u)[2],ok=mode==='all'||(mode==='front'?dep>=0:dep<=0);if(ok){const[x,y]=P(u);d+=(pen?'L':'M')+f(x)+' '+f(y);pen=true}else pen=false}return d};
   const EQ=t=>[Math.cos(t),Math.sin(t),0],M1=t=>[Math.cos(t),0,Math.sin(t)],M2=t=>[0,Math.cos(t),Math.sin(t)];
@@ -1790,17 +1802,25 @@ let cur=null;
 /* one highlight that slides to the current link, with an accent bar on the header's bottom edge */
 const hdr=document.querySelector('header'),nav=document.querySelector('.nav nav'),pill=document.createElement('span');
 pill.className='navpill';pill.setAttribute('aria-hidden','true');hdr.append(pill);
-const place=()=>{const a=links.find(x=>x.classList.contains('cur'));const nb=nav.getBoundingClientRect(),ar=a&&a.getBoundingClientRect();if(!a||ar.right<nb.left+4||ar.left>nb.right-4){pill.classList.remove('on');return}
+const place=()=>{const a=links.find(x=>x.classList.contains('cur'));const nb=nav.getBoundingClientRect(),ar=a&&a.getBoundingClientRect();if(!a||ar.left<nb.left-1||ar.right>nb.right+1){pill.classList.remove('on');return}
   const z=parseFloat(document.documentElement.style.zoom)||1,h=hdr.getBoundingClientRect(),r=a.getBoundingClientRect();
   pill.style.cssText=`left:${(r.left-h.left)/z}px;top:${(r.top-h.top)/z}px;width:${r.width/z}px;height:${r.height/z}px;--drop:${(h.bottom-r.bottom)/z}px`;
   if(!pill.classList.contains('on'))requestAnimationFrame(()=>pill.classList.add('on'))};
 const mark=()=>{if(!cur||scrollY<120)cur=secs[0].id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
-  const c=links.find(x=>x.classList.contains('cur'));if(c&&nav.scrollWidth>nav.clientWidth){const l=c.offsetLeft-nav.offsetLeft,v=nav.scrollLeft;if(l<v||l+c.offsetWidth>v+nav.clientWidth)nav.scrollTo({left:l-nav.clientWidth/2+c.offsetWidth/2,behavior:RM.matches?'auto':'smooth'})}
+  const c=links.find(x=>x.classList.contains('cur'));if(c&&nav.scrollWidth>nav.clientWidth){const nb=nav.getBoundingClientRect(),cr=c.getBoundingClientRect();if(cr.left<nb.left+40||cr.right>nb.right-40)nav.scrollBy({left:(cr.left+cr.width/2)-(nb.left+nb.width/2),behavior:RM.matches?'auto':'smooth'})}
   place()};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target.id});mark()},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>io.observe(x));
+/* when the link row scrolls sideways, the bar follows it at once instead of sliding from a stale spot */
+let snapT;nav.addEventListener('scroll',()=>{pill.classList.add('snap');place();clearTimeout(snapT);snapT=setTimeout(()=>pill.classList.remove('snap'),160)},{passive:true});
+addEventListener('resize',()=>{pill.classList.add('snap');place();clearTimeout(snapT);snapT=setTimeout(()=>pill.classList.remove('snap'),160)},{passive:true});
+/* past the last section (glossary, footer) keep the last link marked instead of letting the bar wander */
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&cur!==secs[secs.length-1].id){cur=secs[secs.length-1].id;mark()}},{passive:true});
 addEventListener('scroll',()=>{if(scrollY<120&&cur!==secs[0].id){cur=secs[0].id;mark()}},{passive:true});
-addEventListener('resize',place);nav.addEventListener('scroll',place,{passive:true});document.fonts.ready.then(place);
+document.fonts.ready.then(place);
+const edges=el=>{const f=()=>{const m=el.scrollWidth-el.clientWidth;el.classList.toggle('edge-l',m>2&&el.scrollLeft>2);el.classList.toggle('edge-r',m>2&&el.scrollLeft<m-2)};
+  el.addEventListener('scroll',f,{passive:true});addEventListener('resize',f,{passive:true});new ResizeObserver(f).observe(el);f()};
+edges(nav);window.qfzEdges=edges;if($('ltabs'))edges($('ltabs'));
 new MutationObserver(()=>requestAnimationFrame(place)).observe(document.documentElement,{attributes:true,attributeFilter:['style','data-font']});
 mark();
 }
