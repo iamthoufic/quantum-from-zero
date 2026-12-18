@@ -911,6 +911,11 @@ header .logo .qicon{width:38px;height:38px}
 .pip code::before{content:"$ ";color:#7f848e}
 .pip button{border-radius:7px;background:#232731;border-color:#30353f}
 .bt-meas .meas .btn,.bt-meas .meas .chip{min-height:44px}
+/* thumbnails fill the row's height instead of setting it, so short cards beside them stay short */
+.bt .bimg{position:relative}
+.bt .bimg img{position:absolute;inset:0}
+.bt.w .bimg{aspect-ratio:auto;flex:1 1 120px;min-height:120px}
+@media(max-width:600px){.bt .bimg,.bt.w .bimg,.bt.xl .bimg{flex:none;aspect-ratio:16/9;min-height:0}}
 </style>
 </head>
 <body>
@@ -1160,7 +1165,7 @@ header .logo .qicon{width:38px;height:38px}
     </div>
     <div class="jlist">
       <h3>Open roles in India</h3>
-      <p class="small">Picked from the hub’s jobs board on 15 December 2026, student-friendly roles first. Roles close without notice, so check the listing before you prepare an application.</p>
+      <p class="small">From the hub’s jobs board, each one confirmed open on the employer’s own site on 18 December 2026. No internship on the board could be confirmed that day, so none is listed; for student roles, check the hub and the mentorships below.</p>
       <ul id="jobs"></ul>
     </div>
   </div>
@@ -1697,16 +1702,16 @@ const GL=[
 const GLI={'Qubit':'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2" opacity=".5"/><path d="M12 12 16 5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>','Amplitude':'<path d="M4 20V4M4 20h16"/><path d="M4 20 16 8"/><path d="M12 8h4v4"/>','Superposition':'<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M3 12c3-3 6-3 9 0s6 3 9 0" opacity=".45"/>','Measurement':'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 16l3.5-4.5"/>','Phase':'<circle cx="12" cy="12" r="8"/><path d="M12 12h8"/><path d="M12 12 17.5 6.5"/><path d="M16 12a4 4 0 0 0-1.2-2.8" stroke-width="2"/>','Gate':'<path d="M2 12h5M17 12h5"/><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 9.5v5M14 9.5v5M10 12h4"/>','Entanglement':'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','Shot':'<path d="M3 20h18"/><rect x="5" y="9" width="5" height="11" rx="1"/><rect x="14" y="5" width="5" height="15" rx="1"/>','Decoherence and noise':'<path d="M3 12c1.5-5 3-5 4.5 0s3 4 4.5 0 2.5-2.5 3.5 0"/><circle cx="18" cy="11" r=".9" fill="currentColor"/><circle cx="20.5" cy="13.5" r=".7" fill="currentColor"/><circle cx="21" cy="9" r=".6" fill="currentColor"/>','Transpilation':'<rect x="2.5" y="5" width="6" height="6" rx="1"/><rect x="15.5" y="13" width="6" height="6" rx="1"/><path d="M8.5 8h4a3 3 0 0 1 3 3v2"/><path d="M13.5 11l2 2 2-2"/>'};
 $('gl').innerHTML=GL.map(g=>`<div><span class="gli" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${GLI[g[0]]||''}</svg></span><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
 
-/* ---------- jobs, from ecosystem.qetci.org/jobs.html; each link opened and checked on 15 Dec 2026 ---------- */
+/* ---------- jobs, from ecosystem.qetci.org/jobs.html; each one confirmed open on the employer's own site on 18 Dec 2026 ---------- */
 const JOBS=[
-['Quantum Research / Algorithm Developer Intern','Enginuvity Nexus Technologies','Amaravati, on site','Internship','Python or C++, linear algebra and numerical modelling','https://www.linkedin.com/posts/quantumcomputing-quantumalgorithms-quantumresearch-share-7506992941685493760-AZpa/'],
-['Quantum Research Intern, machine learning','justQ Labs','Remote','Internship','Python, NumPy and solid linear algebra; PennyLane helps','https://www.linkedin.com/feed/update/urn:li:activity:7503831044098482178'],
-['Junior Research Fellow or postdoc, quantum computing and AI','IACS, Debashree Ghosh group','Kolkata','Fellowship','JRF pays ₹37,000 a month plus housing allowance','https://www.linkedin.com/feed/update/urn:li:activity:7487436732339187712'],
-['Junior Research Fellow, optical fibres for lasers','CSIR-CGCRI','Kolkata','Fellowship','₹37,000 a month','https://lnkd.in/p/giHHEraw'],
-['Quantum Senior Associate','EY Global Delivery Services','Kochi','Experienced','Hands-on work in quantum-safe security or quantum computing','https://careers.ey.com/ey/job/Kochi-GDS-Next-Frontier-Quantum-Senior-Associate-India-KL-682313/1421409633/'],
-['Optics, laser and electronics engineers','QuBeats','Hyderabad','Experienced','Eight openings, from 2 years of experience','https://qubeats.com/careers'],
+['Quantum Sensing Engineer','Augsenselab','Thiruvananthapuram','Engineer','Strong maths or physics; quantum sensing and computing','https://www.augsenselab.com/opportunities'],
+['Quantum Senior Associate','EY Global Delivery Services','Kochi','Experienced','Quantum-safe security or quantum computing; posted 20 Nov','https://careers.ey.com/ey/job/Kochi-GDS-Next-Frontier-Quantum-Senior-Associate-India-KL-682313/1421409633/'],
+['Technical Lead, data security','Protegrity','Navi Mumbai, hybrid','Experienced','Product engineering with quantum-resistant cryptography','https://jobs.ashbyhq.com/protegrity/8b0a058b-76dd-420b-b726-1afcbc9e364e'],
+['Policy Researcher, Quantum Technology Programme','QETCI','India','Experienced','A degree and 4+ years preferred; policy writing','https://qetci.org/careers/'],
+['Next Frontier Quantum Lead, Associate Director','EY','Bengaluru','Leadership','Leads EY’s quantum work; posted 1 Dec','https://careers.ey.com/ey/job/Bengaluru-Next-Frontier-Quantum-Lead-Innovation-and-Data-Office-Associate-Director-KA-560048/1441543733/'],
+['Senior Quantum Computing Researcher','Fujitsu Research India','Bengaluru','PhD','Publications in algorithms, applications or theory','https://www.jobs.global.fujitsu.com/job/Senior-Quantum-Computing-ResearcherScientist/12046-en_US'],
 ['Postdoc in experimental quantum optics','Centre for Excellence in Quantum Technology, IISc','Bengaluru','PhD','Two positions, ₹58,280 a month in the first year','https://ceqt.iisc.ac.in/openings/'],
-['Senior Quantum Computing Researcher','Fujitsu Research India','Bengaluru','PhD','Publications in algorithms, applications or theory','https://www.jobs.global.fujitsu.com/job/Senior-Quantum-Computing-ResearcherScientist/12046-en_US']];
+['Assistant Professor (entry-level faculty)','Raman Research Institute','Bengaluru','PhD','Light and matter, theory and more; apply by 31 Dec','https://www.rri.res.in/opportunities/research-faculty-positions']];
 $('qetci').src=A('assets/logos/qetci.png');
 $('jobs').innerHTML=JOBS.map(j=>`<li><a href="${j[5]}" target="_blank" rel="noopener"><span class="jt"><b>${esc(j[0])}</b><span>${esc(j[1])}, ${esc(j[2])}</span></span><span class="jd"><b>${j[3]}</b><span>${esc(j[4])}</span></span><span class="ar" aria-hidden="true">↗</span></a></li>`).join('');
 
