@@ -888,6 +888,29 @@ header .logo .qicon{width:38px;height:38px}
 .jlist a:hover .jt b,.jlist a:focus-visible .jt b{text-decoration-color:currentColor}
 @media(max-width:900px){.jhub{grid-template-columns:56px minmax(0,1fr);align-items:start}.jhub .jlinks{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}}
 @media(max-width:600px){.jhub,.jlist{padding:20px}.jhub{grid-template-columns:minmax(0,1fr);gap:14px}.jhub .jlinks{grid-column:1;margin-top:0}.jlist li a{grid-template-columns:minmax(0,1fr) 18px;gap:6px 12px}.jd{grid-column:1}.jlist .ar{grid-column:2;grid-row:1}}
+/* measure card: one grid, equal buttons */
+.ctl>.meas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.ctl>.meas .lbl{grid-column:1/-1;min-height:30px;align-items:center;margin:-4px 0 0}
+.ctl>.meas .btn,.ctl>.meas .chip{width:100%;min-height:44px;padding:0 10px;white-space:nowrap}
+.ctl>.meas .chip{grid-column:1/-1;min-height:40px}
+.ctl>.meas .out{grid-column:1/-1}
+.ctl>.meas .out:empty{display:none}
+@media(max-width:340px){.ctl>.meas{grid-template-columns:minmax(0,1fr)}}
+/* code blocks as a macOS window: title bar, traffic lights, centred title */
+.code{border-radius:12px;overflow:hidden;border-color:#2a2e38;background:linear-gradient(#1a1d25 0 48px,#0f1117 48px);box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.code::after{content:"";position:absolute;left:16px;top:18px;width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25),20px 0 0 #febc2e,40px 0 0 #28c840;pointer-events:none}
+.code::before{left:84px;right:104px;top:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8b919c}
+.code pre{border-top-color:#232731}
+.code button{top:8px;right:8px;min-height:32px;border-radius:7px;background:#232731;border-color:#30353f}
+.code button:hover{background:#2a2f3a}
+.codecell .code,.labx>.codecell,.bt-code,.lgrid .code{border-radius:18px}
+.codecell .code{border:0}
+/* install line: a one-line terminal */
+.pip{position:relative;padding-left:72px;border-radius:10px;background:#0f1117}
+.pip::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+.pip code::before{content:"$ ";color:#7f848e}
+.pip button{border-radius:7px;background:#232731;border-color:#30353f}
+.bt-meas .meas .btn,.bt-meas .meas .chip{min-height:44px}
 </style>
 </head>
 <body>
@@ -928,6 +951,7 @@ header .logo .qicon{width:38px;height:38px}
         <div id="probs"></div>
       </div>
       <div class="meas">
+        <div class="lbl"><span>Measure the qubit</span></div>
         <button class="btn" id="m1">Measure once</button>
         <button class="btn ghost" id="shots">Run 1024 shots</button>
         <button class="chip" id="undo">Undo</button>
@@ -988,7 +1012,7 @@ header .logo .qicon{width:38px;height:38px}
       <div class="lbl"><span>What the circuit does</span></div>
       <ol class="how" id="bhow"></ol>
     </div>
-    <div class="code bt-code"><pre id="bqk"></pre><button id="bcopy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
+    <div class="code bt-code" data-lang="bell_pair.py · Qiskit"><pre id="bqk"></pre><button id="bcopy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
   </div>
 </div></section>
 
