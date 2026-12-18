@@ -1,10 +1,39 @@
-# Quantum from Zero
+<p align="center">
+  <img src="assets/brand/icon-ember.png" width="104" height="104" alt="Quantum from Zero app icon">
+</p>
 
-A free, self-paced route into quantum computing on one page. You start by flipping a real qubit, then follow a six-stage route from the maths to your first projects, with videos, books, SDK tutorials, communities and careers along the way.
+<h1 align="center">Quantum from Zero</h1>
 
-**Live site:** [quantum-from-zero.vercel.app](https://quantum-from-zero.vercel.app) · **Android app:** [download the APK](https://github.com/iamthoufic/quantum-from-zero/releases/tag/android-debug-1)
+<p align="center">
+  A free, self-paced route into quantum computing.<br>
+  Flip a real qubit, then follow six stages from the maths to your first projects.
+</p>
 
-![The qubit lab: a Bloch sphere you drive with gates, next to the state vector and measurement probabilities](docs/screenshots/web-qubit-lab.png)
+<p align="center">
+  <a href="https://quantum-from-zero.vercel.app"><img src="https://img.shields.io/badge/Open_the_website-E2552C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the website"></a>
+  &nbsp;
+  <a href="https://github.com/iamthoufic/quantum-from-zero/releases/download/android-debug-1/quantum-from-zero-debug.apk"><img src="https://img.shields.io/badge/Download_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0 and newer">
+  <img src="https://img.shields.io/badge/works-offline-555" alt="Works offline">
+  <img src="https://img.shields.io/badge/tracking-none-555" alt="No tracking">
+  <img src="https://img.shields.io/badge/price-free-555" alt="Free">
+  <img src="https://img.shields.io/github/last-commit/iamthoufic/quantum-from-zero?color=555" alt="Last commit">
+</p>
+
+<p align="center">
+  <a href="https://quantum-from-zero.vercel.app"><b>Website</b></a> ·
+  <a href="#android-app"><b>Android app</b></a> ·
+  <a href="#screenshots"><b>Screenshots</b></a> ·
+  <a href="#run-it-locally"><b>Run locally</b></a> ·
+  <a href="https://github.com/iamthoufic/quantum-from-zero/issues"><b>Report a problem</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/web-qubit-lab.png" width="100%" alt="The qubit lab: a Bloch sphere you drive with gates, next to the state vector and measurement probabilities">
+</p>
 
 ## What's inside
 
@@ -21,25 +50,31 @@ Four colour themes, a choice of fonts and text sizes, and progress you can expor
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![The six-stage route drawn as a circuit, with the first stage open](docs/screenshots/web-route.png) | ![The entanglement demo in the dark Royal theme, with a macOS-style code window](docs/screenshots/web-entanglement-dark.png) |
-| **The route, as a circuit.** Open a stage for what to learn and when you're done. | **Entanglement in two clicks**, shown here in the dark Royal theme. |
-| ![The Languages section with Qiskit selected and its Bell-pair code](docs/screenshots/web-languages.png) | ![The Careers section with a table of roles and who hires](docs/screenshots/web-careers.png) |
-| **One Bell pair in seven languages**, with install steps and video courses. | **Careers:** which roles open early and who hires, worldwide and in India. |
+<p align="center">
+  <img src="docs/screenshots/web-route.png" width="49%" alt="The six-stage route drawn as a circuit, with the first stage open">
+  <img src="docs/screenshots/web-entanglement-dark.png" width="49%" alt="The entanglement demo in the dark Royal theme, with a macOS-style code window">
+</p>
+<p align="center"><b>The route, as a circuit</b> &nbsp;·&nbsp; <b>Entanglement in two clicks</b>, in the dark Royal theme</p>
+
+<p align="center">
+  <img src="docs/screenshots/web-languages.png" width="49%" alt="The Languages section with Qiskit selected and its Bell-pair code">
+  <img src="docs/screenshots/web-careers.png" width="49%" alt="The Careers section with a table of roles and who hires">
+</p>
+<p align="center"><b>One Bell pair in seven languages</b> &nbsp;·&nbsp; <b>Careers</b>: which roles open early and who hires</p>
 
 ## Android app
 
 The whole site as an offline app for phones and tablets running Android 8.0 or newer. The lessons, the qubit lab, the maths and the fonts are all stored in the app, so everything works without a connection except playing the optional YouTube videos.
 
-<p>
-  <img src="docs/screenshots/android-qubit-lab.png" width="270" alt="The app on a phone, offline, showing the qubit lab">
-  &nbsp;
-  <img src="docs/screenshots/android-entanglement.png" width="270" alt="The app on a phone, offline, showing the entanglement steps with typeset maths">
+<p align="center">
+  <img src="docs/screenshots/android-qubit-lab.png" width="260" alt="The app on a phone, offline, showing the qubit lab">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/android-entanglement.png" width="260" alt="The app on a phone, offline, showing the entanglement steps with typeset maths">
 </p>
+<p align="center"><sub>Both taken with Wi-Fi and mobile data turned off.</sub></p>
 
 - **Permissions:** internet access only, which Android grants at install without asking. No storage, location, camera or other permissions.
-- **Install:** download `quantum-from-zero-debug.apk` from the [release page](https://github.com/iamthoufic/quantum-from-zero/releases/tag/android-debug-1), open it and allow installs from your browser or file manager when Android asks. It is a debug-signed test build, not a Play Store release.
+- **Install:** [download the APK](https://github.com/iamthoufic/quantum-from-zero/releases/download/android-debug-1/quantum-from-zero-debug.apk) (5 MB), open it and allow installs from your browser or file manager when Android asks. It is a debug-signed test build from the [release page](https://github.com/iamthoufic/quantum-from-zero/releases/tag/android-debug-1), not a Play Store release.
 - **Build it yourself:** see [`android/README.md`](android/README.md) for build steps, release signing and how to update the bundled page.
 
 ## Privacy
